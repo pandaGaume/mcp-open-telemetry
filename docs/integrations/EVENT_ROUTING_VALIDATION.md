@@ -4,7 +4,7 @@ The user selected MCP Events Beta on 2026-12-10. The validated extension is **io
 
 The [machine-readable routing result](event-routing-results.json) records actual protocol tests against a real authenticated broker. The source data is explicitly synthetic OTLP, separate from the [native lifecycle](LIFECYCLE_VALIDATION.md) and [native process restart](RESTART_VALIDATION.md) captures. No native agent was invoked for the routing proof.
 
-The [permanent gateway implementation](../deployment/EVENTS.md) is now integrated and tested with tenant-isolated cursors, live authorization checks and bounded consumers. This page and its JSON preserve the earlier proof-of-concept scope and limitations; they are not the current runtime configuration.
+The [permanent gateway implementation](../deployment/EVENTS.md) is now integrated and tested with tenant-isolated cursors, live authorization checks and bounded consumers. The [native Events validation](NATIVE_EVENTS_VALIDATION.md) separately proves delivery from actual Claude and Codex exporters through another published slot. This page and its JSON preserve the earlier proof-of-concept scope and limitations; they are not the current runtime configuration.
 
 ## Event type and meaning
 

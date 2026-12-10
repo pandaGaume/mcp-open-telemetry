@@ -103,7 +103,7 @@ Integration tests replace the running broker's compiled policy engine while stre
 npm run check
 ```
 
-No dependency installation is part of verification. No native model invocation is needed for these protocol/security tests. The earlier [routing proof](../integrations/EVENT_ROUTING_VALIDATION.md) remains a historical synthetic transport capture; the permanent implementation is tested directly against `TelemetryGateway`.
+No dependency installation is part of verification. No native model invocation is needed for these protocol/security tests. The [native Events validation](../integrations/NATIVE_EVENTS_VALIDATION.md) also verifies actual Claude and Codex exporters through the permanent runtime, a dedicated configured test broker and another published slot. The earlier [routing proof](../integrations/EVENT_ROUTING_VALIDATION.md) remains a historical synthetic transport capture; the permanent implementation is tested directly against `TelemetryGateway`.
 
 ## Protocol source
 

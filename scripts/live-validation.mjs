@@ -295,7 +295,7 @@ async function recordsFor(client, sourceId, options = {}) {
         let cursor;
         do {
             const page = await mcpPage(client, `otel_query_${signal}`, {
-                tenantId: "live-validation",
+                tenantId: options.tenantId ?? "live-validation",
                 sourceId,
                 from: "0",
                 to: "18446744073709551615",
