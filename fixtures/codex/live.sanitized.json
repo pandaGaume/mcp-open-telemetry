@@ -1,0 +1,4581 @@
+{
+    "provenance": "Actual native exporter data retrieved through the authenticated MCP interface",
+    "capturedAt": "2026-12-10T18:10:48.007Z",
+    "sanitization": "Bodies and arbitrary strings removed; identity and trace fields pseudonymized with an ephemeral HMAC key; schema timestamps and numeric observations preserved",
+    "totalObservedCounts": {
+        "logs": 42,
+        "metrics": 359,
+        "traces": 2550
+    },
+    "sampling": "First 20 records per signal; complete observation counts and coverage are in live-results.json",
+    "records": {
+        "logs": [
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.053Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-407f74b5435b5281dd9241cb",
+                "timeUnixNano": "1796926223425013500",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.conversation_starts"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "3dd434a4cb06a64d18841219dfc51059",
+                    "spanId": "49b96b8113c20265",
+                    "observedTimeUnixNano": "1796926223425013500"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.053Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-0846316a0e653a4972453c6e",
+                "timeUnixNano": "1796926223603721000",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.api_request"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "stringValue": "446"
+                            }
+                        },
+                        {
+                            "key": "success",
+                            "value": {
+                                "boolValue": true
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "ee536b2bfd8894d59015465ac4e0503d",
+                    "spanId": "bc296a6cefec2101",
+                    "observedTimeUnixNano": "1796926223603721000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.053Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-b930ef85c3f8409f935ac4d7",
+                "timeUnixNano": "1796926223611813700",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.startup_phase"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "stringValue": "441"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "3dd434a4cb06a64d18841219dfc51059",
+                    "spanId": "39a860b8898d13ed",
+                    "observedTimeUnixNano": "1796926223611813700"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.053Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-b7e0e1e5a6bd2ee97f0168ad",
+                "timeUnixNano": "1796926223625557800",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.startup_phase"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "stringValue": "463"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "3dd434a4cb06a64d18841219dfc51059",
+                    "spanId": "39a860b8898d13ed",
+                    "observedTimeUnixNano": "1796926223625557800"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.053Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-b325773486f87ef5d8643369",
+                "timeUnixNano": "1796926223676332400",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.startup_phase"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "stringValue": "64"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "3dd434a4cb06a64d18841219dfc51059",
+                    "spanId": "82411923668d4744",
+                    "observedTimeUnixNano": "1796926223676332400"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.053Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-d45aa2d4689dea87676467f3",
+                "timeUnixNano": "1796926223747045600",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.startup_phase"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "stringValue": "70"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "3dd434a4cb06a64d18841219dfc51059",
+                    "spanId": "82411923668d4744",
+                    "observedTimeUnixNano": "1796926223747045600"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.994Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-cec1f73dad1c4a679e06ba6b",
+                "timeUnixNano": "1796926224831451400",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.websocket_connect"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "stringValue": "309"
+                            }
+                        },
+                        {
+                            "key": "success",
+                            "value": {
+                                "stringValue": "true"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "3dd434a4cb06a64d18841219dfc51059",
+                    "spanId": "9b7592ad5cfd9889",
+                    "observedTimeUnixNano": "1796926224831451400"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.994Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-d59b527a4a302aa96bf8d054",
+                "timeUnixNano": "1796926224831523100",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.startup_phase"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "stringValue": "0"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "3dd434a4cb06a64d18841219dfc51059",
+                    "spanId": "82411923668d4744",
+                    "observedTimeUnixNano": "1796926224831523100"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.994Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-223ee6305101a36d1bfbb3a1",
+                "timeUnixNano": "1796926224838700900",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.websocket_request"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "stringValue": "0"
+                            }
+                        },
+                        {
+                            "key": "success",
+                            "value": {
+                                "stringValue": "true"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "3dd434a4cb06a64d18841219dfc51059",
+                    "spanId": "698291e4d0e8d887",
+                    "observedTimeUnixNano": "1796926224838700900"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:26.019Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-b51bd361c34b44c36cfff8f8",
+                "timeUnixNano": "1796926225171321200",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.sse_event"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "observedTimeUnixNano": "1796926225171321200"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:26.019Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-99dfccf1148bbeccf5702c36",
+                "timeUnixNano": "1796926225171385300",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.startup_phase"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "stringValue": "339"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "3dd434a4cb06a64d18841219dfc51059",
+                    "spanId": "82411923668d4744",
+                    "observedTimeUnixNano": "1796926225171385300"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:26.019Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-dea4400040f13ea9bd42c041",
+                "timeUnixNano": "1796926225172273400",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.startup_phase"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "stringValue": "1560"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "3dd434a4cb06a64d18841219dfc51059",
+                    "spanId": "82411923668d4744",
+                    "observedTimeUnixNano": "1796926225172273400"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:26.019Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-21bee4c22381de9a2b923d7d",
+                "timeUnixNano": "1796926225172350800",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.startup_phase"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "stringValue": "615"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "72e76512e8ce5e26a8c6813822d6f546",
+                    "spanId": "571a8f7d05733936",
+                    "observedTimeUnixNano": "1796926225172350800"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:26.019Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-a2a474e23716c6ae85802d71",
+                "timeUnixNano": "1796926225918196100",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.user_prompt"
+                            }
+                        },
+                        {
+                            "key": "prompt_length",
+                            "value": {
+                                "stringValue": "860"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "72e76512e8ce5e26a8c6813822d6f546",
+                    "spanId": "b49587545ae92043",
+                    "observedTimeUnixNano": "1796926225918196100"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:26.019Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-6f5480e7a2ac9ba41c69a881",
+                "timeUnixNano": "1796926225939652600",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.websocket_request"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "stringValue": "2"
+                            }
+                        },
+                        {
+                            "key": "success",
+                            "value": {
+                                "stringValue": "true"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "72e76512e8ce5e26a8c6813822d6f546",
+                    "spanId": "253b0c9a1387cabc",
+                    "observedTimeUnixNano": "1796926225939652600"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:28.025Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-e28de7fd91c07e35c328954a",
+                "timeUnixNano": "1796926227891997900",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.turn_ttft"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "stringValue": "3336"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "observedTimeUnixNano": "1796926227891997900"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:32.031Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-00638a2b915bc2ef72edc694",
+                "timeUnixNano": "1796926231652616600",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.guardian_probe_comparison"
+                            }
+                        },
+                        {
+                            "key": "thread_id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "call_id",
+                            "value": {
+                                "stringValue": "id-9d7d7630bf28b49609f168d8"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "72e76512e8ce5e26a8c6813822d6f546",
+                    "spanId": "9a665de6fe29690b",
+                    "observedTimeUnixNano": "1796926231652616600"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:32.031Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-b50d99ba4291624c1780cdf8",
+                "timeUnixNano": "1796926231684780400",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.sse_event"
+                            }
+                        },
+                        {
+                            "key": "conversation.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "user.account_id",
+                            "value": {
+                                "stringValue": "id-9be3ccf6684f26da9e6d2ac5"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "observedTimeUnixNano": "1796926231684780400"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:32.031Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-34cb3278e0fdff7d3ad44dc4",
+                "timeUnixNano": "1796926231717450500",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.guardian_probe_comparison"
+                            }
+                        },
+                        {
+                            "key": "thread_id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "call_id",
+                            "value": {
+                                "stringValue": "id-18ac42674d2fa8fa05ef2158"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "72e76512e8ce5e26a8c6813822d6f546",
+                    "spanId": "f09f1c19ab5f863f",
+                    "observedTimeUnixNano": "1796926231717450500"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:32.031Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex_otel.log_only"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-35650c37ebeb47ecb260e5c4",
+                "timeUnixNano": "1796926231717546100",
+                "timeOrigin": "observed",
+                "payload": {
+                    "severityNumber": 9,
+                    "severityText": "INFO",
+                    "attributes": [
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "codex.guardian_probe_comparison"
+                            }
+                        },
+                        {
+                            "key": "thread_id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        },
+                        {
+                            "key": "call_id",
+                            "value": {
+                                "stringValue": "id-3a44f9e9fb40ad0d4d96cb23"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "gpt-6.1-sol"
+                            }
+                        }
+                    ],
+                    "flags": 1,
+                    "traceId": "72e76512e8ce5e26a8c6813822d6f546",
+                    "spanId": "090ecd3c0716d681",
+                    "observedTimeUnixNano": "1796926231717546100"
+                }
+            }
+        ],
+        "metrics": [
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-01fbe44a18e978c2cec1b3fc",
+                "timeUnixNano": "1796926223978384400",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.auth_storage.operation",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222960556700",
+                                "timeUnixNano": "1796926223978384400",
+                                "asInt": "4",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-8c2caf0efa4ec7ca2dd24499",
+                "timeUnixNano": "1796926223978384400",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.auth_storage.operation",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222960556700",
+                                "timeUnixNano": "1796926223978384400",
+                                "asInt": "4",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-56ceb8616becbd1ee7dc32a2",
+                "timeUnixNano": "1796926223978393400",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.auth_storage.duration",
+                    "unit": "ms",
+                    "histogram": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222960588300",
+                                "timeUnixNano": "1796926223978393400",
+                                "count": "4",
+                                "sum": 0,
+                                "bucketCounts": [
+                                    "4",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0"
+                                ],
+                                "explicitBounds": [
+                                    0, 5, 10, 25, 50, 75, 100, 250, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 7500, 8000, 9000,
+                                    10000, 12000, 15000, 20000, 30000, 60000, 120000
+                                ],
+                                "attributes": [],
+                                "min": 0,
+                                "max": 0
+                            }
+                        ],
+                        "aggregationTemporality": 1
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-3f6c6f182db2a574f2db62c4",
+                "timeUnixNano": "1796926223978393400",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.auth_storage.duration",
+                    "unit": "ms",
+                    "histogram": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222960588300",
+                                "timeUnixNano": "1796926223978393400",
+                                "count": "4",
+                                "sum": 0,
+                                "bucketCounts": [
+                                    "4",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0"
+                                ],
+                                "explicitBounds": [
+                                    0, 5, 10, 25, 50, 75, 100, 250, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 7500, 8000, 9000,
+                                    10000, 12000, 15000, 20000, 30000, 60000, 120000
+                                ],
+                                "attributes": [],
+                                "min": 0,
+                                "max": 0
+                            }
+                        ],
+                        "aggregationTemporality": 1
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-4fa2679c6ec61cb0831a237d",
+                "timeUnixNano": "1796926223978400400",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.process.start",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222960635600",
+                                "timeUnixNano": "1796926223978400400",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-359abc8eb061c47955439486",
+                "timeUnixNano": "1796926223978403700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994155500",
+                                "timeUnixNano": "1796926223978403700",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-49691631ad0967dd78e7b7f1",
+                "timeUnixNano": "1796926223978403700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994155500",
+                                "timeUnixNano": "1796926223978403700",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-785d003df99ee2feafb54409",
+                "timeUnixNano": "1796926223978403700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994155500",
+                                "timeUnixNano": "1796926223978403700",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-d46c6a8fabfe61b8c3af5a7f",
+                "timeUnixNano": "1796926223978403700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994155500",
+                                "timeUnixNano": "1796926223978403700",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-f388cc6317cb66f568ba83de",
+                "timeUnixNano": "1796926223978403700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994155500",
+                                "timeUnixNano": "1796926223978403700",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-debfdeb0f0626baba30a56ac",
+                "timeUnixNano": "1796926223978403700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994155500",
+                                "timeUnixNano": "1796926223978403700",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-f8b1267b0287ff944f562dcb",
+                "timeUnixNano": "1796926223978403700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994155500",
+                                "timeUnixNano": "1796926223978403700",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-1be8e82108d37dc8ab1ec43b",
+                "timeUnixNano": "1796926223978403700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994155500",
+                                "timeUnixNano": "1796926223978403700",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-dd843acc5e979ae493e2fc9d",
+                "timeUnixNano": "1796926223978403700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994155500",
+                                "timeUnixNano": "1796926223978403700",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-32ad487c36b842b31644e0aa",
+                "timeUnixNano": "1796926223978403700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994155500",
+                                "timeUnixNano": "1796926223978403700",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-218c67b446e63341d67ca967",
+                "timeUnixNano": "1796926223978403700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994155500",
+                                "timeUnixNano": "1796926223978403700",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-8cbeb59d4394f425a09cf9d1",
+                "timeUnixNano": "1796926223978403700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994155500",
+                                "timeUnixNano": "1796926223978403700",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-763f1a953e7bef16bb31b129",
+                "timeUnixNano": "1796926223978403700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994155500",
+                                "timeUnixNano": "1796926223978403700",
+                                "asInt": "1",
+                                "attributes": []
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-3157b70589bdb9fa9580bbcf",
+                "timeUnixNano": "1796926223978421700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.duration_ms",
+                    "unit": "ms",
+                    "histogram": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994189900",
+                                "timeUnixNano": "1796926223978421700",
+                                "count": "1",
+                                "sum": 0,
+                                "bucketCounts": [
+                                    "1",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0"
+                                ],
+                                "explicitBounds": [
+                                    0, 5, 10, 25, 50, 75, 100, 250, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 7500, 8000, 9000,
+                                    10000, 12000, 15000, 20000, 30000, 60000, 120000
+                                ],
+                                "attributes": [],
+                                "min": 0,
+                                "max": 0
+                            }
+                        ],
+                        "aggregationTemporality": 1
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:24.045Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "codex"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-c56425bb6de49fb061ec1e7a",
+                "timeUnixNano": "1796926223978421700",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "codex.sqlite.init.duration_ms",
+                    "unit": "ms",
+                    "histogram": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796926222994189900",
+                                "timeUnixNano": "1796926223978421700",
+                                "count": "1",
+                                "sum": 2,
+                                "bucketCounts": [
+                                    "0",
+                                    "1",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0",
+                                    "0"
+                                ],
+                                "explicitBounds": [
+                                    0, 5, 10, 25, 50, 75, 100, 250, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 7500, 8000, 9000,
+                                    10000, 12000, 15000, 20000, 30000, 60000, 120000
+                                ],
+                                "attributes": [],
+                                "min": 2,
+                                "max": 2
+                            }
+                        ],
+                        "aggregationTemporality": 1
+                    }
+                }
+            }
+        ],
+        "traces": [
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:42.940Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-902b8363f98037bb5e9347b6",
+                "timeUnixNano": "1796926222960715100",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "a2bc8fc221bd2535",
+                    "name": "codex.exec",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926222960715100",
+                    "endTimeUnixNano": "1796926242935850300",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        },
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-f25ffd4f4c5716284dff9754"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-18b9139d2c77d0b7afff2e9f",
+                "timeUnixNano": "1796926223121704400",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "817d1671ce1812d3",
+                    "parentSpanId": "a2bc8fc221bd2535",
+                    "name": "load_with_cli_overrides",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223121704400",
+                    "endTimeUnixNano": "1796926223131584700",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-03f8be8e9472ad12346862b6",
+                "timeUnixNano": "1796926223121839200",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "d6ec9f3a2ce6f21c",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.read_file",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223121839200",
+                    "endTimeUnixNano": "1796926223121942500",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-d45be625554e7a50f3ccc028",
+                "timeUnixNano": "1796926223122280000",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "4f55b3da6cec52fa",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223122280000",
+                    "endTimeUnixNano": "1796926223122427300",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-b67fc3c52a72bcfaaf168b5a",
+                "timeUnixNano": "1796926223122485100",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "3e07c9922dc43318",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.read_file",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223122485100",
+                    "endTimeUnixNano": "1796926223124233800",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-7435178ce739248dde69bb70",
+                "timeUnixNano": "1796926223124581300",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "87392a43b8bc7bd5",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.read_file",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223124581300",
+                    "endTimeUnixNano": "1796926223124712700",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-1dc95ef0425606ef8a0ff46a",
+                "timeUnixNano": "1796926223124751400",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "d7eeae7665e5df5a",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.read_file",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223124751400",
+                    "endTimeUnixNano": "1796926223125011900",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-bd777313462225e54b337705",
+                "timeUnixNano": "1796926223125801300",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "fbfa0d5097001d41",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223125801300",
+                    "endTimeUnixNano": "1796926223125917500",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-62ff19a088dab53c8c71301f",
+                "timeUnixNano": "1796926223125933700",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "4842f3d6784003f8",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223125933700",
+                    "endTimeUnixNano": "1796926223126015800",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-ce64f7336a15c97a08f9e963",
+                "timeUnixNano": "1796926223126025600",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "a3c50423e558a65c",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223126025600",
+                    "endTimeUnixNano": "1796926223126106200",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-5681d12f6122188554364dc6",
+                "timeUnixNano": "1796926223126114200",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "1ceef2d4a9050baf",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223126114200",
+                    "endTimeUnixNano": "1796926223126201500",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-0a6b16625dc510b7a1c204d3",
+                "timeUnixNano": "1796926223126210600",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "e508e7c53d4e48cf",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223126210600",
+                    "endTimeUnixNano": "1796926223126366200",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-cb2ac75b65f176b1a91ba771",
+                "timeUnixNano": "1796926223126563300",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "19bc1bd6e99cc309",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223126563300",
+                    "endTimeUnixNano": "1796926223126729900",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-3a686f876577462e9ba29154",
+                "timeUnixNano": "1796926223126778500",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "851ed97b703dbff9",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223126778500",
+                    "endTimeUnixNano": "1796926223126865100",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-610b2401231d8dbb03340725",
+                "timeUnixNano": "1796926223126876500",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "4a726fe0cadc041a",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223126876500",
+                    "endTimeUnixNano": "1796926223127049500",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-09a1fd3864bc88e062a276c4",
+                "timeUnixNano": "1796926223127072800",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "aa61e03b292c0538",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223127072800",
+                    "endTimeUnixNano": "1796926223127137200",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-d56e4efee67dafddca5dca6f",
+                "timeUnixNano": "1796926223127154400",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "0edc75580201b04f",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223127154400",
+                    "endTimeUnixNano": "1796926223127333800",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-7d96d1a5ed21180e6356524b",
+                "timeUnixNano": "1796926223127369800",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "d6b50667d868fd4b",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223127369800",
+                    "endTimeUnixNano": "1796926223127492400",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-a9d0c1040d9738b30a634a3f",
+                "timeUnixNano": "1796926223127509600",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "18f3d007e3cca4fd",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223127509600",
+                    "endTimeUnixNano": "1796926223127602800",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "codex",
+                "receivedAt": "2026-12-10T18:10:23.948Z",
+                "serviceId": "id-d5c112d77a5720ea7c9ba028",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "0.174.0-alpha.17"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.language",
+                            "value": {
+                                "stringValue": "rust"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.version",
+                            "value": {
+                                "stringValue": "0.31.0"
+                            }
+                        },
+                        {
+                            "key": "telemetry.sdk.name",
+                            "value": {
+                                "stringValue": "opentelemetry"
+                            }
+                        },
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "Codex Desktop"
+                            }
+                        }
+                    ]
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "Codex Desktop"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-0617842a4270cae3eb756f12",
+                "timeUnixNano": "1796926223127646200",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "551a3ec37d48eef53dd1379eeb02d7aa",
+                    "spanId": "fa6c5cb8a3479132",
+                    "parentSpanId": "817d1671ce1812d3",
+                    "name": "fs.get_metadata",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796926223127646200",
+                    "endTimeUnixNano": "1796926223127753300",
+                    "attributes": [
+                        {
+                            "key": "thread.id",
+                            "value": {
+                                "stringValue": "id-685e1f716f8a555f09659b80"
+                            }
+                        }
+                    ],
+                    "status": {},
+                    "flags": 257
+                }
+            }
+        ]
+    }
+}

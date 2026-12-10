@@ -1,0 +1,175 @@
+{
+  "capturedAt": "2026-12-10T21:57:07.040Z",
+  "provenance": "Synthetic protocol data accepted by the real gateway; this is not a native agent telemetry capture",
+  "extension": "io.modelcontextprotocol/events",
+  "extensionStage": "Beta, SEP-3415",
+  "protocol": "2026-07-28",
+  "eventName": "telemetry.observations.available",
+  "primaryDelivery": "events/stream -> notifications/events/event over authenticated broker Streamable HTTP",
+  "packageVersions": {
+    "mcp-core": "1.6.0",
+    "mcp-broker": "1.16.0",
+    "mcp-broker-provider": "0.6.0"
+  },
+  "additionalWorkstationBinary": false,
+  "productRuntimeChanged": false,
+  "nativeAgentInvocation": false,
+  "limits": {
+    "eventCapacity": 4,
+    "payloadBytes": 2048,
+    "pollEvents": 2,
+    "streamMs": 3000,
+    "simultaneousStreams": 2,
+    "pendingNotifications": 8,
+    "requestMs": 2000
+  },
+  "checks": {
+    "runningBrokerInspectedBeforeProviderSetup": {
+      "status": "PASS",
+      "evidence": "broker_info, broker_guide(connect-client), broker_diagnose and providers_list called on the real isolated broker"
+    },
+    "eventsBetaDiscovery": {
+      "status": "PASS",
+      "evidence": "Modern server/discover advertises io.modelcontextprotocol/events; events/list returns the named observation type"
+    },
+    "acceptedStoreChangeToAuthenticatedPush": {
+      "status": "PASS",
+      "evidence": "Actual authenticated OTLP ingestion triggered store.onChange in the external harness and one events/stream payload arrived through the broker"
+    },
+    "pollAndPushSameOccurrence": {
+      "status": "PASS",
+      "evidence": "Secondary events/poll returned the same eventId and payload as the primary push stream"
+    },
+    "destinationSlotReadsReceivedPayload": {
+      "status": "PASS",
+      "evidence": "A normal MCP tool on the second provider returned the exact payload received by that provider's independent authenticated MCP client"
+    },
+    "eventConsumerCanFetchAuthorizedSnapshot": {
+      "status": "PASS",
+      "evidence": "The subscriber fetched one accepted telemetry record with the existing guarded telemetry query tool"
+    },
+    "authorizedTenantIsolation": {
+      "status": "PASS",
+      "evidence": "Tenant B reads its own event; tenant A neither polls nor receives the tenant B occurrence"
+    },
+    "tenantAndSlotAuthorizationRefusals": {
+      "status": "PASS",
+      "evidence": "Cross-tenant and missing mcp.events.read calls refused; client-supplied caller reference did not grant tenant access"
+    },
+    "boundedPollAndCursorValidation": {
+      "status": "PASS",
+      "evidence": "Extra arguments, excessive result limit and a cursor beyond this volatile instance were refused"
+    },
+    "anonymousDenied": {
+      "status": "PASS",
+      "evidence": "HTTP request with no caller token was refused with 401"
+    },
+    "crossTenantPushDenied": {
+      "status": "PASS",
+      "evidence": "An unauthorized tenant stream was refused before active or event delivery"
+    },
+    "streamCancellationCleanup": {
+      "status": "PASS",
+      "evidence": "Closing the HTTP event stream released the source subscription and prevented further delivery"
+    },
+    "volatileRetentionGapExplicit": {
+      "status": "PASS",
+      "evidence": "A cursor older than the four-event retention ring returns truncated=true with a bounded page; state must be fetched again"
+    },
+    "retainedPushBacklogComplete": {
+      "status": "PASS",
+      "evidence": "Reopened stream reported the older gap and delivered every retained event exactly in order, not a poll-sized partial page"
+    },
+    "brokerHostedAuthenticatedConsumer": {
+      "status": "PASS",
+      "evidence": "The process hosting the broker consumed the source events as its own ordinary authenticated MCP client, using an explicit service identity"
+    },
+    "brokerIsRouterNotReservedStateSink": {
+      "status": "PASS",
+      "evidence": "Broker introspection and authenticated broker-hosted client consumption are separate roles; no application state was pushed into reserved _broker"
+    },
+    "legacyCompatibilityBoundary": {
+      "status": "PASS",
+      "evidence": "Legacy initialize does not advertise Events and events/list returns -32601; no invented fallback method is used"
+    },
+    "deliveryRevocation": {
+      "status": "NOT TESTED",
+      "evidence": "Authorization was rechecked before each actual notification, but no real policy revocation/hot reload was performed"
+    },
+    "slowConsumerBackpressure": {
+      "status": "NOT TESTED",
+      "evidence": "Notification count, payload size and stream lifetime were bounded; a stalled network consumer was not exercised"
+    }
+  },
+  "limitations": [
+    "The event says accepted observations are available. It does not infer a live agent state, completion, offline status or missing lifecycle event.",
+    "This bounded proof-of-concept wraps existing Core Events in the validation harness; the production gateway does not advertise an event feature yet.",
+    "The event log is volatile and count bounded, without durable replay. Reconnection after process restart and backpressure under a slow consumer are not validated.",
+    "Core decimal cursors are not tenant-bound or epoch-bound. Their shared head can reveal aggregate activity metadata. This proof establishes tenant payload isolation, not production metadata isolation.",
+    "Within-instance push backlog catch-up is tested only for the four retained events. Disconnecting during backlog delivery, durable replay and cursor reuse after restart remain unvalidated.",
+    "Every poll/stream and each delivered notification is reauthorized using the still-pending broker caller reference. Actual broker policy hot-reload/revocation is not exercised."
+  ],
+  "brokerInspection": {
+    "broker_info": {
+      "status": "PASS",
+      "returned": true
+    },
+    "broker_guide": {
+      "status": "PASS",
+      "returned": true
+    },
+    "broker_diagnose": {
+      "status": "PASS",
+      "returned": true
+    },
+    "providers_list": {
+      "status": "PASS",
+      "returned": true
+    }
+  },
+  "observedPayload": {
+    "tenantId": "tenant-a",
+    "signal": "logs",
+    "observationsAvailable": true,
+    "agentState": "unknown",
+    "basis": "accepted-store-change",
+    "durability": "memory"
+  },
+  "refusals": {
+    "crossTenant": -32024,
+    "missingSlotCapability": -32001,
+    "malformedArguments": -32602,
+    "excessivePoll": -32602,
+    "futureCursor": -32602,
+    "spoofedCaller": -32024
+  },
+  "retainedPushBacklog": {
+    "expected": 4,
+    "received": 4,
+    "truncated": true
+  },
+  "brokerInternalClient": {
+    "status": "NOT SUPPORTED",
+    "discoveryErrorCode": -32601,
+    "limitation": "The legacy internal handle is not used to bypass modern Events negotiation or authenticated tenant guards. Broker-hosted consumption above uses supported Streamable HTTP instead."
+  },
+  "receiver": {
+    "acceptedLogs": 8,
+    "rejectedLogs": 0,
+    "indeterminateLogs": 0
+  },
+  "eventHarness": {
+    "authorizationChecks": 20,
+    "deniedRequests": 3,
+    "activeStreams": 0,
+    "maximumActiveStreams": 1,
+    "notificationOverflows": 0,
+    "notificationFailures": 0,
+    "deliveryRefusals": 0,
+    "published": 8,
+    "maximumPayloadBytes": 145
+  },
+  "status": "PARTIAL",
+  "routingStatus": "PASS",
+  "productionReadiness": "NOT ESTABLISHED"
+}

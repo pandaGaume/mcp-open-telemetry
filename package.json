@@ -1,0 +1,85 @@
+{
+    "name": "@cyanmycelium/mcp-open-telemetry",
+    "version": "0.1.0",
+    "description": "Generic OpenTelemetry ingestion and bounded MCP observability through MCP Broker.",
+    "type": "module",
+    "private": true,
+    "license": "Apache-2.0",
+    "author": "Guillaume Pelletier (DotVision / Cyan Mycelium)",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/pandaGaume/mcp-open-telemetry.git"
+    },
+    "homepage": "https://github.com/pandaGaume/mcp-open-telemetry#readme",
+    "bugs": {
+        "url": "https://github.com/pandaGaume/mcp-open-telemetry/issues"
+    },
+    "keywords": [
+        "mcp",
+        "opentelemetry",
+        "otlp",
+        "observability",
+        "cyanmycelium"
+    ],
+    "engines": {
+        "node": ">=22.0.0"
+    },
+    "sideEffects": false,
+    "scripts": {
+        "generate:proto": "node scripts/generate-proto.mjs",
+        "check:proto": "node scripts/generate-proto.mjs --check",
+        "build": "tsup",
+        "typecheck": "tsc --noEmit && tsc -p tsconfig.tests.json --noEmit",
+        "test": "vitest run",
+        "test:protocol": "vitest run tests/protocol",
+        "format": "prettier --check src tests scripts configs *.ts *.json *.md docs/**/*.md",
+        "format:fix": "prettier --write src tests scripts configs *.ts *.json *.md docs/**/*.md",
+        "check": "npm run check:proto && npm run format && npm run typecheck && npm test && npm run build && npm run check:repository",
+        "check:repository": "node scripts/check-repository.mjs",
+        "pack:check": "npm pack --dry-run",
+        "start": "node dist/cli.js",
+        "prepublishOnly": "npm run check",
+        "benchmark": "node --expose-gc scripts/benchmark.mjs",
+        "test:live": "node scripts/live-validation.mjs"
+    },
+    "dependencies": {
+        "@cyanmycelium/mcp-core": "^1.6.0",
+        "@cyanmycelium/mcp-broker-provider": "^0.6.0",
+        "@cyanmycelium/protobuf": "file:../cyan-protobuf/packages/protobuf"
+    },
+    "devDependencies": {
+        "@cyanmycelium/mcp-broker": "^1.16.0",
+        "@types/node": "^22.0.0",
+        "prettier": "^3.9.9",
+        "tsup": "^8.5.1",
+        "typescript": "^5.9.3",
+        "vitest": "^4.1.11"
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "bin": {
+        "mcp-open-telemetry": "./dist/cli.js"
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./protocol": {
+            "types": "./dist/protocol/index.d.ts",
+            "import": "./dist/protocol/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist",
+        "proto",
+        "configs",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "docs/assets",
+        "docs/deployment"
+    ]
+}

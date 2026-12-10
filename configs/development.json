@@ -1,0 +1,18 @@
+{
+    "receiver": {
+        "host": "127.0.0.1",
+        "port": 4318
+    },
+    "storage": {
+        "maxRecords": 10000,
+        "maxBytes": 16777216,
+        "retentionMs": 3600000
+    },
+    "broker": {
+        "url": "ws://127.0.0.1:3000",
+        "slotName": "opentelemetry"
+    },
+    "events": {
+        "enabled": true
+    }
+}

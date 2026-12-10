@@ -1,0 +1,647 @@
+{
+    "capturedAt": "2026-12-10T21:50:09.096Z",
+    "milestone": "M2",
+    "scenario": "native-client-process-restart-and-persisted-session-resume",
+    "scope": "Two distinct sequential native client processes. This does not reboot Windows or restart the volatile telemetry gateway.",
+    "configuration": {
+        "persistentAgentSettingsWritten": false,
+        "authFilesReadByValidationScript": false,
+        "additionalWorkstationBinary": false,
+        "providerModelOverride": false,
+        "inferenceByGateway": false,
+        "nativeHistory": "Harmless challenge sessions intentionally use the clients' normal native history to support restart and resume.",
+        "outputRetention": "Validation script discards raw CLI output, challenge values and raw session identifiers. Normal native client history remains separate.",
+        "telemetryQueries": "Authenticated MCP slot on a real test broker"
+    },
+    "agents": {
+        "claude": {
+            "capturedAt": "2026-12-10T21:46:55.665Z",
+            "version": "2.1.278 (Claude Code)",
+            "authenticationBefore": {
+                "loggedIn": true,
+                "method": "claude.ai"
+            },
+            "authenticationAfter": {
+                "loggedIn": true,
+                "method": "claude.ai"
+            },
+            "authenticationUnchanged": "PASS",
+            "native": {
+                "checks": {
+                    "restart": {
+                        "status": "PASS",
+                        "count": 1,
+                        "evidence": ["Distinct native process IDs and first process close timestamp at or before second process startup"]
+                    },
+                    "persistedSessionResume": {
+                        "status": "PASS",
+                        "count": 1,
+                        "evidence": ["New native --resume process returned the exact saved session ID with a successful result and no tool calls"]
+                    },
+                    "memoryPreserved": {
+                        "status": "PASS",
+                        "count": 1,
+                        "evidence": ["Resumed process recalled the exact random 128-bit marker; marker was absent from its invocation"]
+                    }
+                },
+                "sessionId": "id-309b2e2cc4641281709cffcb",
+                "phases": [
+                    {
+                        "phase": "create",
+                        "processId": "id-824d35a2dde02d6182477d8b",
+                        "startedAt": "2026-12-10T21:46:43.987Z",
+                        "closedAt": "2026-12-10T21:46:49.193Z",
+                        "exitCode": 0,
+                        "timedOut": false,
+                        "durationMs": 5206,
+                        "outputBytes": 7294,
+                        "outputTruncated": false,
+                        "dialogueFailure": false,
+                        "outputPersisted": false,
+                        "successfulResult": true,
+                        "sessionCount": 1,
+                        "sessionIds": ["id-309b2e2cc4641281709cffcb"],
+                        "actualToolCalls": 0,
+                        "eventTypes": {
+                            "assistant": 1,
+                            "rate_limit_event": 1,
+                            "result.success": 1,
+                            "system.init": 1
+                        }
+                    },
+                    {
+                        "phase": "resume",
+                        "processId": "id-ef919cbee6374a8c4102c45b",
+                        "startedAt": "2026-12-10T21:46:49.195Z",
+                        "closedAt": "2026-12-10T21:46:52.315Z",
+                        "exitCode": 0,
+                        "timedOut": false,
+                        "durationMs": 3120,
+                        "outputBytes": 7270,
+                        "outputTruncated": false,
+                        "dialogueFailure": false,
+                        "outputPersisted": false,
+                        "successfulResult": true,
+                        "sessionCount": 1,
+                        "sessionIds": ["id-309b2e2cc4641281709cffcb"],
+                        "actualToolCalls": 0,
+                        "eventTypes": {
+                            "assistant": 1,
+                            "rate_limit_event": 1,
+                            "result.success": 1,
+                            "system.init": 1
+                        }
+                    }
+                ],
+                "processBoundary": {
+                    "differentProcessIds": true,
+                    "firstClosedBeforeSecondStarted": true
+                },
+                "sessionContinuity": {
+                    "sessionId": "id-309b2e2cc4641281709cffcb",
+                    "firstMatchedRequestedSession": true,
+                    "secondMatchedRequestedSession": true,
+                    "sameSession": true
+                },
+                "memoryChallenge": {
+                    "randomBits": 128,
+                    "exactRecall": true,
+                    "suppliedToResumePrompt": false,
+                    "rawMarkerPersistedByValidator": false
+                },
+                "configuration": {
+                    "persistentAgentSettingsWritten": false,
+                    "additionalWorkstationBinary": false,
+                    "toolPermissionsGranted": false,
+                    "modelOverride": false,
+                    "nativeSessionPersistenceRequested": true
+                },
+                "history": "The native Claude history retains this harmless validation conversation, including its random marker. The validator does not read history files, remove native history, or save raw CLI output, the marker, or the real session ID in its evidence.",
+                "scope": "A new operating-system process resumes an exact native saved session after the first process exits. This is separate from same-process continuation, system reboot, crash recovery, or compaction.",
+                "sources": [
+                    "https://code.claude.com/docs/en/headless#continue-conversations",
+                    "https://code.claude.com/docs/en/cli-reference",
+                    "https://code.claude.com/docs/en/agent-sdk/sessions#resume-by-id"
+                ]
+            },
+            "counts": {
+                "logs": 17,
+                "metrics": 14,
+                "traces": 4
+            },
+            "eventNames": ["api_request", "assistant_response", "hook_registered", "managed_settings_resolved", "plugin_loaded", "user_prompt"],
+            "metricNames": ["claude_code.active_time.total", "claude_code.cost.usage", "claude_code.session.count", "claude_code.token.usage"],
+            "spanNames": ["claude_code.interaction", "claude_code.llm_request"],
+            "eventToIngestionLatencyMs": {
+                "samples": 35,
+                "minimum": 4,
+                "median": 49,
+                "maximum": 3897,
+                "negativeLatencySamples": 0,
+                "measurement": "Source event timestamp to receiver admission; includes native exporter batching and clock skew."
+            },
+            "telemetryCorrelation": {
+                "status": "PASS",
+                "sameSessionRecordCounts": {
+                    "beforeRestart": 18,
+                    "afterRestart": 17
+                },
+                "method": "Equality of pseudonymized native session IDs and received OTLP identifiers, split by source timestamps at second process launch; no restart event is inferred."
+            },
+            "ingestion": {
+                "clean": true,
+                "before": {
+                    "requests": 0,
+                    "receivedBytes": 0,
+                    "authenticationFailures": 0,
+                    "parsingFailures": 0,
+                    "overloads": 0,
+                    "timeouts": 0,
+                    "storageFailures": 0,
+                    "activeRequests": 0,
+                    "accepted": {
+                        "logs": 0,
+                        "metrics": 0,
+                        "traces": 0
+                    },
+                    "rejected": {
+                        "logs": 0,
+                        "metrics": 0,
+                        "traces": 0
+                    },
+                    "indeterminate": {
+                        "logs": 0,
+                        "metrics": 0,
+                        "traces": 0
+                    },
+                    "processingTimeMs": 0
+                },
+                "after": {
+                    "requests": 10,
+                    "receivedBytes": 22848,
+                    "authenticationFailures": 0,
+                    "parsingFailures": 0,
+                    "overloads": 0,
+                    "timeouts": 0,
+                    "storageFailures": 0,
+                    "activeRequests": 0,
+                    "accepted": {
+                        "logs": 17,
+                        "metrics": 14,
+                        "traces": 4
+                    },
+                    "rejected": {
+                        "logs": 0,
+                        "metrics": 0,
+                        "traces": 0
+                    },
+                    "indeterminate": {
+                        "logs": 0,
+                        "metrics": 0,
+                        "traces": 0
+                    },
+                    "processingTimeMs": 30.836599999998725
+                }
+            },
+            "status": "PASS"
+        },
+        "codex": {
+            "capturedAt": "2026-12-10T21:50:22.666Z",
+            "version": "codex-cli 0.174.0-alpha.17",
+            "authenticationBefore": {
+                "loggedIn": true,
+                "method": "ChatGPT",
+                "exitCode": 0
+            },
+            "authenticationAfter": {
+                "loggedIn": true,
+                "method": "ChatGPT",
+                "exitCode": 0
+            },
+            "authenticationUnchanged": "PASS",
+            "native": {
+                "checks": {
+                    "restart": {
+                        "status": "PASS",
+                        "count": 1,
+                        "evidence": ["Different native process PIDs; first process closed before the new process started; both exited cleanly"]
+                    },
+                    "persistedSessionResume": {
+                        "status": "PASS",
+                        "count": 1,
+                        "evidence": ["New native process resumed the exact saved thread and completed a new turn"]
+                    },
+                    "memoryPreserved": {
+                        "status": "PASS",
+                        "count": 1,
+                        "evidence": ["Exact random nonce recalled after process restart; recall prompt did not contain the nonce; no tools observed"]
+                    }
+                },
+                "sessionId": "id-fabb7f4203f5fabfa7a28d0a",
+                "phases": [
+                    {
+                        "name": "beforeExit",
+                        "nativeExecution": {
+                            "processId": "id-37c1478460fe667393ff40ea",
+                            "startedAt": "2026-12-10T21:50:09.351Z",
+                            "closedAt": "2026-12-10T21:50:14.358Z",
+                            "exitCode": 0,
+                            "timedOut": false,
+                            "durationMs": 5007,
+                            "outputBytes": 13612,
+                            "outputPersisted": false,
+                            "outputTruncated": false,
+                            "dialogueFailure": null,
+                            "nativeTestSessionPersisted": true
+                        },
+                        "session": "id-fabb7f4203f5fabfa7a28d0a",
+                        "turn": "id-5ff4779b00b862fa2ee049c5",
+                        "sessionResolved": true,
+                        "sameRequestedThread": true,
+                        "turnCompleted": true,
+                        "unsubscribeAccepted": true,
+                        "nativeHistoryPathPresent": true,
+                        "toolUseCount": 0,
+                        "notificationCounts": {
+                            "thread/started": 1,
+                            "turn/started": 1,
+                            "item/started": 2,
+                            "item/completed": 2,
+                            "item/agentMessage/delta": 2,
+                            "turn/completed": 1
+                        },
+                        "protocolErrors": []
+                    },
+                    {
+                        "name": "afterRestart",
+                        "nativeExecution": {
+                            "processId": "id-bab25a55b6926af148bf3476",
+                            "startedAt": "2026-12-10T21:50:14.358Z",
+                            "closedAt": "2026-12-10T21:50:19.072Z",
+                            "exitCode": 0,
+                            "timedOut": false,
+                            "durationMs": 4714,
+                            "outputBytes": 19640,
+                            "outputPersisted": false,
+                            "outputTruncated": false,
+                            "dialogueFailure": null,
+                            "nativeTestSessionPersisted": true
+                        },
+                        "session": "id-fabb7f4203f5fabfa7a28d0a",
+                        "turn": "id-5c053fd8193568b8cfbefa64",
+                        "sessionResolved": true,
+                        "sameRequestedThread": true,
+                        "turnCompleted": true,
+                        "unsubscribeAccepted": true,
+                        "nativeHistoryPathPresent": true,
+                        "toolUseCount": 0,
+                        "notificationCounts": {
+                            "turn/started": 1,
+                            "item/started": 2,
+                            "item/completed": 2,
+                            "item/agentMessage/delta": 19,
+                            "turn/completed": 1
+                        },
+                        "protocolErrors": []
+                    }
+                ],
+                "seedAcknowledged": true,
+                "differentProcesses": true,
+                "exitedBeforeRestart": true,
+                "resumedSamePersistedSession": true,
+                "exactRecall": true,
+                "recallPromptContainsNonce": false,
+                "source": "Existing native Codex app-server protocol with normal native session history",
+                "nativeHistory": "Harmless validation instructions and random nonce retained by native Codex history; runner does not persist the nonce or raw native output",
+                "limitations": [
+                    "Tests a graceful native process exit and subsequent cold session resume, not machine reboot or crash recovery",
+                    "Process observations and exact recall are evaluated separately from OTLP export coverage"
+                ]
+            },
+            "counts": {
+                "logs": 34,
+                "metrics": 377,
+                "traces": 2068
+            },
+            "eventNames": [
+                "codex.api_request",
+                "codex.conversation_starts",
+                "codex.sse_event",
+                "codex.startup_phase",
+                "codex.turn_profile",
+                "codex.turn_ttft",
+                "codex.user_prompt",
+                "codex.websocket_connect",
+                "codex.websocket_request",
+                "mcp.binding_catalog"
+            ],
+            "metricNames": [
+                "codex.app_server.codex_home.size_bytes",
+                "codex.apps.refresh.duration_ms",
+                "codex.auth.selection",
+                "codex.auth.selection.duration",
+                "codex.auth_storage.duration",
+                "codex.auth_storage.operation",
+                "codex.conversation.turn.count",
+                "codex.guardian.turn.blocking_ms",
+                "codex.hooks.run",
+                "codex.hooks.run.duration_ms",
+                "codex.mcp.binding_catalog.raw_definition_json_bytes",
+                "codex.mcp.protocol_discovery",
+                "codex.mcp.protocol_discovery.duration_ms",
+                "codex.mcp.tools.cache_publish.duration_ms",
+                "codex.mcp.tools.cache_write.duration_ms",
+                "codex.mcp.tools.fetch_uncached.duration_ms",
+                "codex.mcp.tools.list.duration_ms",
+                "codex.plugins.archive_verification",
+                "codex.plugins.archive_verification.duration_ms",
+                "codex.plugins.loaded_cache.event",
+                "codex.plugins.loaded_cache.load.duration_ms",
+                "codex.plugins.loaded_cache.request",
+                "codex.plugins.loaded_cache.wait.duration_ms",
+                "codex.process.start",
+                "codex.remote_models.fetch_update.duration_ms",
+                "codex.remote_models.load_cache.duration_ms",
+                "codex.responses.reasoning_items_removed",
+                "codex.responses.reasoning_replay",
+                "codex.rollout.size_bytes",
+                "codex.rollout_compression.materialize",
+                "codex.rollout_compression.read",
+                "codex.rollout_compression.read.io_duration_ms",
+                "codex.shell_snapshot",
+                "codex.shell_snapshot.duration_ms",
+                "codex.skills.catalog.entries",
+                "codex.sqlite.init.count",
+                "codex.sqlite.init.duration_ms",
+                "codex.startup.phase.duration_ms",
+                "codex.startup_prewarm.age_at_first_turn_ms",
+                "codex.startup_prewarm.duration_ms",
+                "codex.startup_prewarm.websocket_check",
+                "codex.thread.skills.description_truncated_chars",
+                "codex.thread.skills.enabled_total",
+                "codex.thread.skills.kept_total",
+                "codex.thread.skills.truncated",
+                "codex.thread.started",
+                "codex.thread.tools.fragment_bytes",
+                "codex.thread.tools.namespaces_total",
+                "codex.thread_history.sqlite_projection",
+                "codex.tools.registered",
+                "codex.turn.e2e_duration_ms",
+                "codex.turn.memory",
+                "codex.turn.network_proxy",
+                "codex.turn.pre_sampling.duration_ms",
+                "codex.turn.token_usage",
+                "codex.turn.tool.call",
+                "codex.turn.ttfm.duration_ms",
+                "codex.turn.ttft.duration_ms",
+                "codex.turn.unified_exec.running_processes",
+                "codex.websocket.connect",
+                "codex.websocket.connect.duration_ms",
+                "codex.websocket.continuation",
+                "codex.websocket.event",
+                "codex.websocket.event.duration_ms",
+                "codex.websocket.request",
+                "codex.websocket.request.duration_ms",
+                "codex.windows_system_config.namespace_squatting_probe"
+            ],
+            "spanNames": [
+                "add_collaboration_tools",
+                "add_core_tool_sources",
+                "add_core_utility_tools",
+                "add_mcp_resource_tools",
+                "add_shell_tools",
+                "agents_md.discover",
+                "agents_md.load",
+                "agents_md.refresh",
+                "app_server.serialized_request_queue",
+                "app_server.thread_start.attach_listener",
+                "app_server.thread_start.config_snapshot",
+                "app_server.thread_start.create_thread",
+                "app_server.thread_start.notify_started",
+                "app_server.thread_start.resolve_status",
+                "app_server.thread_start.send_response",
+                "app_server.thread_start.upsert_thread",
+                "append_dynamic_tool_runtimes",
+                "append_items",
+                "append_mcp_tools",
+                "append_tool_search_executor",
+                "apply_rollout_reconstruction",
+                "auth",
+                "build_extension_turn_input_items",
+                "build_model_visible_specs",
+                "build_prompt",
+                "build_skill_outcome",
+                "build_skills_and_plugins",
+                "build_tool_call",
+                "build_tool_router",
+                "built_tools",
+                "capability_roots.resolve",
+                "capability_roots.snapshot_for_step",
+                "capability_roots.snapshot_for_step_v2",
+                "capture_binding_with_metadata",
+                "cloud_catalog.prepare_locked",
+                "cloud_catalog.step.acquire_lock",
+                "codex.exec_server.http_request",
+                "codex.hooks.mcp_tool",
+                "codex.sampling",
+                "codex.turn_input",
+                "collect_explicit_skill_mentions",
+                "consume_startup_prewarm_for_regular_turn",
+                "emit_turn_start_lifecycle",
+                "endpoint_session.execute_with",
+                "environments.resolve",
+                "environments.snapshot",
+                "environments.wait_until_ready",
+                "exec_server.environment.wait_until_ready",
+                "extension_tool_executors",
+                "finalize_tool_router",
+                "flush_assistant_text_segments_all",
+                "flush_assistant_text_segments_for_item",
+                "fs.get_metadata",
+                "fs.read_file",
+                "get_default_model",
+                "get_model_info",
+                "get_or_build",
+                "handle_output_item_done",
+                "handle_responses",
+                "hosted_model_tool_specs",
+                "initialize",
+                "instructions.load",
+                "list_models",
+                "list_tools_for_client_uncached",
+                "list_tools_with_connector_ids",
+                "load",
+                "load_cached_codex_apps_server_info",
+                "load_cached_connector_runtime_for_identity",
+                "load_plugins_from_layer_stack",
+                "load_skill_prompts",
+                "load_with_cli_overrides",
+                "make_rmcp_client",
+                "mcp.binding.cache_lock_wait",
+                "mcp.binding.capture",
+                "mcp.binding.catalog_capture",
+                "mcp.binding.catalog_revision_wait",
+                "mcp.binding.normalize_tools",
+                "mcp.binding.server_startup_wait",
+                "mcp.binding.startup_wait",
+                "mcp.catalog.read_snapshot",
+                "mcp.http.request",
+                "mcp.request",
+                "mcp.runtime.apps_catalog_wait",
+                "mcp.runtime.prewarm",
+                "mcp.runtime.refresh",
+                "mcp.runtime.refresh_hold",
+                "mcp.runtime.refresh_if_dirty",
+                "mcp.runtime.refresh_wait",
+                "mcp.runtime.resolve_for_step",
+                "mcp.runtime_config.project_for_step",
+                "mcp.tools.list_page",
+                "mcp.tools.prepare_for_model",
+                "merge_connector_selection",
+                "merge_into_namespaces",
+                "model_client.stream_responses_websocket",
+                "model_client.websocket_connection",
+                "new",
+                "op.dispatch.shutdown",
+                "op.dispatch.turn_input",
+                "persist_rollout_items",
+                "plugins.cloud.refresh_cloud_catalog",
+                "plugins.recommendations.fetch_catalog",
+                "plugins.recommendations.load",
+                "plugins.select_for_step",
+                "plugins_for_config",
+                "realtime_conversation.running_state",
+                "receiving",
+                "receiving_stream",
+                "recommended_plugin_candidates_for_config",
+                "recommended_plugins_mode_for_config",
+                "record_context_updates_and_set_reference_context_item",
+                "record_conversation_items",
+                "regular_task.prepare_run_turn",
+                "render_available_skills",
+                "responses_websocket.connect",
+                "responses_websocket.stream_request",
+                "resume_running_thread",
+                "run_hooks_and_record_inputs",
+                "run_legacy_after_agent_hook",
+                "run_pending_session_start_hooks",
+                "run_pre_sampling_compact",
+                "run_sampling_request",
+                "run_session_end_hooks",
+                "run_turn",
+                "run_turn.collect_post_sampling_state",
+                "run_turn.prepare_sampling_request_input",
+                "run_turn_stop_hooks",
+                "send_raw_response_items",
+                "serve_inner",
+                "session.flush_rollout",
+                "session_init",
+                "session_init.auth_mcp",
+                "session_init.mcp_manager_init",
+                "session_init.plugin_skill_warmup",
+                "session_init.required_mcp_wait",
+                "session_init.state_db",
+                "session_init.thread_name_lookup",
+                "session_init.thread_persistence",
+                "session_loop",
+                "session_task.run",
+                "session_task.turn",
+                "set_previous_turn_settings",
+                "shell_snapshot",
+                "skills.executor.refresh_executor_catalog",
+                "skills.host.discover_catalog",
+                "skills.host.snapshot_for_step",
+                "skills_for_config",
+                "start_server_task",
+                "startup_prewarm",
+                "startup_prewarm.resolve",
+                "step_context.capture",
+                "stream_request",
+                "thread/resume",
+                "thread/start",
+                "thread/unsubscribe",
+                "thread_spawn",
+                "track_turn_resolved_config_analytics",
+                "transport_worker",
+                "try_run_sampling_request",
+                "turn/start",
+                "turn_context.build",
+                "turn_context.make",
+                "turn_diff_display_roots",
+                "world_state.build"
+            ],
+            "eventToIngestionLatencyMs": {
+                "samples": 2479,
+                "minimum": 0.8944,
+                "median": 428.1588,
+                "maximum": 4580.566,
+                "negativeLatencySamples": 0,
+                "measurement": "Source event timestamp to receiver admission; includes native exporter batching and clock skew."
+            },
+            "telemetryCorrelation": {
+                "status": "PASS",
+                "sameSessionRecordCounts": {
+                    "beforeRestart": 30,
+                    "afterRestart": 28
+                },
+                "method": "Equality of pseudonymized native session IDs and received OTLP identifiers, split by source timestamps at second process launch; no restart event is inferred."
+            },
+            "ingestion": {
+                "clean": true,
+                "before": {
+                    "requests": 0,
+                    "receivedBytes": 0,
+                    "authenticationFailures": 0,
+                    "parsingFailures": 0,
+                    "overloads": 0,
+                    "timeouts": 0,
+                    "storageFailures": 0,
+                    "activeRequests": 0,
+                    "accepted": {
+                        "logs": 0,
+                        "metrics": 0,
+                        "traces": 0
+                    },
+                    "rejected": {
+                        "logs": 0,
+                        "metrics": 0,
+                        "traces": 0
+                    },
+                    "indeterminate": {
+                        "logs": 0,
+                        "metrics": 0,
+                        "traces": 0
+                    },
+                    "processingTimeMs": 0
+                },
+                "after": {
+                    "requests": 22,
+                    "receivedBytes": 1096994,
+                    "authenticationFailures": 0,
+                    "parsingFailures": 0,
+                    "overloads": 0,
+                    "timeouts": 0,
+                    "storageFailures": 0,
+                    "activeRequests": 0,
+                    "accepted": {
+                        "logs": 34,
+                        "metrics": 377,
+                        "traces": 2068
+                    },
+                    "rejected": {
+                        "logs": 0,
+                        "metrics": 0,
+                        "traces": 0
+                    },
+                    "indeterminate": {
+                        "logs": 0,
+                        "metrics": 0,
+                        "traces": 0
+                    },
+                    "processingTimeMs": 264.19939999999997
+                }
+            },
+            "status": "PASS"
+        }
+    }
+}

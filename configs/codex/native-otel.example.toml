@@ -1,0 +1,12 @@
+# Fragment for user-level configuration. Merge without replacing existing settings.
+# For a reversible test, use native -c overrides as scripts/live-validation.mjs does.
+[otel]
+environment = "cyan-validation"
+log_user_prompt = false
+log_agent_responses = false
+log_guardian_assessments = false
+log_sse_deltas = false
+tool_result = { max_bytes = 0 }
+exporter = { otlp-http = { endpoint = "http://127.0.0.1:4318/v1/logs", protocol = "binary", headers = { Authorization = "Bearer REPLACE_WITH_SOURCE_INGESTION_TOKEN" } } }
+metrics_exporter = { otlp-http = { endpoint = "http://127.0.0.1:4318/v1/metrics", protocol = "binary", headers = { Authorization = "Bearer REPLACE_WITH_SOURCE_INGESTION_TOKEN" } } }
+trace_exporter = { otlp-http = { endpoint = "http://127.0.0.1:4318/v1/traces", protocol = "binary", headers = { Authorization = "Bearer REPLACE_WITH_SOURCE_INGESTION_TOKEN" } } }

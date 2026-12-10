@@ -1,0 +1,337 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "MCP OpenTelemetry configuration",
+    "description": "Configuration validated before startup. Anonymous mode requires the separate --dev CLI flag. Sources resolve credentials from named environment variables.",
+    "type": "object",
+    "properties": {
+        "receiver": {
+            "type": "object",
+            "properties": {
+                "host": {
+                    "type": "string",
+                    "enum": ["127.0.0.1", "::1", "::ffff:127.0.0.1"],
+                    "default": "127.0.0.1"
+                },
+                "port": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 65535,
+                    "default": 4318
+                },
+                "maxPayloadBytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 1048576
+                },
+                "maxDecompressedBytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 8388608
+                },
+                "maxConcurrentRequests": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1024,
+                    "default": 8
+                },
+                "maxRecordsPerBatch": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000,
+                    "default": 10000
+                },
+                "requestTimeoutMs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 10000
+                },
+                "maxRequestsPerSourcePerMinute": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 600
+                }
+            },
+            "required": [],
+            "additionalProperties": false
+        },
+        "sources": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "sourceId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                    },
+                    "tenantId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                    },
+                    "tokenEnv": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                    }
+                },
+                "required": ["sourceId", "tenantId", "tokenEnv"],
+                "additionalProperties": false
+            }
+        },
+        "storage": {
+            "type": "object",
+            "properties": {
+                "maxRecords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                },
+                "maxBytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                },
+                "maxServices": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                },
+                "maxSources": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                },
+                "maxQueryResults": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                },
+                "retentionMs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                }
+            },
+            "required": [],
+            "additionalProperties": false
+        },
+        "privacy": {
+            "type": "object",
+            "properties": {
+                "storeLogBodies": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "storeSensitiveContent": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "allowedAttributeKeys": {
+                    "type": "array",
+                    "maxItems": 1000,
+                    "items": {
+                        "type": "string",
+                        "maxLength": 256
+                    }
+                },
+                "deniedAttributeKeys": {
+                    "type": "array",
+                    "maxItems": 1000,
+                    "items": {
+                        "type": "string",
+                        "maxLength": 256
+                    }
+                },
+                "maxAttributes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 128
+                },
+                "maxAttributeLength": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 4096
+                },
+                "maxDepth": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 32
+                }
+            },
+            "required": [],
+            "additionalProperties": false
+        },
+        "broker": {
+            "type": "object",
+            "properties": {
+                "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^wss?://",
+                    "description": "WebSocket origin without credentials or a provider path. Remote publication requires wss and a provider secret."
+                },
+                "slotName": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$",
+                    "default": "opentelemetry"
+                },
+                "secretEnv": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                },
+                "reconnectDelayMs": {
+                    "type": "integer",
+                    "minimum": 50,
+                    "maximum": 300000,
+                    "default": 1000
+                },
+                "maxReconnectDelayMs": {
+                    "type": "integer",
+                    "minimum": 50,
+                    "maximum": 300000,
+                    "default": 30000
+                }
+            },
+            "required": ["url"],
+            "additionalProperties": false
+        },
+        "events": {
+            "type": "object",
+            "description": "MCP Events Beta: tenant-scoped volatile observation availability and bounded renewable streams.",
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Requires broker notification authorization: Broker 1.16 uses the auth.methodCapabilities mapping in configs/broker.events.fragment.json."
+                },
+                "capacityPerTenant": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 64
+                },
+                "maxTenants": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 256
+                },
+                "maxBytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 8388608
+                },
+                "retentionMs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 300000
+                },
+                "coalesceMs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647,
+                    "default": 100
+                },
+                "maxPayloadBytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 2048
+                },
+                "maxStreams": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 64
+                },
+                "maxStreamsPerTenant": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 8
+                },
+                "maxPollEvents": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 100
+                },
+                "maxPollBytes": {
+                    "type": "integer",
+                    "minimum": 256,
+                    "maximum": 2147483647,
+                    "default": 1048576
+                },
+                "authorizationTimeoutMs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 2000
+                },
+                "authorizationIntervalMs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 1000
+                },
+                "maxConcurrentAuthorizations": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 128
+                },
+                "heartbeatMs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 300000,
+                    "default": 1000
+                },
+                "streamLeaseMs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 30000
+                },
+                "maxPendingNotifications": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647,
+                    "default": 128
+                },
+                "maxPendingBytes": {
+                    "type": "integer",
+                    "minimum": 1024,
+                    "maximum": 2147483647,
+                    "default": 524288
+                },
+                "maxStreamNotifications": {
+                    "type": "integer",
+                    "minimum": 3,
+                    "maximum": 2147483647,
+                    "default": 512
+                },
+                "maxStreamBytes": {
+                    "type": "integer",
+                    "minimum": 1024,
+                    "maximum": 2147483647,
+                    "default": 1048576
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "required": [],
+    "additionalProperties": false
+}

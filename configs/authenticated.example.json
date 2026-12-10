@@ -1,0 +1,25 @@
+{
+    "receiver": {
+        "host": "127.0.0.1",
+        "port": 4318
+    },
+    "sources": [
+        {
+            "sourceId": "workstation",
+            "tenantId": "default",
+            "tokenEnv": "MCP_OTEL_INGEST_TOKEN"
+        }
+    ],
+    "broker": {
+        "url": "ws://127.0.0.1:3000",
+        "slotName": "opentelemetry",
+        "secretEnv": "MCP_OTEL_PROVIDER_SECRET"
+    },
+    "privacy": {
+        "storeLogBodies": false,
+        "storeSensitiveContent": false
+    },
+    "events": {
+        "enabled": true
+    }
+}

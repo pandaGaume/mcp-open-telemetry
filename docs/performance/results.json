@@ -1,0 +1,562 @@
+{
+    "recordedAt": "2026-12-10T17:31:14.161Z",
+    "benchmarkKind": "synthetic OTLP/HTTP Protobuf logs; not native agent connectivity evidence",
+    "environment": {
+        "node": "v22.20.0",
+        "platform": "win32",
+        "architecture": "x64",
+        "osRelease": "10.0.26300",
+        "logicalCpuCount": 16,
+        "cpuModel": "Intel(R) Core(TM) Ultra 7 255H",
+        "totalMemoryBytes": 68137205760,
+        "gcExposed": true,
+        "process": "emitter and receiver share one Node process",
+        "gitHead": null,
+        "sourceState": "local working tree; benchmark identifies built JavaScript artifacts by SHA-256"
+    },
+    "artifactHashes": {
+        "dist/chunk-4VDNXUXW.js": "53f8c14677ff1d3edbbbe3bb548ff45f9bbe7eb10f39178fdb62ec6933da0a60",
+        "dist/chunk-JTXUHRAB.js": "6cd7ace7cbdc79b9bedea111e8653a88c17b3c269461aa992b145f3701fa1116",
+        "dist/cli.js": "370463ffeaa27d7b0ca121b3c7f20370c87fd478622e97da1aeabdf966c2054d",
+        "dist/index.js": "edd5aaf44a46760c034701a19472838268d18a36874355d11312abfdc4d172ff",
+        "dist/protocol/index.js": "c04dea4fdc788d9ef225c60c3510b99b0e9936a6256679a8ace772fed257bb59"
+    },
+    "builtArtifactsChangedDuringRun": false,
+    "methodology": {
+        "warmupSeparateStore": true,
+        "warmupRecords": 1000,
+        "load": "saturated closed-loop: each of 20 independent source clients waits for its own request before sending the next batch",
+        "requestLatency": "fetch start through complete response body, excluding encoding; includes local transport and receiver",
+        "throughput": "acknowledged records divided by timed workload wall time; encoding occurs before timing",
+        "pipelineLatency": "ingest call through completed in-memory append, including deterministic privacy processing",
+        "memory": "single shared process; emitter, HTTP client, receiver, decoded objects and store all contribute; sampled every 10 ms and at pipeline entry/exit; GC and shared workstation activity make deltas noisy",
+        "durability": "bounded process memory only; every stored record is lost on restart",
+        "scope": "logs only; metrics and trace throughput are not measured; no external SDK, Collector or native agent exporter used"
+    },
+    "target": {
+        "acceptedRecordsPerSecond": 1000,
+        "observed": 6578.66,
+        "metInThisRun": true
+    },
+    "scenarios": [
+        {
+            "name": "throughput",
+            "startedAt": "2026-12-10T17:31:10.734Z",
+            "sourceCount": 20,
+            "clientConcurrency": 20,
+            "batchSize": 50,
+            "roundsPerSource": 20,
+            "totalRecords": 20000,
+            "encodedRequestBytes": {
+                "minimum": 7707,
+                "maximum": 7708,
+                "total": 3083000
+            },
+            "paddingBytesPerRecord": 32,
+            "elapsedMs": 3040.135,
+            "acceptedRecordsPerSecond": 6578.66,
+            "httpResponsesByStatus": {
+                "200": 400
+            },
+            "acknowledgedRecords": 20000,
+            "permanentRejectedRecords": 0,
+            "retryableUnacknowledgedRecords": 0,
+            "transportUnknownRecords": 0,
+            "requestRoundTripLatency": {
+                "count": 400,
+                "p50Ms": 137.65,
+                "p95Ms": 282.302,
+                "maximumMs": 343.048
+            },
+            "successfulRequestRoundTripLatency": {
+                "count": 400,
+                "p50Ms": 137.65,
+                "p95Ms": 282.302,
+                "maximumMs": 343.048
+            },
+            "pipelineLatency": {
+                "count": 400,
+                "p50Ms": 5.252,
+                "p95Ms": 14.144,
+                "maximumMs": 18.759
+            },
+            "limits": {
+                "maxRecords": 50000,
+                "maxBytes": 33554432,
+                "maxConcurrentRequests": 32
+            },
+            "storage": {
+                "store": "memory",
+                "durability": "memory",
+                "records": 20000,
+                "bytes": 16784894,
+                "accepted": 20000,
+                "rejected": 0,
+                "expired": 0,
+                "retention": {
+                    "maxAgeMs": 600000
+                },
+                "limits": {
+                    "maxRecords": 50000,
+                    "maxBytes": 33554432,
+                    "maxServices": 100,
+                    "maxSources": 100,
+                    "maxQueryResults": 100
+                },
+                "acknowledgement": "Accepted into bounded process memory; lost on restart. Tenant counters cover retained active tenant state.",
+                "queryCapabilities": {
+                    "nanosecondTime": true,
+                    "tenantIsolation": true,
+                    "pagination": true,
+                    "aggregations": false
+                }
+            },
+            "receiver": {
+                "requests": 400,
+                "receivedBytes": 3083000,
+                "authenticationFailures": 0,
+                "parsingFailures": 0,
+                "overloads": 0,
+                "timeouts": 0,
+                "storageFailures": 0,
+                "activeRequests": 0,
+                "accepted": {
+                    "logs": 20000,
+                    "metrics": 0,
+                    "traces": 0
+                },
+                "rejected": {
+                    "logs": 0,
+                    "metrics": 0,
+                    "traces": 0
+                },
+                "processingTimeMs": 2757.230099999999
+            },
+            "memory": {
+                "unit": "bytes",
+                "before": {
+                    "rss": 81354752,
+                    "heapUsed": 10882120,
+                    "external": 8287715
+                },
+                "after": {
+                    "rss": 171372544,
+                    "heapUsed": 86835272,
+                    "external": 7615246
+                },
+                "delta": {
+                    "rss": 90017792,
+                    "heapUsed": 75953152,
+                    "external": -672469
+                },
+                "sampledPeak": {
+                    "rss": 171372544,
+                    "heapUsed": 96332624,
+                    "external": 8727042
+                }
+            },
+            "sampledPeakActiveRequests": 1,
+            "invariants": {
+                "recordAccountingComplete": true,
+                "noTransportUnknowns": true,
+                "recordsBounded": true,
+                "bytesBounded": true,
+                "activeRequestsBounded": true,
+                "storedMatchesAcknowledged": true,
+                "acceptedCounterMatchesAcknowledged": true
+            },
+            "mcpSample": {
+                "transport": "Core loopback, not a network broker",
+                "returnedRecords": 3,
+                "elapsedMs": 8.362,
+                "exactTimestampStrings": true,
+                "tenantAndSourceVerified": true
+            }
+        },
+        {
+            "name": "record-capacity-overload",
+            "startedAt": "2026-12-10T17:31:13.828Z",
+            "sourceCount": 20,
+            "clientConcurrency": 20,
+            "batchSize": 60,
+            "roundsPerSource": 2,
+            "totalRecords": 2400,
+            "encodedRequestBytes": {
+                "minimum": 9217,
+                "maximum": 9218,
+                "total": 368700
+            },
+            "paddingBytesPerRecord": 32,
+            "elapsedMs": 212.58,
+            "acceptedRecordsPerSecond": 470.41,
+            "httpResponsesByStatus": {
+                "200": 2,
+                "503": 38
+            },
+            "acknowledgedRecords": 100,
+            "permanentRejectedRecords": 20,
+            "retryableUnacknowledgedRecords": 2280,
+            "transportUnknownRecords": 0,
+            "requestRoundTripLatency": {
+                "count": 40,
+                "p50Ms": 102.622,
+                "p95Ms": 114.021,
+                "maximumMs": 116.027
+            },
+            "successfulRequestRoundTripLatency": {
+                "count": 2,
+                "p50Ms": 95.541,
+                "p95Ms": 96.639,
+                "maximumMs": 96.639
+            },
+            "pipelineLatency": {
+                "count": 40,
+                "p50Ms": 1.685,
+                "p95Ms": 2.347,
+                "maximumMs": 2.729
+            },
+            "limits": {
+                "maxRecords": 100,
+                "maxBytes": 1048576,
+                "maxConcurrentRequests": 32
+            },
+            "storage": {
+                "store": "memory",
+                "durability": "memory",
+                "records": 100,
+                "bytes": 83572,
+                "accepted": 100,
+                "rejected": 2300,
+                "expired": 0,
+                "retention": {
+                    "maxAgeMs": 600000
+                },
+                "limits": {
+                    "maxRecords": 100,
+                    "maxBytes": 1048576,
+                    "maxServices": 100,
+                    "maxSources": 100,
+                    "maxQueryResults": 100
+                },
+                "acknowledgement": "Accepted into bounded process memory; lost on restart. Tenant counters cover retained active tenant state.",
+                "queryCapabilities": {
+                    "nanosecondTime": true,
+                    "tenantIsolation": true,
+                    "pagination": true,
+                    "aggregations": false
+                }
+            },
+            "receiver": {
+                "requests": 40,
+                "receivedBytes": 368700,
+                "authenticationFailures": 0,
+                "parsingFailures": 0,
+                "overloads": 38,
+                "timeouts": 0,
+                "storageFailures": 0,
+                "activeRequests": 0,
+                "accepted": {
+                    "logs": 100,
+                    "metrics": 0,
+                    "traces": 0
+                },
+                "rejected": {
+                    "logs": 2300,
+                    "metrics": 0,
+                    "traces": 0
+                },
+                "processingTimeMs": 138.9896000000008
+            },
+            "memory": {
+                "unit": "bytes",
+                "before": {
+                    "rss": 172896256,
+                    "heapUsed": 12180680,
+                    "external": 11030363
+                },
+                "after": {
+                    "rss": 169967616,
+                    "heapUsed": 18315912,
+                    "external": 7623991
+                },
+                "delta": {
+                    "rss": -2928640,
+                    "heapUsed": 6135232,
+                    "external": -3406372
+                },
+                "sampledPeak": {
+                    "rss": 172896256,
+                    "heapUsed": 28715944,
+                    "external": 11030363
+                }
+            },
+            "sampledPeakActiveRequests": 1,
+            "invariants": {
+                "recordAccountingComplete": true,
+                "noTransportUnknowns": true,
+                "recordsBounded": true,
+                "bytesBounded": true,
+                "activeRequestsBounded": true,
+                "storedMatchesAcknowledged": true,
+                "acceptedCounterMatchesAcknowledged": true
+            }
+        },
+        {
+            "name": "byte-capacity-overload",
+            "startedAt": "2026-12-10T17:31:14.065Z",
+            "sourceCount": 20,
+            "clientConcurrency": 20,
+            "batchSize": 10,
+            "roundsPerSource": 1,
+            "totalRecords": 200,
+            "encodedRequestBytes": {
+                "minimum": 21859,
+                "maximum": 21860,
+                "total": 437190
+            },
+            "paddingBytesPerRecord": 2048,
+            "elapsedMs": 56.683,
+            "acceptedRecordsPerSecond": 88.21,
+            "httpResponsesByStatus": {
+                "200": 1,
+                "503": 19
+            },
+            "acknowledgedRecords": 5,
+            "permanentRejectedRecords": 5,
+            "retryableUnacknowledgedRecords": 190,
+            "transportUnknownRecords": 0,
+            "requestRoundTripLatency": {
+                "count": 20,
+                "p50Ms": 51.54,
+                "p95Ms": 52.721,
+                "maximumMs": 53.156
+            },
+            "successfulRequestRoundTripLatency": {
+                "count": 1,
+                "p50Ms": 50.103,
+                "p95Ms": 50.103,
+                "maximumMs": 50.103
+            },
+            "pipelineLatency": {
+                "count": 20,
+                "p50Ms": 0.41,
+                "p95Ms": 0.665,
+                "maximumMs": 0.791
+            },
+            "limits": {
+                "maxRecords": 100,
+                "maxBytes": 16384,
+                "maxConcurrentRequests": 32
+            },
+            "storage": {
+                "store": "memory",
+                "durability": "memory",
+                "records": 5,
+                "bytes": 14250,
+                "accepted": 5,
+                "rejected": 195,
+                "expired": 0,
+                "retention": {
+                    "maxAgeMs": 600000
+                },
+                "limits": {
+                    "maxRecords": 100,
+                    "maxBytes": 16384,
+                    "maxServices": 100,
+                    "maxSources": 100,
+                    "maxQueryResults": 100
+                },
+                "acknowledgement": "Accepted into bounded process memory; lost on restart. Tenant counters cover retained active tenant state.",
+                "queryCapabilities": {
+                    "nanosecondTime": true,
+                    "tenantIsolation": true,
+                    "pagination": true,
+                    "aggregations": false
+                }
+            },
+            "receiver": {
+                "requests": 20,
+                "receivedBytes": 437190,
+                "authenticationFailures": 0,
+                "parsingFailures": 0,
+                "overloads": 19,
+                "timeouts": 0,
+                "storageFailures": 0,
+                "activeRequests": 0,
+                "accepted": {
+                    "logs": 5,
+                    "metrics": 0,
+                    "traces": 0
+                },
+                "rejected": {
+                    "logs": 195,
+                    "metrics": 0,
+                    "traces": 0
+                },
+                "processingTimeMs": 27.637899999999718
+            },
+            "memory": {
+                "unit": "bytes",
+                "before": {
+                    "rss": 178425856,
+                    "heapUsed": 11881088,
+                    "external": 12672453
+                },
+                "after": {
+                    "rss": 170835968,
+                    "heapUsed": 20910480,
+                    "external": 6727022
+                },
+                "delta": {
+                    "rss": -7589888,
+                    "heapUsed": 9029392,
+                    "external": -5945431
+                },
+                "sampledPeak": {
+                    "rss": 178425856,
+                    "heapUsed": 20909048,
+                    "external": 12672453
+                }
+            },
+            "sampledPeakActiveRequests": 1,
+            "invariants": {
+                "recordAccountingComplete": true,
+                "noTransportUnknowns": true,
+                "recordsBounded": true,
+                "bytesBounded": true,
+                "activeRequestsBounded": true,
+                "storedMatchesAcknowledged": true,
+                "acceptedCounterMatchesAcknowledged": true
+            }
+        },
+        {
+            "name": "concurrency-overload",
+            "startedAt": "2026-12-10T17:31:14.131Z",
+            "sourceCount": 20,
+            "clientConcurrency": 20,
+            "batchSize": 1,
+            "roundsPerSource": 1,
+            "totalRecords": 20,
+            "encodedRequestBytes": {
+                "minimum": 308,
+                "maximum": 309,
+                "total": 6170
+            },
+            "paddingBytesPerRecord": 32,
+            "elapsedMs": 29.486,
+            "acceptedRecordsPerSecond": 135.66,
+            "httpResponsesByStatus": {
+                "200": 4,
+                "503": 16
+            },
+            "acknowledgedRecords": 4,
+            "permanentRejectedRecords": 0,
+            "retryableUnacknowledgedRecords": 16,
+            "transportUnknownRecords": 0,
+            "requestRoundTripLatency": {
+                "count": 20,
+                "p50Ms": 25.109,
+                "p95Ms": 28.656,
+                "maximumMs": 29.056
+            },
+            "successfulRequestRoundTripLatency": {
+                "count": 4,
+                "p50Ms": 28.58,
+                "p95Ms": 29.056,
+                "maximumMs": 29.056
+            },
+            "pipelineLatency": {
+                "count": 4,
+                "p50Ms": 4.418,
+                "p95Ms": 5.28,
+                "maximumMs": 5.28
+            },
+            "limits": {
+                "maxRecords": 100,
+                "maxBytes": 1048576,
+                "maxConcurrentRequests": 4
+            },
+            "storage": {
+                "store": "memory",
+                "durability": "memory",
+                "records": 4,
+                "bytes": 3336,
+                "accepted": 4,
+                "rejected": 0,
+                "expired": 0,
+                "retention": {
+                    "maxAgeMs": 600000
+                },
+                "limits": {
+                    "maxRecords": 100,
+                    "maxBytes": 1048576,
+                    "maxServices": 100,
+                    "maxSources": 100,
+                    "maxQueryResults": 100
+                },
+                "acknowledgement": "Accepted into bounded process memory; lost on restart. Tenant counters cover retained active tenant state.",
+                "queryCapabilities": {
+                    "nanosecondTime": true,
+                    "tenantIsolation": true,
+                    "pagination": true,
+                    "aggregations": false
+                }
+            },
+            "receiver": {
+                "requests": 20,
+                "receivedBytes": 1232,
+                "authenticationFailures": 0,
+                "parsingFailures": 0,
+                "overloads": 16,
+                "timeouts": 0,
+                "storageFailures": 0,
+                "activeRequests": 0,
+                "accepted": {
+                    "logs": 4,
+                    "metrics": 0,
+                    "traces": 0
+                },
+                "rejected": {
+                    "logs": 0,
+                    "metrics": 0,
+                    "traces": 0
+                },
+                "processingTimeMs": 23.282999999999447
+            },
+            "memory": {
+                "unit": "bytes",
+                "before": {
+                    "rss": 169304064,
+                    "heapUsed": 12053672,
+                    "external": 6832526
+                },
+                "after": {
+                    "rss": 166473728,
+                    "heapUsed": 14871848,
+                    "external": 4237067
+                },
+                "delta": {
+                    "rss": -2830336,
+                    "heapUsed": 2818176,
+                    "external": -2595459
+                },
+                "sampledPeak": {
+                    "rss": 169304064,
+                    "heapUsed": 14870416,
+                    "external": 6832526
+                }
+            },
+            "sampledPeakActiveRequests": 4,
+            "invariants": {
+                "recordAccountingComplete": true,
+                "noTransportUnknowns": true,
+                "recordsBounded": true,
+                "bytesBounded": true,
+                "activeRequestsBounded": true,
+                "storedMatchesAcknowledged": true,
+                "acceptedCounterMatchesAcknowledged": true
+            }
+        }
+    ],
+    "allInvariantsPassed": true
+}

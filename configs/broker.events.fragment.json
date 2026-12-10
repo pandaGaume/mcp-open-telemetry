@@ -1,0 +1,11 @@
+{
+    "auth": {
+        "methodCapabilities": {
+            "notifications/events/active": "mcp.events.read",
+            "notifications/events/event": "mcp.events.read",
+            "notifications/events/heartbeat": "mcp.events.read",
+            "notifications/events/error": "mcp.events.read",
+            "notifications/events/terminated": "mcp.events.read"
+        }
+    }
+}

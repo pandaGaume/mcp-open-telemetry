@@ -1,0 +1,2826 @@
+{
+    "provenance": "Actual native exporter data retrieved through authenticated MCP during a two-process restart test",
+    "capturedAt": "2026-12-10T21:46:55.665Z",
+    "totalObservedCounts": {
+        "logs": 17,
+        "metrics": 14,
+        "traces": 4
+    },
+    "sanitization": "Bodies and arbitrary strings removed; identity and trace fields pseudonymized using an unsaved per-run HMAC salt. Native challenge values are not retained.",
+    "sampling": "First and last 40 records per signal, deduplicated; at most 80 per signal",
+    "records": {
+        "logs": [
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:45.754Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-860e3994c927e0470951d877",
+                "timeUnixNano": "1796939204635000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939204635000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "managed_settings_resolved"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "0"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "observedTimeUnixNano": "1796939204635000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:45.754Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-87d7aff15e7f0892c45daa14",
+                "timeUnixNano": "1796939204778000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939204778000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "hook_registered"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "1"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "flags": 1,
+                    "traceId": "7ec9feecb9fd89ac42e6fba5422d9d7b",
+                    "spanId": "26f44768dc7e9afe",
+                    "observedTimeUnixNano": "1796939204778000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:45.754Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-57ad6df300eea0c3f1911b74",
+                "timeUnixNano": "1796939204778000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939204778000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "plugin_loaded"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "2"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "flags": 1,
+                    "traceId": "7ec9feecb9fd89ac42e6fba5422d9d7b",
+                    "spanId": "26f44768dc7e9afe",
+                    "observedTimeUnixNano": "1796939204778000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:45.754Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-139c95a2991edcfaf71c88c5",
+                "timeUnixNano": "1796939204779000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939204779000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "plugin_loaded"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "3"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "flags": 1,
+                    "traceId": "7ec9feecb9fd89ac42e6fba5422d9d7b",
+                    "spanId": "26f44768dc7e9afe",
+                    "observedTimeUnixNano": "1796939204779000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:45.754Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-ce484f9698ceeb0624d2f26f",
+                "timeUnixNano": "1796939204779000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939204779000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "plugin_loaded"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "4"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "flags": 1,
+                    "traceId": "7ec9feecb9fd89ac42e6fba5422d9d7b",
+                    "spanId": "26f44768dc7e9afe",
+                    "observedTimeUnixNano": "1796939204779000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:45.754Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-02960f9a2fe3ab583dee8fe0",
+                "timeUnixNano": "1796939204779000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939204779000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "plugin_loaded"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "5"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "flags": 1,
+                    "traceId": "7ec9feecb9fd89ac42e6fba5422d9d7b",
+                    "spanId": "26f44768dc7e9afe",
+                    "observedTimeUnixNano": "1796939204779000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:45.754Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-f0785b53f4686c216e5046e1",
+                "timeUnixNano": "1796939204838000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939204838000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "user_prompt"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "6"
+                            }
+                        },
+                        {
+                            "key": "prompt_length",
+                            "value": {
+                                "stringValue": "357"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "flags": 1,
+                    "traceId": "7ec9feecb9fd89ac42e6fba5422d9d7b",
+                    "spanId": "26f44768dc7e9afe",
+                    "observedTimeUnixNano": "1796939204838000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:48.643Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-12e806b4f539562b00db122a",
+                "timeUnixNano": "1796939208594000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939208594000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "api_request"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "7"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "claude-opus-5"
+                            }
+                        },
+                        {
+                            "key": "input_tokens",
+                            "value": {
+                                "intValue": "2"
+                            }
+                        },
+                        {
+                            "key": "output_tokens",
+                            "value": {
+                                "intValue": "4"
+                            }
+                        },
+                        {
+                            "key": "cache_read_tokens",
+                            "value": {
+                                "intValue": "535"
+                            }
+                        },
+                        {
+                            "key": "cache_creation_tokens",
+                            "value": {
+                                "intValue": "5598"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "intValue": "3716"
+                            }
+                        },
+                        {
+                            "key": "request_id",
+                            "value": {
+                                "stringValue": "id-0585cbd97150a2a933e52b8a"
+                            }
+                        },
+                        {
+                            "key": "client_request_id",
+                            "value": {
+                                "stringValue": "id-57637d62d424f47afad3c8f8"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "flags": 1,
+                    "traceId": "7ec9feecb9fd89ac42e6fba5422d9d7b",
+                    "spanId": "26f44768dc7e9afe",
+                    "observedTimeUnixNano": "1796939208594000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:48.643Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-88daaf49cc8ac13c895681e4",
+                "timeUnixNano": "1796939208594000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939208594000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "assistant_response"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "8"
+                            }
+                        },
+                        {
+                            "key": "response_length",
+                            "value": {
+                                "intValue": "5"
+                            }
+                        },
+                        {
+                            "key": "request_id",
+                            "value": {
+                                "stringValue": "id-0585cbd97150a2a933e52b8a"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "claude-opus-5"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "flags": 1,
+                    "traceId": "7ec9feecb9fd89ac42e6fba5422d9d7b",
+                    "spanId": "26f44768dc7e9afe",
+                    "observedTimeUnixNano": "1796939208594000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:50.923Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-75a5465d1768fcb4e5734566",
+                "timeUnixNano": "1796939209791000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939209791000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "managed_settings_resolved"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "0"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "observedTimeUnixNano": "1796939209791000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:50.923Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-31f93ba9364b4c7eb2eacc2c",
+                "timeUnixNano": "1796939209930000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939209930000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "hook_registered"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "1"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "observedTimeUnixNano": "1796939209930000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:50.923Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-ef3fd9d7c562a31c0fb4707a",
+                "timeUnixNano": "1796939209931000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939209931000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "plugin_loaded"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "2"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "observedTimeUnixNano": "1796939209931000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:50.923Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-8c6fd4f629728dbd1d091f60",
+                "timeUnixNano": "1796939209931000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939209931000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "plugin_loaded"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "3"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "observedTimeUnixNano": "1796939209931000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:50.923Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-2733d63f3e58267e9e288798",
+                "timeUnixNano": "1796939209931000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939209931000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "plugin_loaded"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "4"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "observedTimeUnixNano": "1796939209931000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:50.923Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-bb73cb6d73e5ff00b84feebb",
+                "timeUnixNano": "1796939210079000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939210079000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "user_prompt"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "5"
+                            }
+                        },
+                        {
+                            "key": "prompt_length",
+                            "value": {
+                                "stringValue": "253"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "flags": 1,
+                    "traceId": "593b4dc9466ac0dde39da9728ed1eb6c",
+                    "spanId": "b8b7955368758b2d",
+                    "observedTimeUnixNano": "1796939210079000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:51.760Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-8e88568c4cf5dfd9b4e2c8fe",
+                "timeUnixNano": "1796939211730000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939211730000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "api_request"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "6"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "claude-opus-5"
+                            }
+                        },
+                        {
+                            "key": "input_tokens",
+                            "value": {
+                                "intValue": "2"
+                            }
+                        },
+                        {
+                            "key": "output_tokens",
+                            "value": {
+                                "intValue": "25"
+                            }
+                        },
+                        {
+                            "key": "cache_read_tokens",
+                            "value": {
+                                "intValue": "6133"
+                            }
+                        },
+                        {
+                            "key": "cache_creation_tokens",
+                            "value": {
+                                "intValue": "101"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "intValue": "1624"
+                            }
+                        },
+                        {
+                            "key": "request_id",
+                            "value": {
+                                "stringValue": "id-43fe608695b7718d2306ae88"
+                            }
+                        },
+                        {
+                            "key": "client_request_id",
+                            "value": {
+                                "stringValue": "id-f1690a67e0c6eeb35634159f"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "flags": 1,
+                    "traceId": "593b4dc9466ac0dde39da9728ed1eb6c",
+                    "spanId": "b8b7955368758b2d",
+                    "observedTimeUnixNano": "1796939211730000000"
+                }
+            },
+            {
+                "signal": "logs",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:51.760Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.events",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-d0dfeda75e16dee1d3002d6f",
+                "timeUnixNano": "1796939211731000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "timeUnixNano": "1796939211731000000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "event.name",
+                            "value": {
+                                "stringValue": "assistant_response"
+                            }
+                        },
+                        {
+                            "key": "event.sequence",
+                            "value": {
+                                "intValue": "7"
+                            }
+                        },
+                        {
+                            "key": "response_length",
+                            "value": {
+                                "intValue": "40"
+                            }
+                        },
+                        {
+                            "key": "request_id",
+                            "value": {
+                                "stringValue": "id-43fe608695b7718d2306ae88"
+                            }
+                        },
+                        {
+                            "key": "model",
+                            "value": {
+                                "stringValue": "claude-opus-5"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "flags": 1,
+                    "traceId": "593b4dc9466ac0dde39da9728ed1eb6c",
+                    "spanId": "b8b7955368758b2d",
+                    "observedTimeUnixNano": "1796939211731000000"
+                }
+            }
+        ],
+        "metrics": [
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:45.724Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-5b634f570a440bd900b00d88",
+                "timeUnixNano": "1796939205718000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.session.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939204751000000",
+                                "timeUnixNano": "1796939205718000000",
+                                "asDouble": 1,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:48.647Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-dfc8d3335f01dd6fc5b59dd2",
+                "timeUnixNano": "1796939208631000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.cost.usage",
+                    "unit": "USD",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939208591000000",
+                                "timeUnixNano": "1796939208631000000",
+                                "asDouble": 0.0563575,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:48.647Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-6054e5d2532489b4fa1b664d",
+                "timeUnixNano": "1796939208631000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.token.usage",
+                    "unit": "tokens",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939208591000000",
+                                "timeUnixNano": "1796939208631000000",
+                                "asDouble": 2,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    },
+                                    {
+                                        "key": "type",
+                                        "value": {
+                                            "stringValue": "input"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:48.647Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-8881a81052a3bbc0ad7b4391",
+                "timeUnixNano": "1796939208631000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.token.usage",
+                    "unit": "tokens",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939208591000000",
+                                "timeUnixNano": "1796939208631000000",
+                                "asDouble": 4,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    },
+                                    {
+                                        "key": "type",
+                                        "value": {
+                                            "stringValue": "output"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:48.647Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-ad3e4ec024dd19c80997eba9",
+                "timeUnixNano": "1796939208631000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.token.usage",
+                    "unit": "tokens",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939208591000000",
+                                "timeUnixNano": "1796939208631000000",
+                                "asDouble": 535,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    },
+                                    {
+                                        "key": "type",
+                                        "value": {
+                                            "stringValue": "cacheRead"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:48.647Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-4fbfdafe626cff80f78e7ea3",
+                "timeUnixNano": "1796939208631000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.token.usage",
+                    "unit": "tokens",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939208591000000",
+                                "timeUnixNano": "1796939208631000000",
+                                "asDouble": 5598,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    },
+                                    {
+                                        "key": "type",
+                                        "value": {
+                                            "stringValue": "cacheCreation"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:48.647Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-2fee43b3b512281c52c20a52",
+                "timeUnixNano": "1796939208631000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.active_time.total",
+                    "unit": "s",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939208626000000",
+                                "timeUnixNano": "1796939208631000000",
+                                "asDouble": 3.872,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    },
+                                    {
+                                        "key": "type",
+                                        "value": {
+                                            "stringValue": "cli"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:50.910Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-2a80580d91b4868612564905",
+                "timeUnixNano": "1796939210906000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.session.count",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939209919000000",
+                                "timeUnixNano": "1796939210906000000",
+                                "asDouble": 1,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:51.763Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-43f26b43a0458ef5ea1b6e6e",
+                "timeUnixNano": "1796939211742000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.cost.usage",
+                    "unit": "USD",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939211727000000",
+                                "timeUnixNano": "1796939211742000000",
+                                "asDouble": 0.0047115,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:51.763Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-b05995df6b039477e0cae8b4",
+                "timeUnixNano": "1796939211742000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.token.usage",
+                    "unit": "tokens",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939211727000000",
+                                "timeUnixNano": "1796939211742000000",
+                                "asDouble": 2,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    },
+                                    {
+                                        "key": "type",
+                                        "value": {
+                                            "stringValue": "input"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:51.763Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-bb8527ae4ab7e1de70ea700e",
+                "timeUnixNano": "1796939211742000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.token.usage",
+                    "unit": "tokens",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939211727000000",
+                                "timeUnixNano": "1796939211742000000",
+                                "asDouble": 25,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    },
+                                    {
+                                        "key": "type",
+                                        "value": {
+                                            "stringValue": "output"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:51.763Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-7964e3956ab7ee2d4a4fe6e1",
+                "timeUnixNano": "1796939211742000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.token.usage",
+                    "unit": "tokens",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939211727000000",
+                                "timeUnixNano": "1796939211742000000",
+                                "asDouble": 6133,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    },
+                                    {
+                                        "key": "type",
+                                        "value": {
+                                            "stringValue": "cacheRead"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:51.763Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-fee234d8502e5b9d38443632",
+                "timeUnixNano": "1796939211742000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.token.usage",
+                    "unit": "tokens",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939211727000000",
+                                "timeUnixNano": "1796939211742000000",
+                                "asDouble": 101,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    },
+                                    {
+                                        "key": "type",
+                                        "value": {
+                                            "stringValue": "cacheCreation"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            },
+            {
+                "signal": "metrics",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:51.763Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code",
+                    "version": "2.1.278"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-e5f18cde18d3ea429cc236f4",
+                "timeUnixNano": "1796939211742000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "name": "claude_code.active_time.total",
+                    "unit": "s",
+                    "sum": {
+                        "dataPoints": [
+                            {
+                                "startTimeUnixNano": "1796939211739000000",
+                                "timeUnixNano": "1796939211742000000",
+                                "asDouble": 1.739,
+                                "attributes": [
+                                    {
+                                        "key": "user.id",
+                                        "value": {
+                                            "stringValue": "id-3453476bfc2fc5716af65f63"
+                                        }
+                                    },
+                                    {
+                                        "key": "session.id",
+                                        "value": {
+                                            "stringValue": "id-309b2e2cc4641281709cffcb"
+                                        }
+                                    },
+                                    {
+                                        "key": "organization.id",
+                                        "value": {
+                                            "stringValue": "id-104b2b98878b139610532c5c"
+                                        }
+                                    },
+                                    {
+                                        "key": "type",
+                                        "value": {
+                                            "stringValue": "cli"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "aggregationTemporality": 1,
+                        "isMonotonic": true
+                    }
+                }
+            }
+        ],
+        "traces": [
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:48.650Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.tracing",
+                    "version": "1.0.0"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-95e3a8b00114cb9ff0d0a5cf",
+                "timeUnixNano": "1796939204753000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "7ec9feecb9fd89ac42e6fba5422d9d7b",
+                    "spanId": "26f44768dc7e9afe",
+                    "name": "claude_code.interaction",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796939204753000000",
+                    "endTimeUnixNano": "1796939208625968000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "droppedEventsCount": 0,
+                    "droppedLinksCount": 0,
+                    "status": {
+                        "code": 0
+                    },
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:48.650Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.tracing",
+                    "version": "1.0.0"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-feb23b71efe190c8c3dc16d6",
+                "timeUnixNano": "1796939204865000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "7ec9feecb9fd89ac42e6fba5422d9d7b",
+                    "spanId": "2a079100c48a2def",
+                    "parentSpanId": "26f44768dc7e9afe",
+                    "name": "claude_code.llm_request",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796939204865000000",
+                    "endTimeUnixNano": "1796939208594634300",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "query_source_safe",
+                            "value": {
+                                "stringValue": "sdk"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "intValue": "3729"
+                            }
+                        },
+                        {
+                            "key": "input_tokens",
+                            "value": {
+                                "intValue": "2"
+                            }
+                        },
+                        {
+                            "key": "output_tokens",
+                            "value": {
+                                "intValue": "4"
+                            }
+                        },
+                        {
+                            "key": "cache_read_tokens",
+                            "value": {
+                                "intValue": "535"
+                            }
+                        },
+                        {
+                            "key": "cache_creation_tokens",
+                            "value": {
+                                "intValue": "5598"
+                            }
+                        },
+                        {
+                            "key": "success",
+                            "value": {
+                                "boolValue": true
+                            }
+                        },
+                        {
+                            "key": "request_id",
+                            "value": {
+                                "stringValue": "id-0585cbd97150a2a933e52b8a"
+                            }
+                        },
+                        {
+                            "key": "client_request_id",
+                            "value": {
+                                "stringValue": "id-57637d62d424f47afad3c8f8"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "events": [
+                        {
+                            "timeUnixNano": "1796939204878102900",
+                            "name": "gen_ai.request.attempt",
+                            "attributes": [
+                                {
+                                    "key": "client_request_id",
+                                    "value": {
+                                        "stringValue": "id-57637d62d424f47afad3c8f8"
+                                    }
+                                }
+                            ],
+                            "droppedAttributesCount": 0
+                        }
+                    ],
+                    "droppedEventsCount": 0,
+                    "links": [
+                        {
+                            "traceId": "d6870baf074d4633b3070cf396eb1cab",
+                            "spanId": "2605bae3dfb0fa54",
+                            "attributes": [],
+                            "droppedAttributesCount": 0,
+                            "flags": 769
+                        }
+                    ],
+                    "droppedLinksCount": 0,
+                    "status": {
+                        "code": 0
+                    },
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:51.765Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.tracing",
+                    "version": "1.0.0"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-0718339d7f8efbbd0712647c",
+                "timeUnixNano": "1796939210000000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "593b4dc9466ac0dde39da9728ed1eb6c",
+                    "spanId": "b8b7955368758b2d",
+                    "name": "claude_code.interaction",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796939210000000000",
+                    "endTimeUnixNano": "1796939211739186000",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "droppedEventsCount": 0,
+                    "droppedLinksCount": 0,
+                    "status": {
+                        "code": 0
+                    },
+                    "flags": 257
+                }
+            },
+            {
+                "signal": "traces",
+                "tenantId": "live-validation",
+                "sourceId": "claude",
+                "receivedAt": "2026-12-10T21:46:51.765Z",
+                "serviceId": "id-f3120e6c8ef0ced3a6b26543",
+                "resource": {
+                    "attributes": [
+                        {
+                            "key": "service.name",
+                            "value": {
+                                "stringValue": "claude-code"
+                            }
+                        },
+                        {
+                            "key": "service.version",
+                            "value": {
+                                "stringValue": "2.1.278"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0
+                },
+                "resourceSchemaUrl": "",
+                "scope": {
+                    "name": "com.anthropic.claude_code.tracing",
+                    "version": "1.0.0"
+                },
+                "scopeSchemaUrl": "",
+                "id": "id-50fddb48e52cad6ed326e7ab",
+                "timeUnixNano": "1796939210101000000",
+                "timeOrigin": "source",
+                "payload": {
+                    "traceId": "593b4dc9466ac0dde39da9728ed1eb6c",
+                    "spanId": "9e0ff54421ca7054",
+                    "parentSpanId": "b8b7955368758b2d",
+                    "name": "claude_code.llm_request",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796939210101000000",
+                    "endTimeUnixNano": "1796939211731283500",
+                    "attributes": [
+                        {
+                            "key": "user.id",
+                            "value": {
+                                "stringValue": "id-3453476bfc2fc5716af65f63"
+                            }
+                        },
+                        {
+                            "key": "session.id",
+                            "value": {
+                                "stringValue": "id-309b2e2cc4641281709cffcb"
+                            }
+                        },
+                        {
+                            "key": "organization.id",
+                            "value": {
+                                "stringValue": "id-104b2b98878b139610532c5c"
+                            }
+                        },
+                        {
+                            "key": "query_source_safe",
+                            "value": {
+                                "stringValue": "sdk"
+                            }
+                        },
+                        {
+                            "key": "duration_ms",
+                            "value": {
+                                "intValue": "1630"
+                            }
+                        },
+                        {
+                            "key": "input_tokens",
+                            "value": {
+                                "intValue": "2"
+                            }
+                        },
+                        {
+                            "key": "output_tokens",
+                            "value": {
+                                "intValue": "25"
+                            }
+                        },
+                        {
+                            "key": "cache_read_tokens",
+                            "value": {
+                                "intValue": "6133"
+                            }
+                        },
+                        {
+                            "key": "cache_creation_tokens",
+                            "value": {
+                                "intValue": "101"
+                            }
+                        },
+                        {
+                            "key": "success",
+                            "value": {
+                                "boolValue": true
+                            }
+                        },
+                        {
+                            "key": "request_id",
+                            "value": {
+                                "stringValue": "id-43fe608695b7718d2306ae88"
+                            }
+                        },
+                        {
+                            "key": "client_request_id",
+                            "value": {
+                                "stringValue": "id-f1690a67e0c6eeb35634159f"
+                            }
+                        }
+                    ],
+                    "droppedAttributesCount": 0,
+                    "events": [
+                        {
+                            "timeUnixNano": "1796939210107005600",
+                            "name": "gen_ai.request.attempt",
+                            "attributes": [
+                                {
+                                    "key": "client_request_id",
+                                    "value": {
+                                        "stringValue": "id-f1690a67e0c6eeb35634159f"
+                                    }
+                                }
+                            ],
+                            "droppedAttributesCount": 0
+                        }
+                    ],
+                    "droppedEventsCount": 0,
+                    "links": [
+                        {
+                            "traceId": "b8ea3768c57d1f460258b8ce9da55d8a",
+                            "spanId": "0e84c01cd82f3ae6",
+                            "attributes": [],
+                            "droppedAttributesCount": 0,
+                            "flags": 769
+                        }
+                    ],
+                    "droppedLinksCount": 0,
+                    "status": {
+                        "code": 0
+                    },
+                    "flags": 257
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,1874 @@
+{
+    "timestamp": "2026-12-10T18:40:15.729Z",
+    "milestone": "M2",
+    "scenario": "native-lifecycle-and-subagent",
+    "servicePackage": "@cyanmycelium/mcp-open-telemetry",
+    "configuration": {
+        "persistentAgentSettingsWritten": false,
+        "authFilesReadByValidationScript": false,
+        "sourceCredentials": "Ephemeral random per-source tokens, not persisted",
+        "originalAuthentication": "Native CLI status checked before and after each run",
+        "providerModelOverride": false,
+        "additionalWorkstationBinary": false,
+        "inferenceByGateway": false,
+        "telemetryQueries": "Authenticated MCP slot via a real test broker"
+    },
+    "sources": {
+        "codexSchema": "https://github.com/openai/codex/blob/rust-v0.174.0-alpha.17/codex-rs/core/config.schema.json",
+        "codex": "https://learn.chatgpt.com/docs/config-file/config-reference",
+        "claude": "https://code.claude.com/docs/en/monitoring-usage"
+    },
+    "agents": {
+        "codex": {
+            "capturedAt": "2026-12-10T18:35:03.252Z",
+            "version": "codex-cli 0.174.0-alpha.17",
+            "nativeExecution": {
+                "exitCode": 0,
+                "timedOut": false,
+                "durationMs": 48377,
+                "outputBytes": 7948,
+                "outputTruncated": false,
+                "dialogueFailure": null,
+                "outputPersisted": false,
+                "sampleModified": true,
+                "sampleTestsPassed": true,
+                "sampleTestsUnchanged": true,
+                "selectedWindowsSandbox": "mxc",
+                "nativeSessionPersistence": true
+            },
+            "authenticationBefore": {
+                "loggedIn": true,
+                "method": "ChatGPT",
+                "exitCode": 0
+            },
+            "authenticationAfter": {
+                "loggedIn": true,
+                "method": "ChatGPT",
+                "exitCode": 0
+            },
+            "authenticationUnchanged": "PASS",
+            "additionalWorkstationBinary": false,
+            "counts": {
+                "logs": 117,
+                "metrics": 1174,
+                "traces": 8027
+            },
+            "eventNames": [
+                "codex.agent_communication",
+                "codex.api_request",
+                "codex.code_mode.nested_tool_dispatched",
+                "codex.conversation_starts",
+                "codex.guardian_probe_comparison",
+                "codex.multi_agent.spawned",
+                "codex.multi_agent.stop_accepted",
+                "codex.multi_agent.turn.lifecycle",
+                "codex.sse_event",
+                "codex.startup_phase",
+                "codex.tool_call_received",
+                "codex.tool_decision",
+                "codex.tool_result",
+                "codex.tool_result_ready",
+                "codex.turn_profile",
+                "codex.turn_ttft",
+                "codex.user_prompt",
+                "codex.websocket_connect",
+                "codex.websocket_request",
+                "mcp.binding_catalog"
+            ],
+            "metricNames": [
+                "codex.app_server.codex_home.size_bytes",
+                "codex.apps.refresh.duration_ms",
+                "codex.auth.selection",
+                "codex.auth.selection.duration",
+                "codex.auth_storage.duration",
+                "codex.auth_storage.operation",
+                "codex.cloud_config_bundle.fetch.duration_ms",
+                "codex.cloud_config_bundle.load",
+                "codex.conversation.turn.count",
+                "codex.exec_command.calls",
+                "codex.exec_command.duration_total_ms",
+                "codex.exec_command.initial_output_collection_calls",
+                "codex.exec_command.initial_output_collection_total_ms",
+                "codex.guardian.turn.blocking_ms",
+                "codex.hooks.run",
+                "codex.hooks.run.duration_ms",
+                "codex.mcp.binding_catalog.raw_definition_json_bytes",
+                "codex.mcp.protocol_discovery",
+                "codex.mcp.protocol_discovery.duration_ms",
+                "codex.mcp.tools.cache_publish.duration_ms",
+                "codex.mcp.tools.cache_write.duration_ms",
+                "codex.mcp.tools.fetch_uncached.duration_ms",
+                "codex.mcp.tools.list.duration_ms",
+                "codex.multi_agent.result_delivery",
+                "codex.multi_agent.spawn",
+                "codex.multi_agent.spawn.phase.duration_ms",
+                "codex.multi_agent.spawned",
+                "codex.multi_agent.stop_accepted",
+                "codex.multi_agent.turn.lifecycle",
+                "codex.multi_agent.wait.duration_ms",
+                "codex.plugins.loaded_cache.event",
+                "codex.plugins.loaded_cache.load.duration_ms",
+                "codex.plugins.loaded_cache.request",
+                "codex.plugins.loaded_cache.wait.duration_ms",
+                "codex.process.start",
+                "codex.remote_models.fetch_update.duration_ms",
+                "codex.remote_models.load_cache.duration_ms",
+                "codex.responses.reasoning_items_removed",
+                "codex.responses.reasoning_replay",
+                "codex.rollout.size_bytes",
+                "codex.rollout_compression.materialize",
+                "codex.rollout_compression.read",
+                "codex.rollout_compression.read.io_duration_ms",
+                "codex.shell_snapshot",
+                "codex.shell_snapshot.duration_ms",
+                "codex.skills.catalog.entries",
+                "codex.sqlite.init.count",
+                "codex.sqlite.init.duration_ms",
+                "codex.startup.phase.duration_ms",
+                "codex.startup_prewarm.age_at_first_turn_ms",
+                "codex.startup_prewarm.duration_ms",
+                "codex.startup_prewarm.websocket_check",
+                "codex.thread.skills.description_truncated_chars",
+                "codex.thread.skills.enabled_total",
+                "codex.thread.skills.kept_total",
+                "codex.thread.skills.truncated",
+                "codex.thread.started",
+                "codex.thread.tools.fragment_bytes",
+                "codex.thread.tools.namespaces_total",
+                "codex.thread_history.sqlite_projection",
+                "codex.tool.call",
+                "codex.tool.call.duration_ms",
+                "codex.tool.unified_exec",
+                "codex.tools.registered",
+                "codex.turn.e2e_duration_ms",
+                "codex.turn.memory",
+                "codex.turn.network_proxy",
+                "codex.turn.pre_sampling.duration_ms",
+                "codex.turn.token_usage",
+                "codex.turn.tool.call",
+                "codex.turn.ttfm.duration_ms",
+                "codex.turn.ttft.duration_ms",
+                "codex.turn.unified_exec.running_processes",
+                "codex.websocket.connect",
+                "codex.websocket.connect.duration_ms",
+                "codex.websocket.continuation",
+                "codex.websocket.event",
+                "codex.websocket.event.duration_ms",
+                "codex.websocket.request",
+                "codex.websocket.request.duration_ms",
+                "codex.windows_mxc.available",
+                "codex.windows_system_config.namespace_squatting_probe"
+            ],
+            "spanNames": [
+                "account/read",
+                "add_collaboration_tools",
+                "add_core_tool_sources",
+                "add_core_utility_tools",
+                "add_mcp_resource_tools",
+                "add_shell_tools",
+                "agent.spawn.upsert_thread_spawn_edge",
+                "agents_md.discover",
+                "agents_md.load",
+                "agents_md.refresh",
+                "app_server.serialized_request_queue",
+                "app_server.thread_start.attach_listener",
+                "app_server.thread_start.config_snapshot",
+                "app_server.thread_start.create_thread",
+                "app_server.thread_start.notify_started",
+                "app_server.thread_start.resolve_status",
+                "app_server.thread_start.send_response",
+                "app_server.thread_start.upsert_thread",
+                "append_dynamic_tool_runtimes",
+                "append_items",
+                "append_mcp_tools",
+                "append_tool_search_executor",
+                "apply_patch",
+                "auth",
+                "build_extension_turn_input_items",
+                "build_model_visible_specs",
+                "build_prompt",
+                "build_skill_outcome",
+                "build_skills_and_plugins",
+                "build_tool_call",
+                "build_tool_router",
+                "built_tools",
+                "capability_roots.resolve",
+                "capability_roots.snapshot_for_step",
+                "capability_roots.snapshot_for_step_v2",
+                "capture_binding_with_metadata",
+                "cloud_catalog.prepare_locked",
+                "cloud_catalog.step.acquire_lock",
+                "code_mode.broker.invoke_tool",
+                "code_mode.grpc.callback",
+                "code_mode.grpc.execute",
+                "code_mode.grpc.open_binding",
+                "code_mode.grpc.open_session",
+                "code_mode.grpc.subscribe_to_tool_calls",
+                "code_mode.handler.execute",
+                "codex.exec",
+                "codex.exec_server.http_request",
+                "codex.hooks.mcp_tool",
+                "codex.process.spawn",
+                "codex.sampling",
+                "codex.tool_blocking",
+                "codex.turn_input",
+                "collaborationinterrupt_agent",
+                "collaborationlist_agents",
+                "collaborationspawn_agent",
+                "collaborationwait_agent",
+                "collect_explicit_skill_mentions",
+                "consume_startup_prewarm_for_regular_turn",
+                "dispatch_tool_call_with_state",
+                "drain_in_flight",
+                "emit_turn_start_lifecycle",
+                "endpoint_session.execute_with",
+                "environments.resolve",
+                "environments.snapshot",
+                "environments.wait_until_ready",
+                "exec",
+                "exec_command",
+                "exec_server.environment.wait_until_ready",
+                "extension_tool_executors",
+                "finalize_tool_router",
+                "flush_assistant_text_segments_all",
+                "flush_assistant_text_segments_for_item",
+                "fs.get_metadata",
+                "fs.read_file",
+                "fs.sandbox_execute",
+                "fs.sandbox_prepare",
+                "fs.sandbox_request",
+                "get_default_model",
+                "get_model_info",
+                "get_or_build",
+                "guardian_scoring_observation",
+                "handle_output_item_done",
+                "handle_response_stream_error",
+                "handle_responses",
+                "handle_tool_call",
+                "handle_tool_call_with_source",
+                "hosted_model_tool_specs",
+                "initialize",
+                "instructions.load",
+                "list_models",
+                "list_tools_for_client_uncached",
+                "list_tools_with_connector_ids",
+                "load",
+                "load_cached_codex_apps_server_info",
+                "load_cached_connector_runtime_for_identity",
+                "load_plugins_from_layer_stack",
+                "load_skill_prompts",
+                "load_with_cli_overrides",
+                "make_rmcp_client",
+                "mcp.binding.cache_lock_wait",
+                "mcp.binding.capture",
+                "mcp.binding.catalog_capture",
+                "mcp.binding.catalog_revision_wait",
+                "mcp.binding.normalize_tools",
+                "mcp.binding.server_startup_wait",
+                "mcp.binding.startup_wait",
+                "mcp.catalog.read_snapshot",
+                "mcp.http.request",
+                "mcp.request",
+                "mcp.runtime.apps_catalog_wait",
+                "mcp.runtime.prewarm",
+                "mcp.runtime.refresh",
+                "mcp.runtime.refresh_hold",
+                "mcp.runtime.refresh_if_dirty",
+                "mcp.runtime.refresh_wait",
+                "mcp.runtime.resolve_for_step",
+                "mcp.runtime_config.project_for_step",
+                "mcp.tools.list_page",
+                "mcp.tools.prepare_for_model",
+                "merge_connector_selection",
+                "merge_into_namespaces",
+                "model/list",
+                "model_client.stream_responses_websocket",
+                "model_client.websocket_connection",
+                "new",
+                "op.dispatch.inter_agent_communication",
+                "op.dispatch.interrupt",
+                "op.dispatch.interrupt_agent",
+                "op.dispatch.shutdown",
+                "op.dispatch.turn_input",
+                "persist_rollout_items",
+                "plugins.cloud.refresh_cloud_catalog",
+                "plugins.recommendations.fetch_catalog",
+                "plugins.recommendations.load",
+                "plugins.select_for_step",
+                "plugins_for_config",
+                "realtime_conversation.running_state",
+                "receiving",
+                "receiving_stream",
+                "recommended_plugin_candidates_for_config",
+                "recommended_plugins_mode_for_config",
+                "record_context_updates_and_set_reference_context_item",
+                "record_conversation_items",
+                "regular_task.prepare_run_turn",
+                "render_available_skills",
+                "responses_websocket.connect",
+                "responses_websocket.stream_request",
+                "resume_running_thread",
+                "run_hooks_and_record_inputs",
+                "run_legacy_after_agent_hook",
+                "run_pending_session_start_hooks",
+                "run_pre_sampling_compact",
+                "run_sampling_request",
+                "run_session_end_hooks",
+                "run_turn",
+                "run_turn.collect_post_sampling_state",
+                "run_turn.prepare_sampling_request_input",
+                "run_turn_stop_hooks",
+                "send_raw_response_items",
+                "serve_inner",
+                "session.flush_rollout",
+                "session_init",
+                "session_init.auth_mcp",
+                "session_init.mcp_manager_init",
+                "session_init.plugin_skill_warmup",
+                "session_init.required_mcp_wait",
+                "session_init.state_db",
+                "session_init.thread_name_lookup",
+                "session_init.thread_persistence",
+                "session_loop",
+                "session_task.run",
+                "session_task.turn",
+                "set_previous_turn_settings",
+                "shell_snapshot",
+                "skills.executor.refresh_executor_catalog",
+                "skills.host.discover_catalog",
+                "skills.host.snapshot_for_step",
+                "skills_for_config",
+                "start_server_task",
+                "startup_prewarm",
+                "startup_prewarm.resolve",
+                "step_context.capture",
+                "stream_request",
+                "thread/items/list",
+                "thread/resume",
+                "thread/start",
+                "thread/unsubscribe",
+                "thread_spawn",
+                "tool_dispatch.exclusive_lock",
+                "tool_dispatch.parallel_lock",
+                "track_turn_resolved_config_analytics",
+                "transport_worker",
+                "try_run_sampling_request",
+                "turn/interrupt",
+                "turn/start",
+                "turn_context.build",
+                "turn_context.make",
+                "turn_diff_display_roots",
+                "unified_exec.collect_output",
+                "unified_exec.exec_command",
+                "unified_exec.open_session",
+                "world_state.build"
+            ],
+            "attributeKeys": [
+                "aborted",
+                "action",
+                "active",
+                "actual_store",
+                "after_prewarm",
+                "agent_name",
+                "allow_provider_model_fallback",
+                "api.path",
+                "app.version",
+                "app_server.api_version",
+                "app_server.client_name",
+                "app_server.client_version",
+                "app_server.connection_id",
+                "approval_policy",
+                "apps_enabled",
+                "arguments_length",
+                "attempt",
+                "auth.connection_reused",
+                "auth.env_codex_api_key_enabled",
+                "auth.env_codex_api_key_present",
+                "auth.env_openai_api_key_present",
+                "auth.header_attached",
+                "auth.header_name",
+                "auth.mode",
+                "auth.reauth",
+                "auth.retry_after_unauthorized",
+                "auth_changed",
+                "auth_mode",
+                "available",
+                "build_mode",
+                "bundle_shape",
+                "busy_ns",
+                "cache",
+                "cache_hit",
+                "cache_write_token_count",
+                "cached_token_count",
+                "call_id",
+                "caller",
+                "caller_thread_id",
+                "catalog_entry_count",
+                "catalog_source",
+                "catalog_surface",
+                "cell.id",
+                "child_thread_id",
+                "code.file.path",
+                "code.line.number",
+                "code.module.name",
+                "codex.op",
+                "codex.request.reasoning_effort",
+                "codex.tool.phase",
+                "codex.turn.phase",
+                "codex.turn.reasoning_effort",
+                "codex.turn.token_usage.cache_write_input_tokens",
+                "codex.turn.token_usage.cached_input_tokens",
+                "codex.turn.token_usage.input_tokens",
+                "codex.turn.token_usage.non_cached_input_tokens",
+                "codex.turn.token_usage.output_tokens",
+                "codex.turn.token_usage.reasoning_output_tokens",
+                "codex.turn.token_usage.total_tokens",
+                "codex.usage.reasoning_output_tokens",
+                "codex.usage.total_tokens",
+                "communication_id",
+                "compression_enabled",
+                "config.legacy_multi_agent_disabled_sources",
+                "config_use_memories",
+                "configuration_pending",
+                "connector_count",
+                "content",
+                "conversation.id",
+                "credential_kind",
+                "critical_path_status",
+                "current_item_type",
+                "cwd",
+                "db",
+                "decision",
+                "directory",
+                "duration_ms",
+                "dynamic_tool_count",
+                "endpoint",
+                "env",
+                "environment_count",
+                "environment_id",
+                "error",
+                "error_kind",
+                "event",
+                "event.kind",
+                "event.name",
+                "event.timestamp",
+                "execution.id",
+                "execution_mode",
+                "exit_signaled",
+                "exposure",
+                "failure_reason",
+                "fallback_reason",
+                "feature_enabled",
+                "for_skills",
+                "fork_mode",
+                "format",
+                "from",
+                "gen_ai.usage.cache_read.input_tokens",
+                "gen_ai.usage.cache_write.input_tokens",
+                "gen_ai.usage.input_tokens",
+                "gen_ai.usage.output_tokens",
+                "guardian_context_mode",
+                "handler_type",
+                "has_citations",
+                "history_mode",
+                "hook.server",
+                "hook.timeout_sec",
+                "hook.tool",
+                "hook_name",
+                "host.name",
+                "http.method",
+                "http.request.method",
+                "idle_ns",
+                "image_input_count",
+                "incremental_tools",
+                "input",
+                "input_count",
+                "input_token_count",
+                "invocation.id",
+                "is_first_sampling_request",
+                "is_git",
+                "is_worktree",
+                "item_count",
+                "key",
+                "kind",
+                "level",
+                "local_image_input_count",
+                "max_total",
+                "mcp.has_cursor",
+                "mcp.method",
+                "mcp.refresh.gate_id",
+                "mcp.refresh.operation",
+                "mcp.server.name",
+                "mcp_server",
+                "mcp_server_count",
+                "mcp_server_origin",
+                "mcp_servers",
+                "mcp_tool",
+                "mode",
+                "model",
+                "model.provided",
+                "model_reasoning_effort",
+                "multi_agent_version",
+                "name",
+                "non_blocking",
+                "operation",
+                "originator",
+                "os",
+                "os_version",
+                "outcome",
+                "output_length",
+                "output_line_count",
+                "output_token_count",
+                "parent_turn_id",
+                "path",
+                "permission_entries",
+                "phase",
+                "plugin_id",
+                "plugins_enabled",
+                "previous_item_type",
+                "previous_status",
+                "prewarm.input",
+                "probe_review",
+                "product_sku",
+                "prompt_length",
+                "provider",
+                "provider_name",
+                "read_allowed",
+                "read_progress",
+                "reason",
+                "reasoning_effort",
+                "reasoning_summary",
+                "reasoning_token_count",
+                "reauth",
+                "receiver_thread_id",
+                "refresh_strategy",
+                "remote",
+                "remote_plugin_enabled",
+                "report",
+                "request",
+                "role",
+                "root_count",
+                "root_thread_id",
+                "rpc.method",
+                "rpc.request_id",
+                "rpc.system",
+                "rpc.transport",
+                "runtime_tool_call_id",
+                "sampling_request_count",
+                "sampling_retry_count",
+                "sandbox",
+                "sandbox_policy",
+                "sandboxed",
+                "scope",
+                "search_info_count",
+                "secure_error",
+                "secure_outcome",
+                "selected_skill_count",
+                "selected_store",
+                "sender_thread_id",
+                "server.address",
+                "server.port",
+                "server_kind",
+                "server_name",
+                "service.name",
+                "service.version",
+                "session.id",
+                "session_init.ephemeral",
+                "session_init.required_mcp_server_count",
+                "session_source",
+                "shell_snapshot_mode",
+                "slug",
+                "source",
+                "stage",
+                "startup.phase",
+                "startup.status",
+                "state",
+                "status",
+                "stop_reason",
+                "storage_phase",
+                "store_mode",
+                "submission.id",
+                "success",
+                "target",
+                "telemetry.sdk.language",
+                "telemetry.sdk.name",
+                "telemetry.sdk.version",
+                "terminal.type",
+                "text_input_count",
+                "thread.id",
+                "thread.name",
+                "thread_id",
+                "thread_start.dynamic_tool_count",
+                "thread_start.experimental_raw_events",
+                "tmp_mem_enabled",
+                "token_type",
+                "tool",
+                "tool_count",
+                "tool_definition_json_bytes",
+                "tool_mode",
+                "tool_name",
+                "tool_namespace",
+                "tool_origin",
+                "tool_source",
+                "tool_spec_count",
+                "tool_token_count",
+                "transport",
+                "trigger",
+                "ttft_ms",
+                "tty",
+                "turn.has_metadata_header",
+                "turn.id",
+                "turn_id",
+                "turn_kind",
+                "unified_exec_process_id",
+                "user.account_id",
+                "user.email",
+                "user_input_count",
+                "version",
+                "websocket.warmup",
+                "wire_api"
+            ],
+            "sessionIdentifierKeys": [
+                "caller_thread_id",
+                "child_thread_id",
+                "conversation.id",
+                "receiver_thread_id",
+                "root_thread_id",
+                "sender_thread_id",
+                "session.id",
+                "thread.id",
+                "thread_id"
+            ],
+            "tokenUsageKeys": [
+                "cache_write_token_count",
+                "cached_token_count",
+                "codex.turn.token_usage.cache_write_input_tokens",
+                "codex.turn.token_usage.cached_input_tokens",
+                "codex.turn.token_usage.input_tokens",
+                "codex.turn.token_usage.non_cached_input_tokens",
+                "codex.turn.token_usage.output_tokens",
+                "codex.turn.token_usage.reasoning_output_tokens",
+                "codex.turn.token_usage.total_tokens",
+                "codex.usage.reasoning_output_tokens",
+                "codex.usage.total_tokens",
+                "gen_ai.usage.cache_read.input_tokens",
+                "gen_ai.usage.cache_write.input_tokens",
+                "gen_ai.usage.input_tokens",
+                "gen_ai.usage.output_tokens",
+                "input_token_count",
+                "output_token_count",
+                "reasoning_token_count",
+                "token_type",
+                "tool_token_count"
+            ],
+            "toolActivityKeys": [
+                "codex.tool.phase",
+                "dynamic_tool_count",
+                "hook.tool",
+                "incremental_tools",
+                "mcp_tool",
+                "runtime_tool_call_id",
+                "thread_start.dynamic_tool_count",
+                "tool",
+                "tool_count",
+                "tool_definition_json_bytes",
+                "tool_mode",
+                "tool_name",
+                "tool_namespace",
+                "tool_origin",
+                "tool_source",
+                "tool_spec_count",
+                "tool_token_count"
+            ],
+            "eventToIngestionLatencyMs": {
+                "samples": 9318,
+                "minimum": 0.083,
+                "median": 906.3854,
+                "maximum": 48268.2205,
+                "negativeLatencySamples": 0,
+                "measurement": "Source event timestamp to receiver admission; includes native exporter batching and clock skew."
+            },
+            "capabilities": {
+                "nativeOtlpConnection": "PASS",
+                "sessionIdentification": "PASS",
+                "logsAndEvents": "PASS",
+                "metrics": "PASS",
+                "traces": "PASS",
+                "toolActivity": "PASS",
+                "tokenUsage": "PASS",
+                "agentLifecycleCoverage": "PARTIAL",
+                "taskCompleted": "PASS",
+                "subagentCoverage": "PASS",
+                "interruption": "PASS",
+                "resumption": "PASS",
+                "exercisedLifecycleScenario": "PASS"
+            },
+            "status": "PARTIAL",
+            "limitation": "Native client evidence and directly received OTLP evidence are classified separately. Missing lifecycle events are not reconstructed or inferred. The scenario exercises normal completion, a controlled failing test, recovery and a native subagent. A separate native dialogue probes interruption and in-memory resumption. Persisted session resume, forced context compaction and every possible failure are outside this run.",
+            "failureCategory": null,
+            "lifecycle": {
+                "native": {
+                    "checks": {
+                        "sessionStart": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["thread.started"]
+                        },
+                        "promptSubmission": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["turn.started"]
+                        },
+                        "modelRequest": {
+                            "status": "NOT OBSERVED",
+                            "evidence": ["Exec JSONL does not expose a distinct model-request boundary"]
+                        },
+                        "toolExecution": {
+                            "status": "PASS",
+                            "count": 4,
+                            "evidence": ["command_execution item.completed"]
+                        },
+                        "toolFailure": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["sample TAP assertion failure and nonzero exit_code"]
+                        },
+                        "toolRecovery": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["sample TAP pass and exit_code 0 after assertion failure"]
+                        },
+                        "turnCompletion": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["turn.completed"]
+                        },
+                        "sessionEnd": {
+                            "status": "NOT OBSERVED",
+                            "evidence": ["Exec JSONL has no explicit session-end event"]
+                        },
+                        "subagentStart": {
+                            "status": "NOT OBSERVED",
+                            "count": 0,
+                            "evidence": ["collab agents_states running"]
+                        },
+                        "subagentCompletion": {
+                            "status": "NOT OBSERVED",
+                            "count": 0,
+                            "evidence": ["collab agents_states completed"]
+                        },
+                        "parentChildLink": {
+                            "status": "NOT OBSERVED",
+                            "count": 0,
+                            "evidence": ["collab sender_thread_id and receiver_thread_ids"]
+                        },
+                        "childWait": {
+                            "status": "PASS",
+                            "count": 2,
+                            "evidence": ["completed wait collab tool"]
+                        },
+                        "childClose": {
+                            "status": "NOT OBSERVED",
+                            "count": 0,
+                            "evidence": ["completed close_agent collab tool"]
+                        },
+                        "childStopped": {
+                            "status": "NOT OBSERVED",
+                            "count": 0,
+                            "evidence": ["collab agents_states shutdown"]
+                        },
+                        "delegatedWorkAttribution": {
+                            "status": "PARTIAL",
+                            "evidence": ["Parent exec JSONL does not retain child per-tool attribution"]
+                        }
+                    },
+                    "nativeSessionPersistence": "Normal native history for harmless lifecycle test session only",
+                    "itemTypeCounts": {
+                        "agent_message": 3,
+                        "command_execution": 4,
+                        "collab_tool_call": 2
+                    },
+                    "eventCounts": {
+                        "thread.started": 1,
+                        "turn.started": 1,
+                        "turn.completed": 1,
+                        "turn.failed": 0,
+                        "error": 0
+                    },
+                    "parentChildLinks": [],
+                    "sampleTestCommands": {
+                        "failed": 1,
+                        "passed": 1,
+                        "recoveredInOrder": true
+                    },
+                    "collaborationCalls": [
+                        {
+                            "tool": "wait",
+                            "status": "completed",
+                            "receiverCount": 0
+                        },
+                        {
+                            "tool": "wait",
+                            "status": "completed",
+                            "receiverCount": 0
+                        }
+                    ],
+                    "limitations": ["Native JSONL proves execution separately from OTLP reception", "No prompt text, command text, tool output or agent response is retained"]
+                },
+                "otlp": {
+                    "checks": {
+                        "sessionStart": {
+                            "status": "PASS",
+                            "count": 6,
+                            "evidence": ["codex.conversation_starts"]
+                        },
+                        "promptSubmission": {
+                            "status": "PASS",
+                            "count": 6,
+                            "evidence": ["codex.user_prompt"]
+                        },
+                        "modelRequest": {
+                            "status": "PASS",
+                            "count": 38,
+                            "evidence": ["codex.api_request", "codex.websocket_request"]
+                        },
+                        "toolExecution": {
+                            "status": "PASS",
+                            "count": 34,
+                            "evidence": ["codex.tool_result"]
+                        },
+                        "toolFailure": {
+                            "status": "NOT OBSERVED",
+                            "count": 0,
+                            "evidence": ["codex.tool_result success=false"]
+                        },
+                        "toolRecovery": {
+                            "status": "NOT OBSERVED",
+                            "count": 34,
+                            "evidence": ["same tool success=true after success=false"]
+                        },
+                        "turnCompletion": {
+                            "status": "PASS",
+                            "count": 8,
+                            "evidence": ["closed session_task.turn or run_turn span"]
+                        },
+                        "sessionEnd": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["closed root codex.exec span without ERROR status"]
+                        },
+                        "subagentStart": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["linked codex.multi_agent.turn.lifecycle status=started"]
+                        },
+                        "subagentCompletion": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["linked codex.multi_agent.turn.lifecycle status=completed"]
+                        },
+                        "parentChildLink": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["codex.multi_agent.spawned root_thread_id and child_thread_id"]
+                        },
+                        "childWait": {
+                            "status": "PASS",
+                            "count": 4,
+                            "evidence": ["wait tool success=true"]
+                        },
+                        "childClose": {
+                            "status": "NOT OBSERVED",
+                            "count": 0,
+                            "evidence": ["codex.multi_agent.stop_accepted accepted action=close"]
+                        },
+                        "childCleanup": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": []
+                        },
+                        "delegatedWorkAttribution": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["linked child conversation.id with successful apply_patch and exec_command"]
+                        }
+                    },
+                    "parentChildLinks": [
+                        {
+                            "parent": "id-4ac5d2de126182e78b97f541",
+                            "child": "id-686da8de926350107f62beb0",
+                            "parentTurn": "id-80a439f04f5ab81b4d3d0127",
+                            "childTurnStatuses": ["started", "completed"],
+                            "stopActions": ["interrupt"],
+                            "source": "OTLP codex.multi_agent.spawned IDs"
+                        }
+                    ],
+                    "subagentEvents": [
+                        {
+                            "name": "codex.multi_agent.spawned",
+                            "signal": "traces",
+                            "child": "id-686da8de926350107f62beb0"
+                        },
+                        {
+                            "name": "codex.multi_agent.turn.lifecycle",
+                            "signal": "traces",
+                            "child": "id-686da8de926350107f62beb0",
+                            "status": "started",
+                            "turn_kind": "initial"
+                        },
+                        {
+                            "name": "codex.multi_agent.turn.lifecycle",
+                            "signal": "traces",
+                            "child": "id-686da8de926350107f62beb0",
+                            "status": "completed",
+                            "turn_kind": "initial"
+                        },
+                        {
+                            "name": "codex.multi_agent.stop_accepted",
+                            "signal": "traces",
+                            "child": "id-686da8de926350107f62beb0",
+                            "action": "interrupt",
+                            "previous_status": "completed"
+                        }
+                    ],
+                    "toolResults": {
+                        "failed": 0,
+                        "succeeded": 34,
+                        "laterSameToolSuccess": false
+                    },
+                    "eventNames": [
+                        "codex.conversation_starts",
+                        "codex.startup_phase",
+                        "codex.api_request",
+                        "codex.websocket_connect",
+                        "codex.websocket_request",
+                        "codex.sse_event",
+                        "codex.user_prompt",
+                        "codex.turn_ttft",
+                        "codex.guardian_probe_comparison",
+                        "codex.tool_decision",
+                        "codex.tool_result",
+                        "codex.agent_communication",
+                        "mcp.binding_catalog",
+                        "codex.turn_profile",
+                        "codex.tool_call_received",
+                        "codex.tool_result_ready",
+                        "codex.code_mode.nested_tool_dispatched",
+                        "codex.multi_agent.spawned",
+                        "codex.multi_agent.turn.lifecycle",
+                        "codex.multi_agent.stop_accepted"
+                    ],
+                    "lifecycleSpanNames": ["session_task.turn", "run_turn", "codex.exec"],
+                    "limitations": [
+                        "Turn and session completion use closed native spans, not inferred process exit",
+                        "Tool recovery records same-tool outcome order; independent final test proves the sample result",
+                        "Separate continuation probe validates interruption and in-memory rejoin; disk resume and forced compaction remain outside this run"
+                    ]
+                },
+                "processShutdown": {
+                    "exitCode": 0,
+                    "timedOut": false,
+                    "status": "PASS"
+                },
+                "independentTaskVerification": {
+                    "modified": true,
+                    "testExitCode": 0,
+                    "sampleTestsUnchanged": true,
+                    "passed": true
+                },
+                "continuation": {
+                    "checks": {
+                        "interruption": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["model activity followed by turn/interrupt and turn/completed status interrupted"]
+                        },
+                        "resumption": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["thread/resume rejoins same native test thread and a new turn completes"]
+                        }
+                    },
+                    "nativeExecution": {
+                        "exitCode": 0,
+                        "timedOut": false,
+                        "durationMs": 9452,
+                        "outputBytes": 21912,
+                        "outputPersisted": false,
+                        "nativeTestSessionPersisted": true,
+                        "outputTruncated": false,
+                        "dialogueFailure": null
+                    },
+                    "thread": "id-8695b1228db5f2c230cd20da",
+                    "interruptedTurn": "id-c71942d5292fd91d6ebde59c",
+                    "resumedTurn": "id-2007a7c75d4f291275c914c9",
+                    "activityObserved": true,
+                    "interruptRequested": true,
+                    "interruptAccepted": true,
+                    "interruptedBoundary": true,
+                    "sameThreadResumed": true,
+                    "resumedTurnCompleted": true,
+                    "resumedMarkerObserved": true,
+                    "notificationCounts": {
+                        "thread/started": 1,
+                        "turn/started": 2,
+                        "item/started": 4,
+                        "item/completed": 3,
+                        "turn/completed": 2,
+                        "item/agentMessage/delta": 7
+                    },
+                    "boundaries": [
+                        "normal native test thread started",
+                        "native turn interrupt accepted",
+                        "explicit interrupted turn boundary",
+                        "same native test thread resumed",
+                        "new turn completed on the resumed thread"
+                    ],
+                    "protocolErrors": [],
+                    "limitations": [
+                        "The harmless test thread uses normal native history; resume is checked in the same process, not after restart",
+                        "Protocol boundaries are native observations and are assessed separately from exported OTLP"
+                    ]
+                },
+                "ingestion": {
+                    "before": {
+                        "requests": 0,
+                        "receivedBytes": 0,
+                        "authenticationFailures": 0,
+                        "parsingFailures": 0,
+                        "overloads": 0,
+                        "timeouts": 0,
+                        "storageFailures": 0,
+                        "activeRequests": 0,
+                        "accepted": {
+                            "logs": 0,
+                            "metrics": 0,
+                            "traces": 0
+                        },
+                        "rejected": {
+                            "logs": 0,
+                            "metrics": 0,
+                            "traces": 0
+                        },
+                        "indeterminate": {
+                            "logs": 0,
+                            "metrics": 0,
+                            "traces": 0
+                        },
+                        "processingTimeMs": 0
+                    },
+                    "after": {
+                        "requests": 105,
+                        "receivedBytes": 4067725,
+                        "authenticationFailures": 0,
+                        "parsingFailures": 0,
+                        "overloads": 0,
+                        "timeouts": 0,
+                        "storageFailures": 0,
+                        "activeRequests": 0,
+                        "accepted": {
+                            "logs": 117,
+                            "metrics": 1174,
+                            "traces": 8027
+                        },
+                        "rejected": {
+                            "logs": 0,
+                            "metrics": 0,
+                            "traces": 0
+                        },
+                        "indeterminate": {
+                            "logs": 0,
+                            "metrics": 0,
+                            "traces": 0
+                        },
+                        "processingTimeMs": 1232.7863000000161
+                    },
+                    "store": {
+                        "store": "memory",
+                        "durability": "memory",
+                        "records": 9318,
+                        "bytes": 15560630,
+                        "accepted": 9318,
+                        "rejected": 0,
+                        "expired": 0,
+                        "retention": {
+                            "maxAgeMs": 3600000
+                        },
+                        "limits": {
+                            "maxRecords": 80000,
+                            "maxBytes": 134217728,
+                            "maxServices": 1000,
+                            "maxSources": 1000,
+                            "maxQueryResults": 100
+                        },
+                        "acknowledgement": "Accepted into bounded process memory; lost on restart. Tenant counters cover retained active tenant state.",
+                        "queryCapabilities": {
+                            "nanosecondTime": true,
+                            "tenantIsolation": true,
+                            "pagination": true,
+                            "aggregations": false
+                        }
+                    }
+                },
+                "evidenceIntegrity": {
+                    "ingestionClean": true,
+                    "executionClean": true,
+                    "continuationClean": true,
+                    "behavioralEvidenceComplete": true,
+                    "exactlyOneSubagent": true,
+                    "nativeChildCount": 0,
+                    "otlpChildCount": 1
+                },
+                "metadataReview": {
+                    "reviewedAt": "2026-12-10T18:38:25.841Z",
+                    "method": "Unique directly observed pseudonymous child IDs counted independently in native JSONL and OTLP. Native routing omitted spawn items; OTLP recorded one child. Counter metadata corrected without changing observations or rerunning the model."
+                }
+            },
+            "taskBlocker": null
+        },
+        "claude": {
+            "capturedAt": "2026-12-10T18:41:03.640Z",
+            "version": "2.1.278 (Claude Code)",
+            "nativeExecution": {
+                "exitCode": 0,
+                "timedOut": false,
+                "durationMs": 39365,
+                "outputBytes": 52838,
+                "outputTruncated": false,
+                "dialogueFailure": null,
+                "outputPersisted": false,
+                "sampleModified": true,
+                "sampleTestsPassed": true,
+                "sampleTestsUnchanged": true,
+                "nativeSessionPersistence": false
+            },
+            "authenticationBefore": {
+                "loggedIn": true,
+                "method": "claude.ai"
+            },
+            "authenticationAfter": {
+                "loggedIn": true,
+                "method": "claude.ai"
+            },
+            "authenticationUnchanged": "PASS",
+            "additionalWorkstationBinary": false,
+            "counts": {
+                "logs": 76,
+                "metrics": 63,
+                "traces": 44
+            },
+            "eventNames": [
+                "api_request",
+                "assistant_response",
+                "hook_execution_complete",
+                "hook_execution_start",
+                "hook_registered",
+                "managed_settings_resolved",
+                "mcp_server_connection",
+                "plugin_loaded",
+                "subagent_completed",
+                "tool_decision",
+                "tool_result",
+                "user_prompt"
+            ],
+            "metricNames": [
+                "claude_code.active_time.total",
+                "claude_code.code_edit_tool.decision",
+                "claude_code.cost.usage",
+                "claude_code.lines_of_code.count",
+                "claude_code.session.count",
+                "claude_code.token.usage"
+            ],
+            "spanNames": ["claude_code.interaction", "claude_code.llm_request", "claude_code.tool", "claude_code.tool.blocked_on_user", "claude_code.tool.execution"],
+            "attributeKeys": [
+                "agent.name",
+                "agent.source",
+                "agent_id",
+                "agent_path_count",
+                "agent_type",
+                "attempt",
+                "bash_argv0",
+                "cache_creation_tokens",
+                "cache_read_tokens",
+                "client_request_id",
+                "command_path_count",
+                "cost_usd",
+                "cost_usd_micros",
+                "decision",
+                "duration_ms",
+                "effort",
+                "enabled_via",
+                "error",
+                "error_class",
+                "error_code",
+                "error_type",
+                "event.name",
+                "event.sequence",
+                "event.timestamp",
+                "final_model",
+                "first_content_ms",
+                "gen_ai.request.model",
+                "gen_ai.response.id",
+                "gen_ai.system",
+                "gen_ai.tool.call.id",
+                "has_hooks",
+                "has_mcp",
+                "hook_event",
+                "hook_name",
+                "hook_source",
+                "hook_type",
+                "host.arch",
+                "host_owned_mcp",
+                "input_tokens",
+                "interaction.duration_ms",
+                "interaction.sequence",
+                "is_async",
+                "is_built_in",
+                "is_plugin",
+                "language",
+                "link.type",
+                "llm_request.context",
+                "managed_only",
+                "managed_settings.helper.applied",
+                "managed_settings.helper.state",
+                "managed_settings.source_behavior",
+                "managed_settings.sources",
+                "managed_settings.trigger",
+                "marketplace.name",
+                "message.uuid",
+                "model",
+                "model_swapped",
+                "num_blocking",
+                "num_cancelled",
+                "num_hooks",
+                "num_non_blocking_error",
+                "num_success",
+                "organization.id",
+                "os.type",
+                "os.version",
+                "output_tokens",
+                "parent.source",
+                "plugin.name",
+                "plugin.scope",
+                "plugin_id_hash",
+                "prompt.id",
+                "prompt_length",
+                "query_source",
+                "query_source_safe",
+                "queued_sends",
+                "request_id",
+                "response_length",
+                "safe_mode",
+                "server_scope",
+                "service.name",
+                "service.version",
+                "session.id",
+                "skill_path_count",
+                "source",
+                "span.type",
+                "speed",
+                "start_type",
+                "status",
+                "stop_reason",
+                "success",
+                "terminal.type",
+                "tool_input_size_bytes",
+                "tool_name",
+                "tool_name_safe",
+                "tool_source",
+                "tool_use_id",
+                "total_duration_ms",
+                "total_tokens",
+                "total_tool_uses",
+                "transport_type",
+                "ttft_ms",
+                "type",
+                "user.email",
+                "user.id",
+                "user_prompt_length"
+            ],
+            "sessionIdentifierKeys": ["session.id"],
+            "tokenUsageKeys": ["cache_creation_tokens", "cache_read_tokens", "input_tokens", "output_tokens", "total_tokens"],
+            "toolActivityKeys": ["gen_ai.tool.call.id", "tool_input_size_bytes", "tool_name", "tool_name_safe", "tool_source", "tool_use_id", "total_tool_uses"],
+            "eventToIngestionLatencyMs": {
+                "samples": 183,
+                "minimum": 0,
+                "median": 761,
+                "maximum": 38245,
+                "negativeLatencySamples": 0,
+                "measurement": "Source event timestamp to receiver admission; includes native exporter batching and clock skew."
+            },
+            "capabilities": {
+                "nativeOtlpConnection": "PASS",
+                "sessionIdentification": "PASS",
+                "logsAndEvents": "PASS",
+                "metrics": "PASS",
+                "traces": "PASS",
+                "toolActivity": "PASS",
+                "tokenUsage": "PASS",
+                "agentLifecycleCoverage": "PARTIAL",
+                "taskCompleted": "PASS",
+                "subagentCoverage": "PASS",
+                "interruption": "PASS",
+                "resumption": "PASS",
+                "exercisedLifecycleScenario": "PASS"
+            },
+            "status": "PARTIAL",
+            "limitation": "Native client evidence and directly received OTLP evidence are classified separately. Missing lifecycle events are not reconstructed or inferred. The scenario exercises normal completion, a controlled failing test, recovery and a native subagent. A separate native dialogue probes interruption and in-memory resumption. Persisted session resume, forced context compaction and every possible failure are outside this run.",
+            "failureCategory": null,
+            "lifecycle": {
+                "native": {
+                    "checks": {
+                        "sessionStart": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["system.init"]
+                        },
+                        "promptSubmission": {
+                            "status": "NOT OBSERVED",
+                            "count": 0,
+                            "evidence": ["Root user message in native stream"]
+                        },
+                        "modelRequest": {
+                            "status": "PARTIAL",
+                            "count": 16,
+                            "evidence": ["Assistant response messages observed; no separate request event in this stream"]
+                        },
+                        "toolExecution": {
+                            "status": "PASS",
+                            "count": 10,
+                            "evidence": ["Tool result matched to native tool_use"]
+                        },
+                        "toolFailure": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["Exact Node test command returned TAP assertion failure"]
+                        },
+                        "toolRecovery": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["Exact Node test TAP failure followed by exact Node test TAP success"]
+                        },
+                        "turnCompletion": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["Native result event"]
+                        },
+                        "sessionEnd": {
+                            "status": "NOT OBSERVED",
+                            "count": 0,
+                            "evidence": ["Explicit native session_end or shutdown event"]
+                        },
+                        "subagentStart": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["Agent invocation with linked child tool activity or native task_started"]
+                        },
+                        "subagentCompletion": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["Agent tool returned a nonerror result or native task_notification completed"]
+                        },
+                        "parentChildLink": {
+                            "status": "PASS",
+                            "count": 4,
+                            "evidence": ["Child message parent_tool_use_id equals parent Agent tool_use id"]
+                        },
+                        "childWait": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["Parent successful Node test result follows returned Agent result"]
+                        },
+                        "delegatedWorkAttribution": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["Child-linked sample Edit and exact passing Node test, followed by parent sample reread and passing Node test"]
+                        }
+                    },
+                    "eventTypes": {
+                        "assistant": 16,
+                        "rate_limit_event": 1,
+                        "result.success": 1,
+                        "system.hook_response": 1,
+                        "system.hook_started": 1,
+                        "system.init": 1,
+                        "system.task_notification": 1,
+                        "system.task_progress": 4,
+                        "system.task_started": 1,
+                        "system.task_updated": 1,
+                        "system.thinking_tokens": 3,
+                        "user": 11
+                    },
+                    "tools": ["Agent", "Bash", "Edit", "Read"],
+                    "parentReviewVerified": true,
+                    "testCommandDiagnostics": [
+                        {
+                            "toolUseId": "id-de83b7d07b9e6159b54c6370",
+                            "isSampleTest": true,
+                            "category": "exact-sample-node-test",
+                            "hasNode": true,
+                            "hasTest": true,
+                            "hasSampleName": true,
+                            "wrapper": false,
+                            "redirection": false,
+                            "tokens": ["CD", "SAMPLE_DIRECTORY", "CHAIN_AND", "NODE", "TEST_FLAG", "SAMPLE_TEST_PATH"]
+                        },
+                        {
+                            "toolUseId": "id-6a2222ee8d740edf1e3da3d7",
+                            "isSampleTest": true,
+                            "category": "exact-sample-node-test",
+                            "hasNode": true,
+                            "hasTest": true,
+                            "hasSampleName": true,
+                            "wrapper": false,
+                            "redirection": false,
+                            "tokens": ["CD", "SAMPLE_DIRECTORY", "CHAIN_AND", "NODE", "TEST_FLAG", "SAMPLE_TEST_PATH"]
+                        },
+                        {
+                            "toolUseId": "id-292e0acf940811afa67924ec",
+                            "isSampleTest": true,
+                            "category": "exact-sample-node-test",
+                            "hasNode": true,
+                            "hasTest": true,
+                            "hasSampleName": true,
+                            "wrapper": false,
+                            "redirection": false,
+                            "tokens": ["CD", "SAMPLE_DIRECTORY", "CHAIN_AND", "NODE", "TEST_FLAG", "SAMPLE_TEST_PATH"]
+                        }
+                    ],
+                    "successfulTurnResults": 1,
+                    "errorTurnResults": 0,
+                    "testFailureResults": 1,
+                    "testPassResults": 2,
+                    "subagentCalls": 1,
+                    "explicitForegroundRequests": 1,
+                    "parentChildLinks": [
+                        {
+                            "toolUseId": "id-77de2a839385d5d46f0a323b",
+                            "parentToolUseId": "id-6d16674c57ba8fde1dd7e538",
+                            "tool": "Read",
+                            "isSampleEdit": false,
+                            "isSampleTest": false
+                        },
+                        {
+                            "toolUseId": "id-684f49a844728a784d652ebb",
+                            "parentToolUseId": "id-6d16674c57ba8fde1dd7e538",
+                            "tool": "Read",
+                            "isSampleEdit": false,
+                            "isSampleTest": false
+                        },
+                        {
+                            "toolUseId": "id-e97ca6dd7f3ce80ab75ebf03",
+                            "parentToolUseId": "id-6d16674c57ba8fde1dd7e538",
+                            "tool": "Edit",
+                            "isSampleEdit": true,
+                            "isSampleTest": false
+                        },
+                        {
+                            "toolUseId": "id-6a2222ee8d740edf1e3da3d7",
+                            "parentToolUseId": "id-6d16674c57ba8fde1dd7e538",
+                            "tool": "Bash",
+                            "isSampleEdit": false,
+                            "isSampleTest": true
+                        }
+                    ],
+                    "observationBoundary": "Native CLI protocol evidence, separate from OTLP. Prompt, response, tool argument and tool result content are not retained."
+                },
+                "otlp": {
+                    "checks": {
+                        "sessionStart": {
+                            "status": "PASS",
+                            "count": 2,
+                            "evidence": ["Native session counter received"]
+                        },
+                        "promptSubmission": {
+                            "status": "PASS",
+                            "count": 3,
+                            "evidence": ["Native user_prompt event"]
+                        },
+                        "modelRequest": {
+                            "status": "PASS",
+                            "count": 22,
+                            "evidence": ["Native request event or completed llm_request span"]
+                        },
+                        "toolExecution": {
+                            "status": "PASS",
+                            "count": 20,
+                            "evidence": ["Native tool execution span or result event"]
+                        },
+                        "toolFailure": {
+                            "status": "PASS",
+                            "count": 2,
+                            "evidence": ["Tool success=false or OpenTelemetry ERROR status"]
+                        },
+                        "toolRecovery": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["Failed Bash followed by explicitly successful Bash in the same observed session or trace"]
+                        },
+                        "turnCompletion": {
+                            "status": "PASS",
+                            "count": 3,
+                            "evidence": ["Native interaction span has an end timestamp"]
+                        },
+                        "sessionEnd": {
+                            "status": "NOT OBSERVED",
+                            "count": 0,
+                            "evidence": ["Explicit native session-end or SessionEnd hook event; never inferred from process exit or turn span"]
+                        },
+                        "subagentStart": {
+                            "status": "PASS",
+                            "count": 8,
+                            "evidence": ["Native child request span has agent query source or agent identifier"]
+                        },
+                        "subagentCompletion": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["Native subagent_completed event"]
+                        },
+                        "parentChildLink": {
+                            "status": "PASS",
+                            "count": 18,
+                            "evidence": ["Observed child span ancestry reaches an Agent tool span in the same trace"]
+                        },
+                        "delegatedWorkAttribution": {
+                            "status": "PARTIAL",
+                            "count": 14,
+                            "evidence": ["Child Edit and Bash span ancestry observed; exact Node test content and parent review are established separately by native protocol"]
+                        },
+                        "childWait": {
+                            "status": "PARTIAL",
+                            "count": 1,
+                            "evidence": ["Agent spans received; parent await semantics are established separately by native tool-result ordering"]
+                        }
+                    },
+                    "eventNames": [
+                        "api_request",
+                        "assistant_response",
+                        "hook_execution_complete",
+                        "hook_execution_start",
+                        "hook_registered",
+                        "managed_settings_resolved",
+                        "mcp_server_connection",
+                        "plugin_loaded",
+                        "subagent_completed",
+                        "tool_decision",
+                        "tool_result",
+                        "user_prompt"
+                    ],
+                    "spanNames": ["claude_code.interaction", "claude_code.llm_request", "claude_code.tool", "claude_code.tool.blocked_on_user", "claude_code.tool.execution"],
+                    "childRequestSpans": 8,
+                    "agentToolSpans": 1,
+                    "parentChildSpanLinks": [
+                        {
+                            "childSpanId": "196f5fa283b9c710",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "3fa6a2bc30b45802",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "823eec5dd4e0ce8f",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "8274471044dcaefd",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "b0c73325f50973b4",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "57bee6290a88eb09",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "3e8c5c01cb2a8c93",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "a9f403ccbcbf491e",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "b2035ae434b2617e",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "f15850520db1f80b",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "230858aa44300d5f",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "c5a324a37665d7bc",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "172769da094d7b1d",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "38a9c92c2416e61e",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "04f2568389e1b670",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "fcdf09c479682e0d",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "677895f1944ff1ad",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        },
+                        {
+                            "childSpanId": "11556c8a929fcc59",
+                            "agentSpanId": "55420a1103cea384",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211"
+                        }
+                    ],
+                    "limitations": [
+                        "Installed Claude Code 2.1.278 predates log agent_id and parent_agent_id documented for 2.1.310; only directly observed span ancestry is used.",
+                        "Cancellation, persisted-session resume and compaction are not exercised by this ephemeral normal-completion scenario."
+                    ]
+                },
+                "processShutdown": {
+                    "exitCode": 0,
+                    "timedOut": false,
+                    "status": "PASS"
+                },
+                "independentTaskVerification": {
+                    "modified": true,
+                    "testExitCode": 0,
+                    "sampleTestsUnchanged": true,
+                    "passed": true
+                },
+                "continuation": {
+                    "checks": {
+                        "interruption": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["Active native response, matching interrupt acknowledgement, explicit interrupted error result"]
+                        },
+                        "resumption": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["Follow-up success and exact marker in the same live session after interruption"]
+                        },
+                        "processShutdown": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": ["Native stream process exited after stdin EOF"]
+                        }
+                    },
+                    "nativeExecution": {
+                        "exitCode": 0,
+                        "timedOut": false,
+                        "durationMs": 4804,
+                        "outputBytes": 58376,
+                        "outputPersisted": false,
+                        "outputTruncated": false,
+                        "dialogueFailure": false
+                    },
+                    "protocol": {
+                        "initialized": true,
+                        "initialPromptSent": true,
+                        "assistantActivity": true,
+                        "interruptSent": true,
+                        "interruptAcknowledged": true,
+                        "interruptedResult": true,
+                        "interruptionMarkerObserved": true,
+                        "interruptionMarkerKind": "native-user-interrupted",
+                        "followupSent": true,
+                        "followupSucceeded": true,
+                        "markerObserved": true
+                    },
+                    "resultEvents": [
+                        {
+                            "subtype": "error_during_execution",
+                            "isError": true
+                        },
+                        {
+                            "subtype": "success",
+                            "isError": false
+                        }
+                    ],
+                    "eventTypes": {
+                        "assistant": 2,
+                        "control_response": 2,
+                        "rate_limit_event": 1,
+                        "result.error_during_execution": 1,
+                        "result.success": 1,
+                        "stream_event": 10,
+                        "system.init": 2,
+                        "system.status": 2,
+                        "user": 1
+                    },
+                    "sessionCount": 1,
+                    "sessionId": "id-de37a3d85ad31fe37f42d254",
+                    "limitation": "This validates interruption and continuation within one ephemeral native process, not persisted-session resume after process restart. Process exit is separate from session-end telemetry.",
+                    "sources": [
+                        "https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode",
+                        "https://github.com/anthropics/claude-agent-sdk-python/blob/main/src/claude_agent_sdk/_internal/query.py"
+                    ]
+                },
+                "ingestion": {
+                    "before": {
+                        "requests": 0,
+                        "receivedBytes": 0,
+                        "authenticationFailures": 0,
+                        "parsingFailures": 0,
+                        "overloads": 0,
+                        "timeouts": 0,
+                        "storageFailures": 0,
+                        "activeRequests": 0,
+                        "accepted": {
+                            "logs": 0,
+                            "metrics": 0,
+                            "traces": 0
+                        },
+                        "rejected": {
+                            "logs": 0,
+                            "metrics": 0,
+                            "traces": 0
+                        },
+                        "indeterminate": {
+                            "logs": 0,
+                            "metrics": 0,
+                            "traces": 0
+                        },
+                        "processingTimeMs": 0
+                    },
+                    "after": {
+                        "requests": 44,
+                        "receivedBytes": 117218,
+                        "authenticationFailures": 0,
+                        "parsingFailures": 0,
+                        "overloads": 0,
+                        "timeouts": 0,
+                        "storageFailures": 0,
+                        "activeRequests": 0,
+                        "accepted": {
+                            "logs": 76,
+                            "metrics": 63,
+                            "traces": 44
+                        },
+                        "rejected": {
+                            "logs": 0,
+                            "metrics": 0,
+                            "traces": 0
+                        },
+                        "indeterminate": {
+                            "logs": 0,
+                            "metrics": 0,
+                            "traces": 0
+                        },
+                        "processingTimeMs": 77.91889999999603
+                    },
+                    "store": {
+                        "store": "memory",
+                        "durability": "memory",
+                        "records": 183,
+                        "bytes": 353066,
+                        "accepted": 183,
+                        "rejected": 0,
+                        "expired": 0,
+                        "retention": {
+                            "maxAgeMs": 3600000
+                        },
+                        "limits": {
+                            "maxRecords": 80000,
+                            "maxBytes": 134217728,
+                            "maxServices": 1000,
+                            "maxSources": 1000,
+                            "maxQueryResults": 100
+                        },
+                        "acknowledgement": "Accepted into bounded process memory; lost on restart. Tenant counters cover retained active tenant state.",
+                        "queryCapabilities": {
+                            "nanosecondTime": true,
+                            "tenantIsolation": true,
+                            "pagination": true,
+                            "aggregations": false
+                        }
+                    }
+                },
+                "correlated": {
+                    "checks": {
+                        "delegatedWorkAttribution": {
+                            "status": "PASS",
+                            "count": 1,
+                            "evidence": [
+                                "Native child tool-use IDs and safe argument classifications match explicit OTLP successful sample Edit and Node test execution spans under that Agent; parent sample review and passing test follow child return"
+                            ]
+                        }
+                    },
+                    "links": [
+                        {
+                            "tool": "Edit",
+                            "nativeToolUseId": "id-e97ca6dd7f3ce80ab75ebf03",
+                            "nativeParentAgentToolUseId": "id-6d16674c57ba8fde1dd7e538",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211",
+                            "toolSpanId": "c5a324a37665d7bc",
+                            "executionSpanId": "172769da094d7b1d",
+                            "agentSpanId": "55420a1103cea384",
+                            "success": true,
+                            "isSampleEdit": true,
+                            "isSampleTest": false,
+                            "argumentClassificationsRetained": true
+                        },
+                        {
+                            "tool": "Bash",
+                            "nativeToolUseId": "id-6a2222ee8d740edf1e3da3d7",
+                            "nativeParentAgentToolUseId": "id-6d16674c57ba8fde1dd7e538",
+                            "traceId": "642fd5ecb05e22e418be4a632c3f0211",
+                            "toolSpanId": "fcdf09c479682e0d",
+                            "executionSpanId": "677895f1944ff1ad",
+                            "agentSpanId": "55420a1103cea384",
+                            "success": true,
+                            "isSampleEdit": false,
+                            "isSampleTest": true,
+                            "argumentClassificationsRetained": true
+                        }
+                    ],
+                    "method": "Deterministic equality and span-ancestry joins of directly observed, already pseudonymized native and OTLP identifiers. No missing event is reconstructed.",
+                    "commandScope": "Exact command and sample-file attribution require the native parser retained isSampleTest and isSampleEdit booleans. Tool allow rules alone are not proof of actual arguments. Raw command and path text are never retained.",
+                    "boundary": "This correlation supplements separate native and OTLP checks. Independent final source and unchanged-test verification remains a separate runner check."
+                },
+                "evidenceIntegrity": {
+                    "ingestionClean": true,
+                    "executionClean": true,
+                    "continuationClean": true,
+                    "behavioralEvidenceComplete": true,
+                    "exactlyOneSubagent": true,
+                    "nativeChildCount": 1,
+                    "otlpChildCount": 0
+                }
+            },
+            "taskBlocker": null
+        }
+    }
+}

@@ -1,0 +1,82 @@
+{
+  "otel": {
+    "version": "1.12.0",
+    "commit": "ecc4a208ffff407fe3d29740ae7cc7f998e4a9d0",
+    "license": "Apache-2.0"
+  },
+  "googleRpc": {
+    "commit": "ebd1d23ac613b177828dad42ad8dfb13ba498279",
+    "license": "Apache-2.0"
+  },
+  "googleProtobuf": {
+    "version": "33.2",
+    "license": "BSD-3-Clause"
+  },
+  "files": [
+    {
+      "path": "GOOGLE-RPC-LICENSE",
+      "source": "https://raw.githubusercontent.com/googleapis/googleapis/ebd1d23ac613b177828dad42ad8dfb13ba498279/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "google/protobuf/any.proto",
+      "source": "https://raw.githubusercontent.com/protocolbuffers/protobuf/v33.2/src/google/protobuf/any.proto",
+      "sha256": "bcf5de6ce463b1a38ff76b77955aa7e580b4ec12af34a927b1d45c9efb0faf66"
+    },
+    {
+      "path": "google/rpc/status.proto",
+      "source": "https://raw.githubusercontent.com/googleapis/googleapis/ebd1d23ac613b177828dad42ad8dfb13ba498279/google/rpc/status.proto",
+      "sha256": "f5bfd262e6705c7ae73f32e0ad8ee20ce8c0a2578df8c4f76ebf76b572f295ed"
+    },
+    {
+      "path": "opentelemetry/proto/collector/logs/v1/logs_service.proto",
+      "source": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-proto/v1.12.0/opentelemetry/proto/collector/logs/v1/logs_service.proto",
+      "sha256": "0252687fc8f59d139ced709d383e83678e9bd4957bdbe76077242f1c32363fa5"
+    },
+    {
+      "path": "opentelemetry/proto/collector/metrics/v1/metrics_service.proto",
+      "source": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-proto/v1.12.0/opentelemetry/proto/collector/metrics/v1/metrics_service.proto",
+      "sha256": "2bb3c6adee5f7609c8a32c5e4b1ec57057320015e298e9cf136699a42abc24d7"
+    },
+    {
+      "path": "opentelemetry/proto/collector/trace/v1/trace_service.proto",
+      "source": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-proto/v1.12.0/opentelemetry/proto/collector/trace/v1/trace_service.proto",
+      "sha256": "03c8cc4e3e101087d884392d6eda32152ad5cd696e6344f50deaa59804a75c7a"
+    },
+    {
+      "path": "opentelemetry/proto/common/v1/common.proto",
+      "source": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-proto/v1.12.0/opentelemetry/proto/common/v1/common.proto",
+      "sha256": "4c8c143ac8c190544a3d31dcd5719d6fbc943b89037faa1cef6015c76cbdefc1"
+    },
+    {
+      "path": "opentelemetry/proto/logs/v1/logs.proto",
+      "source": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-proto/v1.12.0/opentelemetry/proto/logs/v1/logs.proto",
+      "sha256": "0c9d0c45eea723d38ef28ee13135ff61c037387f41cacc476ccac3485d6c138a"
+    },
+    {
+      "path": "opentelemetry/proto/metrics/v1/metrics.proto",
+      "source": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-proto/v1.12.0/opentelemetry/proto/metrics/v1/metrics.proto",
+      "sha256": "9663b2670f980041e73a71a7c09fdf4fe0bc64056be762f2fcbd2642c4d112a3"
+    },
+    {
+      "path": "opentelemetry/proto/resource/v1/resource.proto",
+      "source": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-proto/v1.12.0/opentelemetry/proto/resource/v1/resource.proto",
+      "sha256": "34fe1c26b8959f09d97656348ae03b105d15a5f07ada0f8f1614ef5dff7d1569"
+    },
+    {
+      "path": "opentelemetry/proto/trace/v1/trace.proto",
+      "source": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-proto/v1.12.0/opentelemetry/proto/trace/v1/trace.proto",
+      "sha256": "41613c59a81c1742a9d2d7c7b8f6ddc7a4bae27438ef7a01ff464c240434dddf"
+    },
+    {
+      "path": "OTEL-LICENSE",
+      "source": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-proto/v1.12.0/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "PROTOBUF-LICENSE",
+      "source": "https://raw.githubusercontent.com/protocolbuffers/protobuf/v33.2/LICENSE",
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+    }
+  ]
+}
