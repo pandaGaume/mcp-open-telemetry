@@ -186,11 +186,14 @@ class TelemetryAdapter extends McpAdapterBase {
         super("otel");
         this.options = options;
         this.now = options.now ?? Date.now;
-        const storeMaximum = options.store.status().limits.maxQueryResults;
+        const storeStatus = options.store.status();
+        const storeMaximum = storeStatus.limits.maxQueryResults;
         if (!Number.isSafeInteger(storeMaximum) || storeMaximum < 1) throw new RangeError("Store query result ceiling must be a positive safe integer");
         this.maximumResults = Math.min(MAX_QUERY_RESULTS, storeMaximum);
         this.capabilities = {
             ...TELEMETRY_CAPABILITIES,
+            storage: { durable: storeStatus.durability !== "memory", acknowledgement: storeStatus.acknowledgement },
+            unavailable: TELEMETRY_CAPABILITIES.unavailable.filter((item) => storeStatus.durability === "memory" || item !== "durable storage adapters"),
             query: { ...TELEMETRY_CAPABILITIES.query, maximumResults: this.maximumResults },
             tenantResources: options.enableTenantResources === true,
             subscriptions: { ...TELEMETRY_CAPABILITIES.subscriptions, resourceUpdates: options.enableTenantResources === true, events: options.eventsEnabled === true },
@@ -232,7 +235,7 @@ class TelemetryAdapter extends McpAdapterBase {
                 await this.options.guard(tenantId, request, "telemetry.operations.read");
                 const status = this.options.store.status(tenantId);
                 if (toolName === "otel_get_storage_status") return jsonResult(status);
-                if (toolName === "otel_get_retention_policy") return jsonResult({ tenantId, ...status.retention, durable: false });
+                if (toolName === "otel_get_retention_policy") return jsonResult({ tenantId, ...status.retention, durable: status.durability !== "memory" });
                 if (toolName === "otel_get_ingestion_statistics")
                     return jsonResult({ scope: "global", statistics: this.options.getIngestionStatistics?.() ?? { available: false } });
                 return jsonResult({ status: "development", storage: status.store, durability: status.durability, productionReady: false });

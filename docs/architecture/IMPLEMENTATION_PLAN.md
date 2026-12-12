@@ -53,7 +53,7 @@ Human review completed on 2026-12-12: the user accepted M2 with the documented l
 
 ## After the first gate
 
-M3 integrates verified storage/secret services and resolves durable-storage gaps. M4 validates conventional SDK telemetry, the broker's own telemetry and cross-service correlation. M5 addresses measured performance/recovery and optional Collector/gRPC deployments.
+M3 now implements the user-selected Persistence/SQLite and Cache storage path with separate restart evidence. Secret-service integration and production durability remain explicit follow-up boundaries. M4 validates conventional SDK telemetry, the broker's own telemetry and cross-service correlation. M5 addresses measured performance/recovery and optional Collector/gRPC deployments.
 
 No durable backend, graphical frontend or new agent connector is introduced during M1/M2. Existing observability backends should be evaluated before implementing storage infrastructure again.
 
@@ -128,6 +128,12 @@ Graph projection, causal diagnosis and an SRE skill follow only after the observ
 ### Next concrete deliverable
 
 Lot 1 transport implementation and Lot 2 broker instrumentation are present in the working trees. See [broker validation](../integrations/BROKER_OTLP_VALIDATION.md) for exact versions, isolated proof provenance, actual results and remaining gates. Official SDK interoperability and the controlled multi-slot chain are validated in the [SDK report](../integrations/OFFICIAL_SDK_VALIDATION.md). Production failure/durability acceptance remains open. Reception, reply and reported result remain separate evidence. The existing native Claude/Codex captures are preserved; their checks are regression evidence, not justification for repeating paid native model runs on every telemetry change.
+
+## M3 persistent storage, 2026-12-12
+
+The user authorized persistent telemetry through existing services, with SQLite for personal/small-organization use. The gateway now consumes opt-in generic indexed collections in MCP Persistence and immutable reads in MCP Cache. No new database driver or package installation is needed in the gateway. [Deployment](../deployment/PERSISTENT_STORAGE.md) and [validation](../integrations/M3_PERSISTENT_STORAGE_VALIDATION.md) record the exact operational boundary.
+
+MCP History is explicitly retained for future metric curves through its existing series API and SQLite backend. [Projection planning](METRIC_HISTORY_PROJECTION.md) preserves the raw OTLP source and its nanoseconds, and requires a tested mapping for millisecond history, cumulative/delta counters and histograms. No History projection or graph UI is implemented during this storage change.
 
 ## Installation and release boundaries
 

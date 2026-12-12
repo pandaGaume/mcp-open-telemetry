@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-12T21:53:11.284Z",
+  "status": "PASS",
+  "modelInvocations": 0,
+  "fixtureKind": "Synthetic official OTLP/JSON; separate real Gateway CLI, Persistence SQLite CLI and cache.v1 MemoryCacheStore processes; authenticated broker MCP",
+  "versions": {
+    "gateway": "0.1.0",
+    "persistence": "0.3.0",
+    "cache": "0.1.0",
+    "broker": "1.16.0",
+    "cache-worker/@cyanmycelium/mcp-core": "1.4.1",
+    "cache-worker/@cyanmycelium/mcp-broker-provider": "0.3.0",
+    "cache-worker/@cyanmycelium/mcp-uns": "0.1.0",
+    "node": "v22.20.0"
+  },
+  "artifactHashes": {
+    "gateway/dist/index.js": "0dbc54a6ed8724604bd25bcf553496fdb15b84f72f5e552019e02f22971a6e9f",
+    "gateway/dist/cli.js": "a6932b0c8302b14c7a984beebb35711e91eafb2ed209b8894cc363b779afc595",
+    "persistence/dist/index.js": "feb7fbeb47f334f669cfed934c8ae478686d0eb2caf9f4c3a452fb8ce8206671",
+    "persistence/dist/provider/main.js": "cfc19a944988c9bd72a361e864d9948717159853b7f5c6131b2baed9b86326b8",
+    "persistence/dist/sqlite/sqlite.indexed.collections.js": "726f67cf65f19d61137ce0f651addde42b8211bcee9a025877f1560574972816",
+    "persistence/dist/sqlite/sqlite.persistence.store.js": "84bead9274c1f06dede87e4a350b18fb859e3777b4a18bba227a414b51fb5176",
+    "persistence/dist/contract/validation.js": "b2580f8dd8c4b1ff4c7b57801625385a1011599621a6edf2f67eedc015e03797",
+    "persistence/dist/server/persistence.behavior.js": "7338499db05d3174891d462f59d784d7cf932be5f02a3035dd3ef93c57783743",
+    "persistence/dist/server/declaration.js": "14ec5527ff891e7ddc608fc310b29e2bbe1da0c1ce3b7dfda9f4e73915143b78",
+    "cache/packages/mcp-cache/dist/index.js": "5d023bb129f06683d39b2b33b4752ee9d62eed61ab8508fbfa316a0e26d4d59d",
+    "broker/dist/testing/index.js": "a852cb87c3373368751ea6291d1a8667e506eebacfbadc72171965e5978605e4",
+    "validatorScript": "189c74bf8ea316f0e86ea120a2fafe4945d5600948fa1e231d32216a9f0bdbc4",
+    "cacheWorkerScript": "34e9b5aa757de436a959a509e304a614d00e52ec647396ce3f2f4103b2a05d65",
+    "cache-worker/@cyanmycelium/mcp-core": "55fac63f011d28d6f9c472907232cca2428df0da1bbcf56c19a4d1ec03046109",
+    "cache-worker/@cyanmycelium/mcp-broker-provider": "5dbac84ca3db43adfd8abd1bbffece911ae19b0fd6bab6c45744ea4dafa6e06e",
+    "cache-worker/@cyanmycelium/mcp-uns": "99b873f72ef0bcb915b62823921d5473c0817053ebbefc36ef521abb76139fe9"
+  },
+  "checks": [
+    {
+      "name": "actual-durable-backend-ready",
+      "phase": "ack-and-cache",
+      "status": "PASS",
+      "profile": "durable",
+      "durability": "local-disk"
+    },
+    {
+      "name": "real-cache-hit-observed-through-storage-status",
+      "phase": "ack-and-cache",
+      "status": "PASS",
+      "hitDelta": 4
+    },
+    {
+      "name": "blue-cannot-read-red-even-with-warm-cache",
+      "phase": "ack-and-cache",
+      "status": "PASS"
+    },
+    {
+      "name": "issued-cursor-works-before-process-restart",
+      "phase": "ack-and-cache",
+      "status": "PASS",
+      "distinctPages": 2,
+      "records": 2
+    },
+    {
+      "name": "actual-durable-backend-ready",
+      "phase": "ack-and-cache",
+      "status": "PASS",
+      "profile": "durable",
+      "durability": "local-disk"
+    },
+    {
+      "name": "all-three-workers-really-restarted-with-cold-cache",
+      "phase": "ack-and-cache",
+      "status": "PASS",
+      "distinctProcesses": 3,
+      "cacheFresh": true
+    },
+    {
+      "name": "cold-cache-reloads-identical-records-from-same-sqlite",
+      "phase": "ack-and-cache",
+      "status": "PASS",
+      "restoredRecords": 8,
+      "missDelta": 8
+    },
+    {
+      "name": "previous-gateway-cursor-is-invalid-after-process-restart",
+      "phase": "ack-and-cache",
+      "status": "PASS"
+    },
+    {
+      "name": "cache-failure-is-visible-with-durable-ingestion-and-reads",
+      "phase": "cache-unavailable",
+      "status": "PASS",
+      "acceptedRecords": 4
+    },
+    {
+      "name": "unavailable-primary-never-receives-optimistic-http-200",
+      "phase": "primary-unavailable",
+      "status": "PASS",
+      "httpStatus": 503,
+      "deliveryClaim": "not acknowledged; no exactly-once claim"
+    },
+    {
+      "name": "actual-durable-backend-ready",
+      "phase": "primary-unavailable",
+      "status": "PASS",
+      "profile": "durable",
+      "durability": "local-disk"
+    },
+    {
+      "name": "controlled-disconnected-primary-attempt-is-not-present-after-recovery",
+      "phase": "primary-unavailable",
+      "status": "PASS"
+    },
+    {
+      "name": "actual-durable-backend-ready",
+      "phase": "retention-during-downtime",
+      "status": "PASS",
+      "profile": "retention",
+      "durability": "local-disk"
+    },
+    {
+      "name": "actual-durable-backend-ready",
+      "phase": "retention-during-downtime",
+      "status": "PASS",
+      "profile": "retention",
+      "durability": "local-disk"
+    },
+    {
+      "name": "retention-prunes-old-records-across-process-downtime",
+      "phase": "retention-during-downtime",
+      "status": "PASS"
+    },
+    {
+      "name": "retention-metadata-and-fresh-records-agree",
+      "phase": "retention-during-downtime",
+      "status": "PASS",
+      "retained": 4,
+      "expiredGlobal": 4,
+      "physicallyDeletedRows": 4
+    },
+    {
+      "name": "actual-durable-backend-ready",
+      "phase": "persistent-broker-feedback-exclusions",
+      "status": "PASS",
+      "profile": "broker-loop",
+      "durability": "local-disk"
+    },
+    {
+      "name": "persistent-monitoring-backend-and-query-slots-do-not-recurse",
+      "phase": "persistent-broker-feedback-exclusions",
+      "status": "PASS",
+      "excludedSlots": [
+        "persistence",
+        "m3-cache",
+        "m3-telemetry"
+      ],
+      "handshakeSpans": 1,
+      "businessToolSpans": 1,
+      "observationWindowMs": 300,
+      "acceptedStable": 2,
+      "exported": 2,
+      "queued": 0,
+      "backendOrQuerySpans": 0
+    }
+  ],
+  "phases": {
+    "forcedStopPrivacy": {
+      "files": 2,
+      "inspectedBytes": 902288,
+      "logicalPayloads": 8,
+      "fixtureSentinelsAbsent": true
+    },
+    "durability": {
+      "acknowledgements": [
+        {
+          "tenant": "blue-team",
+          "cohort": "durable",
+          "acknowledgements": [
+            {
+              "signal": "logs",
+              "accepted": 2,
+              "status": 200
+            },
+            {
+              "signal": "metrics",
+              "accepted": 1,
+              "status": 200
+            },
+            {
+              "signal": "traces",
+              "accepted": 1,
+              "status": 200
+            }
+          ],
+          "completedAtMs": 1797112392161
+        },
+        {
+          "tenant": "red-team",
+          "cohort": "durable",
+          "acknowledgements": [
+            {
+              "signal": "logs",
+              "accepted": 2,
+              "status": 200
+            },
+            {
+              "signal": "metrics",
+              "accepted": 1,
+              "status": 200
+            },
+            {
+              "signal": "traces",
+              "accepted": 1,
+              "status": 200
+            }
+          ],
+          "completedAtMs": 1797112392209
+        }
+      ],
+      "retainedIds": [
+        "c2e5d0fbd4bfe7897188",
+        "479be5b9208c8b8554ad",
+        "9da372c077bfa8762c5a",
+        "29a7155507827c6eeced",
+        "124b390c1f0ea3218fee",
+        "5dc1954be6fe0a4a926a",
+        "767cca7071fbe2bdbc39",
+        "c42ba1ba9e2eeef071d3"
+      ],
+      "exactNanoseconds": true,
+      "payloadHashesUnchanged": true
+    },
+    "retention": {
+      "retentionMs": 20000,
+      "cohortDelayMs": 6000,
+      "oldRestoredBeforeExpiry": 4,
+      "oldAfterExpiry": 0,
+      "freshRetained": 4,
+      "diskPrivacy": {
+        "files": 2,
+        "inspectedBytes": 1091808,
+        "logicalPayloads": 4,
+        "fixtureSentinelsAbsent": true
+      }
+    }
+  },
+  "limitations": [
+    "SIGKILL means forced child-process termination. Windows file-sync mode does not establish power-loss or host-failure durability.",
+    "The broker stays alive. No database or package is installed, and no existing service or native agent is used.",
+    "Privacy checks cover the fixture sentinels in returned records, logical SQLite payloads and available SQLite/WAL bytes. They do not establish encryption or complete PII detection.",
+    "MCP Events replay is not made durable. An old gateway query cursor is intentionally invalid after gateway process restart.",
+    "Measured retention and recovery are controlled functional checks, not throughput, stress or production acceptance."
+  ],
+  "emissions": [
+    {
+      "tenant": "blue-team",
+      "cohort": "durable",
+      "acknowledgements": [
+        {
+          "signal": "logs",
+          "accepted": 2,
+          "status": 200
+        },
+        {
+          "signal": "metrics",
+          "accepted": 1,
+          "status": 200
+        },
+        {
+          "signal": "traces",
+          "accepted": 1,
+          "status": 200
+        }
+      ],
+      "completedAtMs": 1797112392161
+    },
+    {
+      "tenant": "red-team",
+      "cohort": "durable",
+      "acknowledgements": [
+        {
+          "signal": "logs",
+          "accepted": 2,
+          "status": 200
+        },
+        {
+          "signal": "metrics",
+          "accepted": 1,
+          "status": 200
+        },
+        {
+          "signal": "traces",
+          "accepted": 1,
+          "status": 200
+        }
+      ],
+      "completedAtMs": 1797112392209
+    },
+    {
+      "tenant": "blue-team",
+      "cohort": "cache-offline",
+      "acknowledgements": [
+        {
+          "signal": "logs",
+          "accepted": 2,
+          "status": 200
+        },
+        {
+          "signal": "metrics",
+          "accepted": 1,
+          "status": 200
+        },
+        {
+          "signal": "traces",
+          "accepted": 1,
+          "status": 200
+        }
+      ],
+      "completedAtMs": 1797112393117
+    },
+    {
+      "tenant": "blue-team",
+      "cohort": "old",
+      "acknowledgements": [
+        {
+          "signal": "logs",
+          "accepted": 2,
+          "status": 200
+        },
+        {
+          "signal": "metrics",
+          "accepted": 1,
+          "status": 200
+        },
+        {
+          "signal": "traces",
+          "accepted": 1,
+          "status": 200
+        }
+      ],
+      "completedAtMs": 1797112394408
+    },
+    {
+      "tenant": "blue-team",
+      "cohort": "fresh",
+      "acknowledgements": [
+        {
+          "signal": "logs",
+          "accepted": 2,
+          "status": 200
+        },
+        {
+          "signal": "metrics",
+          "accepted": 1,
+          "status": 200
+        },
+        {
+          "signal": "traces",
+          "accepted": 1,
+          "status": 200
+        }
+      ],
+      "completedAtMs": 1797112400554
+    }
+  ],
+  "cleanup": {
+    "ownedChildProcessesRunning": 0,
+    "knownClientsDisconnected": true,
+    "brokerStopped": true,
+    "brokerActiveRequests": 0,
+    "brokerActiveStreams": 0,
+    "brokerQueuedSpans": 0
+  },
+  "processes": [
+    {
+      "role": "cache",
+      "process": "0110adbd5769b540969f",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "gateway",
+      "process": "f24ac3fbaae899fb8ed7",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "persistence",
+      "process": "c25a1a40a6a2374d535a",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "cache",
+      "process": "f6eac94646c6f17ebcca",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "persistence",
+      "process": "6624222eb35a4fc47a25",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "gateway",
+      "process": "159cbf693f5c26193d2e",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "cache",
+      "process": "dfb3f85ef2c1d5e949af",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "gateway",
+      "process": "68e148ea4e175729b769",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "persistence",
+      "process": "479218ef955487827ad5",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "cache",
+      "process": "400606cb078a240e5f0b",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "gateway",
+      "process": "d5b6b4e0651d77cc51c5",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "persistence",
+      "process": "a0cfe5c2b51f7e1ed740",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "cache",
+      "process": "330e2ad83c14a9cdce4c",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "gateway",
+      "process": "03ecc31bba2908b57312",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "persistence",
+      "process": "64d2e04883e627968f0a",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "gateway",
+      "process": "da3fd6a32bfaa348cc88",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "cache",
+      "process": "23330fe6584c05103aa3",
+      "forced": true,
+      "exitObserved": true
+    },
+    {
+      "role": "persistence",
+      "process": "3ebbfbe789ec2c4b90ee",
+      "forced": true,
+      "exitObserved": true
+    }
+  ],
+  "elapsedMs": 24581,
+  "finishedAt": "2026-12-12T21:53:35.865Z",
+  "suppressedFixtureLogs": {
+    "log": 19,
+    "info": 37,
+    "warn": 0,
+    "error": 491
+  }
+}

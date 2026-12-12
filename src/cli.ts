@@ -18,7 +18,15 @@ if (args.includes("--help")) {
         const options = file ? await loadGatewayConfiguration(file, development) : parseGatewayConfiguration({}, development);
         const gateway = new TelemetryGateway(options);
         await gateway.start();
-        console.log(JSON.stringify({ receiver: gateway.receiver.address, storage: "bounded memory, lost on restart", development, broker: gateway.brokerStatus() }));
+        const storage = gateway.store.status();
+        console.log(
+            JSON.stringify({
+                receiver: gateway.receiver.address,
+                storage: { store: storage.store, durability: storage.durability, acknowledgement: storage.acknowledgement },
+                development,
+                broker: gateway.brokerStatus(),
+            })
+        );
         let stopping = false;
         const shutdown = () => {
             if (stopping) return;

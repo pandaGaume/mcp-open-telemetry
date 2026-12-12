@@ -1,8 +1,9 @@
 import { resolveTelemetryEventsOptions, type ITelemetryEventsOptions } from "../events/telemetry.events.options.js";
 import { validateTelemetryIdentity } from "../contract/index.js";
 import { readFile } from "node:fs/promises";
-import type { ITelemetryGatewayOptions, IBrokerPublicationOptions } from "../gateway.js";
+import type { ITelemetryGatewayOptions, IBrokerPublicationOptions, IPersistenceStorageOptions } from "../gateway.js";
 import type { IHttpReceiverOptions, ITelemetrySource } from "../receiver/index.js";
+import { isLoopback } from "../receiver/index.js";
 import type { IMemoryTelemetryStoreOptions } from "../storage/index.js";
 import type { IIngestionPipelineOptions } from "../ingestion/index.js";
 
@@ -21,6 +22,33 @@ function numeric(value: Record<string, unknown>, allowed: readonly string[], lab
     for (const key of allowed)
         if (value[key] !== undefined && (!Number.isSafeInteger(value[key]) || (value[key] as number) < (key === "port" ? 0 : 1)))
             throw new TypeError(label + "." + key + " must be a positive integer");
+}
+function storageConnection(value: unknown, label: string, development: boolean, environment: NodeJS.ProcessEnv, cache = false): Record<string, unknown> {
+    const input = object(value, label);
+    const extra = cache ? ["ttlMs", "maxConcurrent", "maxBatch", "maxValueBytes"] : [];
+    keys(input, ["url", "tokenEnv", "timeoutMs", ...extra], label);
+    numeric(input, ["timeoutMs", ...extra], label);
+    if (input.timeoutMs !== undefined && (input.timeoutMs as number) > 60000) throw new RangeError(label + ".timeoutMs exceeds 60000");
+    if (cache && input.maxConcurrent !== undefined && (input.maxConcurrent as number) > 8) throw new RangeError(label + ".maxConcurrent exceeds 8");
+    if (cache && input.maxBatch !== undefined && (input.maxBatch as number) > 1000) throw new RangeError(label + ".maxBatch exceeds 1000");
+    if (cache && input.ttlMs !== undefined && (input.ttlMs as number) > 86400000) throw new RangeError(label + ".ttlMs exceeds one day");
+    if (cache && input.maxValueBytes !== undefined && (input.maxValueBytes as number) > 1048576) throw new RangeError(label + ".maxValueBytes exceeds 1 MiB");
+    let url: URL;
+    try {
+        url = new URL(text(input.url, label + ".url"));
+    } catch {
+        throw new TypeError(label + ".url must be an HTTP(S) MCP endpoint without credentials");
+    }
+    const local = isLoopback(url.hostname.replace(/^\[|\]$/g, ""));
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.search || url.hash || !url.pathname.endsWith("/mcp"))
+        throw new TypeError(label + ".url must be an HTTP(S) MCP endpoint without credentials");
+    if (development && !local) throw new TypeError("Development storage requires numeric loopback endpoints");
+    if (!local && url.protocol !== "https:") throw new TypeError("Remote storage requires HTTPS");
+    const token = input.tokenEnv === undefined ? undefined : text(environment[text(input.tokenEnv, label + ".tokenEnv")], "Missing " + label + " credential");
+    if (!development && !token) throw new TypeError(label + " requires tokenEnv outside development");
+    if (token && /[\r\n]/.test(token)) throw new TypeError(label + " credential is invalid");
+    const { tokenEnv: _tokenEnv, ...options } = input;
+    return { ...options, url: url.toString(), ...(token ? { token } : {}) };
 }
 /** Validate all settings and resolve named secrets before starting any network listener. */
 export function parseGatewayConfiguration(value: unknown, development = false, environment: NodeJS.ProcessEnv = process.env): ITelemetryGatewayOptions {
@@ -49,9 +77,25 @@ export function parseGatewayConfiguration(value: unknown, development = false, e
     if (input.storage !== undefined) {
         const storage = object(input.storage, "storage");
         const names = ["maxRecords", "maxBytes", "maxServices", "maxSources", "maxQueryResults", "retentionMs"];
-        keys(storage, names, "storage");
         numeric(storage, names, "storage");
-        result.storage = { ...storage } as IMemoryTelemetryStoreOptions;
+        const backend = storage.backend === undefined ? "memory" : storage.backend;
+        if (backend !== "memory" && backend !== "persistence") throw new TypeError("Unknown storage backend");
+        if (backend === "memory") {
+            keys(storage, ["backend", ...names], "storage");
+            result.storage = { ...storage } as IMemoryTelemetryStoreOptions & { backend?: "memory" };
+        } else {
+            keys(storage, ["backend", ...names, "persistence", "cache", "namespacePrefix", "tenants"], "storage");
+            const persistence = storageConnection(storage.persistence, "storage.persistence", development, environment);
+            const tenants = storage.tenants === undefined ? [...new Set(result.receiver.sources?.map((source) => source.tenantId) ?? [])] : storage.tenants;
+            if (!Array.isArray(tenants) || !tenants.length || tenants.length > 1000 || new Set(tenants).size !== tenants.length)
+                throw new TypeError("storage.tenants must be a nonempty distinct tenant list");
+            for (const tenant of tenants) validateTelemetryIdentity(tenant, "storage tenant");
+            if (result.receiver.sources?.some((source) => !tenants.includes(source.tenantId))) throw new TypeError("storage.tenants must include every configured source tenant");
+            const namespacePrefix = storage.namespacePrefix === undefined ? "otel" : storage.namespacePrefix;
+            if (typeof namespacePrefix !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/.test(namespacePrefix)) throw new TypeError("Invalid storage.namespacePrefix");
+            const cache = storage.cache === undefined ? undefined : storageConnection(storage.cache, "storage.cache", development, environment, true);
+            result.storage = { ...storage, backend: "persistence", persistence, tenants, namespacePrefix, ...(cache ? { cache } : {}) } as unknown as IPersistenceStorageOptions;
+        }
     }
     if (input.privacy !== undefined) {
         const privacy = object(input.privacy, "privacy");

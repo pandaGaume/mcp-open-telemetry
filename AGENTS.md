@@ -42,6 +42,8 @@ Before broker integration, read the broker's own AGENTS.md. If a running broker 
 
 - Human authorization recorded 2026-12-12: official OpenTelemetry SDK packages were approved for an isolated test installation. The SDK is not a gateway/broker runtime dependency. The controlled end-to-end proof and exact versions are in docs/integrations/OFFICIAL_SDK_VALIDATION.md.
 
+- Human authorization recorded 2026-12-12: M3 persistent telemetry is approved, reusing MCP Cache for fast access and MCP Persistence for long-term storage. SQLite is approved for the initial personal/small-organization deployment. Keep the receiver's acknowledgement tied to the durable primary commit; cache and Events remain separate evidence.
+
 ## Protocol and data
 
 - Use official pinned opentelemetry-proto definitions and generated bindings.
@@ -66,10 +68,11 @@ Before broker integration, read the broker's own AGENTS.md. If a running broker 
 
 ## Storage
 
-- No new database or SQLite dependency.
+- Reuse the existing MCP Persistence SQLite backend for M3. The gateway accesses it through MCP instead of opening a separate database. Additional package installations still require explicit approval.
 - No direct Redis connection from telemetry business components.
 - Validate actual history/cache/persistence/vault contracts before implementing adapters.
 - Preserve OTLP payload nanoseconds even when a backend's indexing is millisecond based.
+- Reuse mcp-history for future metric curves through explicit, rebuildable projections. Keep the durable exact OTLP originals in Persistence and define a tested millisecond mapping before enabling History writes.
 - Do not apply generic history aggregates to cumulative counters or histograms.
 
 ## Verification

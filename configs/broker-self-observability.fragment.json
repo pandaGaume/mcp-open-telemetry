@@ -3,7 +3,7 @@
         "otlpHttpEndpoint": "http://127.0.0.1:65002/v1/traces",
         "brokerRequests": {
             "serviceName": "mcp-broker",
-            "excludedSlots": ["broker-observability"]
+            "excludedSlots": ["broker-observability", "persistence", "cache"]
         },
         "runtimeMetrics": {
             "endpoint": "http://127.0.0.1:65002/v1/metrics",
