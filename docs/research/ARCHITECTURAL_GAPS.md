@@ -54,6 +54,8 @@ The initial receiver must preserve these distinctions in official payloads. Quer
 
 The inspected broker exporter sends OTLP/HTTP JSON traces to a configured traces endpoint. A receiver implementing only binary Protobuf will not accept that exporter without a supported change in the integration path. Official OTLP/JSON support, a Collector conversion deployment, or a separately authorized exporter change must be selected and tested for M4. Do not label arbitrary custom JSON as OTLP/JSON.
 
+Update, 2026-12-12: the gateway now supports OTLP/HTTP JSON through its shared ingestion pipeline. The broker transport compatibility and new self-monitoring evidence are recorded in [broker validation](../integrations/BROKER_OTLP_VALIDATION.md). The subsequently authorized isolated [official SDK proof](../integrations/OFFICIAL_SDK_VALIDATION.md) validates all three JSON signals and a real multi-slot call chain; this does not close durable-storage or production-performance gaps.
+
 The broker dispatcher counts exporter failures and dropped records; it has no persistent queue. Its exporter checks HTTP success without examining OTLP partial-success counts. A successful broker request and a successful trace export are separate observations. Cross-provider correlation can only be claimed for trace identifiers actually propagated and spans actually emitted.
 
 Evidence: [OTLP JSON exporter](https://github.com/pandaGaume/mcp-broker/blob/17d6efb91b3f882c5ca53f913565bac2bd88ab42/node/packages/broker/src/telemetry/otlp.http.exporter.ts), [dispatcher failure accounting](https://github.com/pandaGaume/mcp-broker/blob/17d6efb91b3f882c5ca53f913565bac2bd88ab42/node/packages/broker/src/telemetry/telemetry.dispatcher.ts).

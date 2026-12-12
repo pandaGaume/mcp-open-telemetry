@@ -31,11 +31,11 @@ OTLP/HTTP :4318 --> validation and redaction --> ITelemetryStore
 
 ## Current status
 
-M1 implements binary OTLP/HTTP ingestion for logs, metrics and traces, gzip, a deterministic privacy pipeline, bounded memory storage, service discovery and paginated MCP queries. The payload model is generated from pinned official OpenTelemetry Protobuf definitions and encoded with the local Cyan Protobuf runtime.
+The gateway implements binary Protobuf and JSON OTLP/HTTP ingestion for logs, metrics and traces, gzip, a deterministic privacy pipeline, bounded memory storage, service discovery and paginated MCP queries. The payload model is generated from pinned official OpenTelemetry Protobuf definitions and encoded with the local Cyan Protobuf runtime.
 
-Storage is volatile. An accepted export means records entered bounded process memory; they are lost on restart. Durable adapters, OTLP/JSON, gRPC, metric aggregation and dataset export remain deferred. The package stays private and has not been published.
+Storage is volatile. An accepted export means records entered bounded process memory; they are lost on restart. Durable adapters, gRPC, metric aggregation and dataset export remain deferred. The package stays private and has not been published.
 
-Native Claude Code and Codex connectivity is tracked separately in [live validation](docs/integrations/LIVE_VALIDATION.md), with [lifecycle and subagent scenarios](docs/integrations/LIFECYCLE_VALIDATION.md) covering native delegation, controlled test failure, interruption and continuation. [Saved-session resume after process restart](docs/integrations/RESTART_VALIDATION.md) is verified separately on both clients. Automated protocol fixtures do not establish live agent coverage. [Permanent MCP Events Beta publication](docs/deployment/EVENTS.md) now provides tenant-scoped cursors, live authorization checks and bounded renewable streams. Broker 1.16 deployments require the documented notification-capability mapping. The [native Events validation](docs/integrations/NATIVE_EVENTS_VALIDATION.md) verifies real Claude and Codex telemetry through another published slot using an isolated broker configuration. The [earlier routing proof](docs/integrations/EVENT_ROUTING_VALIDATION.md) is preserved separately. M2 is the mandatory human validation gate before infrastructure integration.
+Native Claude Code and Codex connectivity is tracked separately in [live validation](docs/integrations/LIVE_VALIDATION.md), with [lifecycle and subagent scenarios](docs/integrations/LIFECYCLE_VALIDATION.md) covering native delegation, controlled test failure, interruption and continuation. [Saved-session resume after process restart](docs/integrations/RESTART_VALIDATION.md) is verified separately on both clients. Automated protocol fixtures do not establish live agent coverage. [Permanent MCP Events Beta publication](docs/deployment/EVENTS.md) now provides tenant-scoped cursors, live authorization checks and bounded renewable streams. Broker 1.16 deployments require the documented notification-capability mapping. The [native Events validation](docs/integrations/NATIVE_EVENTS_VALIDATION.md) verifies real Claude and Codex telemetry through another published slot using an isolated broker configuration. The [earlier routing proof](docs/integrations/EVENT_ROUTING_VALIDATION.md) is preserved separately. M2 was accepted by the user on 2026-12-12 with its documented source visibility limits. OTLP/JSON and broker self-monitoring are the authorized next scope.
 
 ## Run locally
 
@@ -50,14 +50,14 @@ npm start -- --dev
 
 The receiver listens on `http://127.0.0.1:4318`:
 
-| Endpoint           | Purpose                   |
-| ------------------ | ------------------------- |
-| `POST /v1/logs`    | OTLP binary log export    |
-| `POST /v1/metrics` | OTLP binary metric export |
-| `POST /v1/traces`  | OTLP binary trace export  |
-| `GET /health`      | Minimal receiver liveness |
+| Endpoint           | Purpose                    |
+| ------------------ | -------------------------- |
+| `POST /v1/logs`    | OTLP Protobuf/JSON logs    |
+| `POST /v1/metrics` | OTLP Protobuf/JSON metrics |
+| `POST /v1/traces`  | OTLP Protobuf/JSON traces  |
+| `GET /health`      | Minimal receiver liveness  |
 
-Exports use `Content-Type: application/x-protobuf`, with optional `Content-Encoding: gzip`. OTLP/JSON is not accepted.
+Exports use `Content-Type: application/x-protobuf` or `application/json`, with optional `Content-Encoding: gzip`. Responses and standard errors use the request encoding. JSON ingestion preserves numeric 64-bit tokens exactly and follows the pinned OTLP schemas. An export ACK covers admission to telemetry storage, not the success of the application described by those records. See [broker monitoring and acknowledgement semantics](docs/deployment/BROKER_MONITORING.md).
 
 To publish the same service through an existing local broker on port 3000:
 

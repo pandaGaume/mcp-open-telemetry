@@ -21,7 +21,7 @@ npm run build
 npm start -- --dev
 ```
 
-The receiver listens at `http://127.0.0.1:4318`, with `POST /v1/logs`, `POST /v1/metrics` and `POST /v1/traces`. Use `application/x-protobuf` and optional gzip. `GET /health` is minimal liveness and does not prove a broker session or durable storage.
+The receiver listens at `http://127.0.0.1:4318`, with `POST /v1/logs`, `POST /v1/metrics` and `POST /v1/traces`. Use `application/x-protobuf` or `application/json` and optional gzip. `GET /health` is minimal liveness and does not prove a broker session or durable storage.
 
 This explicit mode accepts anonymous loopback telemetry as source `local-development`, tenant `default`. Starting without `--dev` and without configured source credentials fails before listening.
 
@@ -87,7 +87,7 @@ After ingestion starts, a deadline, disconnect or failed/invalid store acknowled
 
 Use Ctrl+C or SIGTERM for graceful shutdown. The gateway stops ingestion, closes publication and releases memory; the accepted data is not persisted.
 
-Durable History/Cache/Persistence/Vault adapters, specialized observability backends, OTLP/JSON, gRPC, datasets, durable replay and production performance/recovery verification remain later milestones. Do not publish or deploy this as a durable store based on the development tests. Native agent evidence and the M2 human gate are tracked in [live validation](../integrations/LIVE_VALIDATION.md).
+Durable History/Cache/Persistence/Vault adapters, specialized observability backends, gRPC, datasets, durable replay and production performance/recovery verification remain later milestones. Do not publish or deploy this as a durable store based on the development tests. Native agent evidence is tracked in [live validation](../integrations/LIVE_VALIDATION.md). The user accepted M2 on 2026-12-12 with the documented limitations. See [broker monitoring](BROKER_MONITORING.md) for the next deployment and the distinction between ingestion ACK and execution result.
 
 ## Development broker boundary
 

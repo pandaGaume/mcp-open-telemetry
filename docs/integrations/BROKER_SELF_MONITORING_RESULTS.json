@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-12T16:30:17.437Z",
+  "status": "PASS",
+  "fixtureKind": "controlled synthetic MCP tool results; real broker instrumentation and real OTLP/HTTP exports",
+  "modelInvocations": 0,
+  "deployment": "isolated authenticated loopback broker and gateway; no external services",
+  "versions": {
+    "broker": "1.16.0",
+    "gateway": "0.1.0",
+    "node": "v22.20.0",
+    "@cyanmycelium/mcp-core": "1.6.0",
+    "@cyanmycelium/mcp-broker-provider": "0.6.0"
+  },
+  "artifactHashes": {
+    "broker/dist/index.js": "1780215618860ed0cbbf72440412fe3a332d20a18b545cc54af9170fe966f915",
+    "broker/dist/testing/index.js": "a852cb87c3373368751ea6291d1a8667e506eebacfbadc72171965e5978605e4",
+    "gateway/dist/index.js": "2c094b3047341a04193c0a3801345eafc43ad0411e2e431dd92cd223ef3b2125",
+    "validatorScript": "1ee6b1d058c7651a8083e6b86b29a704b238e8c88bdee1527b1758877be271e4"
+  },
+  "checks": [
+    {
+      "phase": "responses-and-metrics",
+      "name": "fixture_success-response-and-self-span",
+      "status": "PASS",
+      "witness": {
+        "record": "cb0df1235e472d535d7b",
+        "trace": "47bec0e6aee68fc6f174",
+        "span": "0455d1e28903ad8c114b",
+        "parent": "5abb96ace7c894e263aa",
+        "tenant": "self-monitoring-validation",
+        "source": "self-monitoring-broker",
+        "service": "98cded6545fef5f249d1",
+        "name": "mcp.broker.request",
+        "serviceName": "mcp-broker-self-monitoring-proof",
+        "serviceInstance": "5e4a40fcebb8e04ca6cc",
+        "method": "tools/call",
+        "transport": "http-session",
+        "kind": 2,
+        "scope": "@cyanmycelium/mcp-broker.requests",
+        "serviceNamespace": "mcp-broker",
+        "outcome": "response",
+        "responseObserved": true,
+        "jsonRpcError": false,
+        "toolIsError": false,
+        "spanStatusCode": 1,
+        "startTimeUnixNano": "1797093018574000000",
+        "endTimeUnixNano": "1797093018589201000"
+      },
+      "toolReply": {
+        "jsonRpcResult": true,
+        "isError": false
+      },
+      "elapsedMs": 23
+    },
+    {
+      "phase": "responses-and-metrics",
+      "name": "fixture_error-response-and-self-span",
+      "status": "PASS",
+      "witness": {
+        "record": "e34bd81c1e1035084f1f",
+        "trace": "b753393ab0568aef6668",
+        "span": "6da914c3b6b7db4d27c5",
+        "parent": "7fc35a7792495c380e83",
+        "tenant": "self-monitoring-validation",
+        "source": "self-monitoring-broker",
+        "service": "98cded6545fef5f249d1",
+        "name": "mcp.broker.request",
+        "serviceName": "mcp-broker-self-monitoring-proof",
+        "serviceInstance": "5e4a40fcebb8e04ca6cc",
+        "method": "tools/call",
+        "transport": "http-session",
+        "kind": 2,
+        "scope": "@cyanmycelium/mcp-broker.requests",
+        "serviceNamespace": "mcp-broker",
+        "outcome": "response",
+        "responseObserved": true,
+        "jsonRpcError": false,
+        "toolIsError": true,
+        "spanStatusCode": 2,
+        "startTimeUnixNano": "1797093018601000000",
+        "endTimeUnixNano": "1797093018601742000"
+      },
+      "toolReply": {
+        "jsonRpcResult": true,
+        "isError": true
+      },
+      "elapsedMs": 3
+    },
+    {
+      "phase": "responses-and-metrics",
+      "name": "runtime-metrics-consultable-generation-1",
+      "status": "PASS",
+      "afterUnixNano": "1797093018609000000",
+      "metrics": {
+        "process.memory.usage": {
+          "record": "55bfabd9594f971f1e54",
+          "service": "98cded6545fef5f249d1",
+          "value": 83566592,
+          "unit": "By",
+          "timeUnixNano": "1797093018648000000"
+        },
+        "nodejs.memory.heap.used": {
+          "record": "3133dc1e116b2b61c1ba",
+          "service": "98cded6545fef5f249d1",
+          "value": 19836240,
+          "unit": "By",
+          "timeUnixNano": "1797093018648000000"
+        },
+        "process.cpu.user.time": {
+          "record": "f1f5be2f4e973d72a8b6",
+          "service": "98cded6545fef5f249d1",
+          "value": 0.5,
+          "unit": "s",
+          "timeUnixNano": "1797093018648000000"
+        },
+        "process.cpu.system.time": {
+          "record": "4e3dce3d7964aa08553c",
+          "service": "98cded6545fef5f249d1",
+          "value": 0.125,
+          "unit": "s",
+          "timeUnixNano": "1797093018648000000"
+        },
+        "nodejs.event_loop.delay.mean": {
+          "record": "dae8f91b085904fc254f",
+          "service": "98cded6545fef5f249d1",
+          "value": 0.021595282285714286,
+          "unit": "s",
+          "timeUnixNano": "1797093018648000000"
+        },
+        "mcp.broker.requests.finished": {
+          "record": "0537527dbaa40106bac4",
+          "service": "98cded6545fef5f249d1",
+          "value": 3,
+          "unit": "1",
+          "timeUnixNano": "1797093018648000000"
+        }
+      }
+    },
+    {
+      "phase": "responses-and-metrics",
+      "name": "telemetry-http-ack-distinct-from-tool-result",
+      "status": "PASS"
+    },
+    {
+      "phase": "receiver-outage",
+      "name": "tool-response-survives-real-receiver-outage",
+      "status": "PASS",
+      "elapsedMs": 6
+    },
+    {
+      "phase": "receiver-outage",
+      "name": "no-invented-observation-for-lost-outage-span",
+      "status": "PASS"
+    },
+    {
+      "phase": "receiver-outage",
+      "name": "receiver-healthy-after-restart",
+      "status": "PASS"
+    },
+    {
+      "phase": "receiver-outage",
+      "name": "fixture_success-response-and-self-span",
+      "status": "PASS",
+      "witness": {
+        "record": "f5ce41fc479954ab83ea",
+        "trace": "b271605d6b7deae90162",
+        "span": "40718e2760186d04d231",
+        "parent": "688a9ff89d56bbc112e7",
+        "tenant": "self-monitoring-validation",
+        "source": "self-monitoring-broker",
+        "service": "98cded6545fef5f249d1",
+        "name": "mcp.broker.request",
+        "serviceName": "mcp-broker-self-monitoring-proof",
+        "serviceInstance": "5e4a40fcebb8e04ca6cc",
+        "method": "tools/call",
+        "transport": "http-session",
+        "kind": 2,
+        "scope": "@cyanmycelium/mcp-broker.requests",
+        "serviceNamespace": "mcp-broker",
+        "outcome": "response",
+        "responseObserved": true,
+        "jsonRpcError": false,
+        "toolIsError": false,
+        "spanStatusCode": 1,
+        "startTimeUnixNano": "1797093018749000000",
+        "endTimeUnixNano": "1797093018749436800"
+      },
+      "toolReply": {
+        "jsonRpcResult": true,
+        "isError": false
+      },
+      "elapsedMs": 3
+    },
+    {
+      "phase": "receiver-outage",
+      "name": "runtime-metrics-consultable-generation-1",
+      "status": "PASS",
+      "afterUnixNano": "1797093018756000000",
+      "metrics": {
+        "process.memory.usage": {
+          "record": "9bad4ce3f365464bf47c",
+          "service": "98cded6545fef5f249d1",
+          "value": 86986752,
+          "unit": "By",
+          "timeUnixNano": "1797093018850000000"
+        },
+        "nodejs.memory.heap.used": {
+          "record": "f38ab9bea18f5d0ab8b3",
+          "service": "98cded6545fef5f249d1",
+          "value": 20819144,
+          "unit": "By",
+          "timeUnixNano": "1797093018850000000"
+        },
+        "process.cpu.user.time": {
+          "record": "78d033cd5baf2d68c171",
+          "service": "98cded6545fef5f249d1",
+          "value": 0.546,
+          "unit": "s",
+          "timeUnixNano": "1797093018850000000"
+        },
+        "process.cpu.system.time": {
+          "record": "55a1d178af8e4e589eb3",
+          "service": "98cded6545fef5f249d1",
+          "value": 0.14,
+          "unit": "s",
+          "timeUnixNano": "1797093018850000000"
+        },
+        "nodejs.event_loop.delay.mean": {
+          "record": "8f078b75d7842692ebd5",
+          "service": "98cded6545fef5f249d1",
+          "value": 0.024981504,
+          "unit": "s",
+          "timeUnixNano": "1797093018850000000"
+        },
+        "mcp.broker.requests.finished": {
+          "record": "9ff5699bb9e565210528",
+          "service": "98cded6545fef5f249d1",
+          "value": 5,
+          "unit": "1",
+          "timeUnixNano": "1797093018850000000"
+        }
+      }
+    },
+    {
+      "phase": "receiver-outage",
+      "name": "outage-loss-not-misrepresented-as-replayed",
+      "status": "PASS"
+    },
+    {
+      "phase": "broker-restart",
+      "name": "receiver-healthy-while-broker-is-stopped",
+      "status": "PASS"
+    },
+    {
+      "phase": "broker-restart",
+      "name": "gateway-memory-retains-observation-during-broker-outage",
+      "status": "PASS"
+    },
+    {
+      "phase": "broker-restart",
+      "name": "same-original-record-readable-through-restarted-broker",
+      "status": "PASS",
+      "originalRecord": "cb0df1235e472d535d7b",
+      "sameGatewayStore": true
+    },
+    {
+      "phase": "broker-restart",
+      "name": "fixture_success-response-and-self-span",
+      "status": "PASS",
+      "witness": {
+        "record": "eb887145c3612b2b4dc1",
+        "trace": "ca2f39f855276f3aba96",
+        "span": "35cb4f8e6136614f736e",
+        "parent": "6e1340c04dd0260add20",
+        "tenant": "self-monitoring-validation",
+        "source": "self-monitoring-broker",
+        "service": "ca7d93b4e8f49b85c426",
+        "name": "mcp.broker.request",
+        "serviceName": "mcp-broker-self-monitoring-proof",
+        "serviceInstance": "23fd814fff27ab62e994",
+        "method": "tools/call",
+        "transport": "http-session",
+        "kind": 2,
+        "scope": "@cyanmycelium/mcp-broker.requests",
+        "serviceNamespace": "mcp-broker",
+        "outcome": "response",
+        "responseObserved": true,
+        "jsonRpcError": false,
+        "toolIsError": false,
+        "spanStatusCode": 1,
+        "startTimeUnixNano": "1797093018986000000",
+        "endTimeUnixNano": "1797093018986427900"
+      },
+      "toolReply": {
+        "jsonRpcResult": true,
+        "isError": false
+      },
+      "elapsedMs": 2
+    },
+    {
+      "phase": "broker-restart",
+      "name": "runtime-metrics-consultable-generation-2",
+      "status": "PASS",
+      "afterUnixNano": "1797093018994000000",
+      "metrics": {
+        "process.memory.usage": {
+          "record": "18a309c71f817d843917",
+          "service": "ca7d93b4e8f49b85c426",
+          "value": 91238400,
+          "unit": "By",
+          "timeUnixNano": "1797093019116000000"
+        },
+        "nodejs.memory.heap.used": {
+          "record": "ea639c941527a65918b9",
+          "service": "ca7d93b4e8f49b85c426",
+          "value": 24688096,
+          "unit": "By",
+          "timeUnixNano": "1797093019116000000"
+        },
+        "process.cpu.user.time": {
+          "record": "18de208c8e33865a4356",
+          "service": "ca7d93b4e8f49b85c426",
+          "value": 0.625,
+          "unit": "s",
+          "timeUnixNano": "1797093019116000000"
+        },
+        "process.cpu.system.time": {
+          "record": "8ff4e204fe4725a99652",
+          "service": "ca7d93b4e8f49b85c426",
+          "value": 0.203,
+          "unit": "s",
+          "timeUnixNano": "1797093019116000000"
+        },
+        "nodejs.event_loop.delay.mean": {
+          "record": "b8f81e983c0e39e3edd7",
+          "service": "ca7d93b4e8f49b85c426",
+          "value": 0.02640515657142857,
+          "unit": "s",
+          "timeUnixNano": "1797093019116000000"
+        },
+        "mcp.broker.requests.finished": {
+          "record": "ee69346d5e8ce1e77416",
+          "service": "ca7d93b4e8f49b85c426",
+          "value": 2,
+          "unit": "1",
+          "timeUnixNano": "1797093019116000000"
+        }
+      }
+    },
+    {
+      "phase": "broker-restart",
+      "name": "broker-request-handles-cleaned-up",
+      "status": "PASS"
+    }
+  ],
+  "phases": {
+    "firstBroker": {
+      "generation": 1,
+      "instance": "5e4a40fcebb8e04ca6cc",
+      "introspection": {
+        "broker_info": true,
+        "broker_guide": true,
+        "broker_diagnose": true,
+        "providers_list": true
+      }
+    },
+    "beforeOutage": {
+      "requests": {
+        "started": 3,
+        "finished": 3,
+        "active": 0,
+        "responses": 3,
+        "jsonRpcErrors": 0,
+        "toolErrors": 1,
+        "authorizationDenied": 0,
+        "admissionDenied": 0,
+        "cancelled": 0,
+        "timedOut": 0,
+        "providerDisconnected": 0,
+        "clientDisconnected": 0,
+        "brokerStopped": 0,
+        "providerUnavailable": 0,
+        "streamsStarted": 0,
+        "streamsFinished": 0,
+        "activeStreams": 0
+      },
+      "exporter": {
+        "enabled": true,
+        "accepted": 3,
+        "exported": 3,
+        "rejectedByExporter": 0,
+        "droppedInvalid": 0,
+        "droppedOversize": 0,
+        "droppedQueueFull": 0,
+        "droppedExporter": 0,
+        "exportErrors": 0,
+        "queued": 0
+      },
+      "runtime": {
+        "enabled": true,
+        "inFlight": false,
+        "exportedPoints": 39,
+        "rejectedPoints": 0,
+        "exportErrors": 1,
+        "skippedSamples": 0
+      }
+    },
+    "receiverOutage": {
+      "requests": {
+        "started": 4,
+        "finished": 4,
+        "active": 0,
+        "responses": 4,
+        "jsonRpcErrors": 0,
+        "toolErrors": 1,
+        "authorizationDenied": 0,
+        "admissionDenied": 0,
+        "cancelled": 0,
+        "timedOut": 0,
+        "providerDisconnected": 0,
+        "clientDisconnected": 0,
+        "brokerStopped": 0,
+        "providerUnavailable": 0,
+        "streamsStarted": 0,
+        "streamsFinished": 0,
+        "activeStreams": 0
+      },
+      "exporter": {
+        "enabled": true,
+        "accepted": 4,
+        "exported": 3,
+        "rejectedByExporter": 0,
+        "droppedInvalid": 0,
+        "droppedOversize": 0,
+        "droppedQueueFull": 0,
+        "droppedExporter": 1,
+        "exportErrors": 1,
+        "queued": 0
+      },
+      "runtime": {
+        "enabled": true,
+        "inFlight": false,
+        "exportedPoints": 39,
+        "rejectedPoints": 0,
+        "exportErrors": 1,
+        "skippedSamples": 0
+      }
+    },
+    "secondBroker": {
+      "generation": 2,
+      "instance": "23fd814fff27ab62e994",
+      "introspection": {
+        "broker_info": true,
+        "broker_guide": true,
+        "broker_diagnose": true,
+        "providers_list": true
+      }
+    },
+    "afterBrokerRestart": {
+      "requests": {
+        "started": 2,
+        "finished": 2,
+        "active": 0,
+        "responses": 2,
+        "jsonRpcErrors": 0,
+        "toolErrors": 0,
+        "authorizationDenied": 0,
+        "admissionDenied": 0,
+        "cancelled": 0,
+        "timedOut": 0,
+        "providerDisconnected": 0,
+        "clientDisconnected": 0,
+        "brokerStopped": 0,
+        "providerUnavailable": 0,
+        "streamsStarted": 0,
+        "streamsFinished": 0,
+        "activeStreams": 0
+      },
+      "exporter": {
+        "enabled": true,
+        "accepted": 2,
+        "exported": 2,
+        "rejectedByExporter": 0,
+        "droppedInvalid": 0,
+        "droppedOversize": 0,
+        "droppedQueueFull": 0,
+        "droppedExporter": 0,
+        "exportErrors": 0,
+        "queued": 0
+      },
+      "runtime": {
+        "enabled": true,
+        "inFlight": false,
+        "exportedPoints": 76,
+        "rejectedPoints": 0,
+        "exportErrors": 0,
+        "skippedSamples": 0
+      }
+    }
+  },
+  "observations": {
+    "httpTraceReceipts": [
+      {
+        "status": 200,
+        "rejectedSpans": "0"
+      },
+      {
+        "status": 200,
+        "rejectedSpans": "0"
+      },
+      {
+        "status": 200,
+        "rejectedSpans": "0"
+      },
+      {
+        "status": 200,
+        "rejectedSpans": "0"
+      },
+      {
+        "status": 200,
+        "rejectedSpans": "0"
+      },
+      {
+        "status": 200,
+        "rejectedSpans": "0"
+      }
+    ],
+    "receiver": {
+      "requests": 10,
+      "receivedBytes": 37967,
+      "authenticationFailures": 0,
+      "parsingFailures": 0,
+      "overloads": 0,
+      "timeouts": 0,
+      "storageFailures": 0,
+      "activeRequests": 0,
+      "accepted": {
+        "logs": 0,
+        "metrics": 154,
+        "traces": 6
+      },
+      "rejected": {
+        "logs": 0,
+        "metrics": 0,
+        "traces": 0
+      },
+      "indeterminate": {
+        "logs": 0,
+        "metrics": 0,
+        "traces": 0
+      },
+      "processingTimeMs": 23.585999999999785
+    },
+    "store": {
+      "store": "memory",
+      "durability": "memory",
+      "records": 160,
+      "bytes": 162283,
+      "accepted": 160,
+      "rejected": 0,
+      "expired": 0,
+      "retention": {
+        "maxAgeMs": 3600000
+      },
+      "limits": {
+        "maxRecords": 25000,
+        "maxBytes": 67108864,
+        "maxServices": 1000,
+        "maxSources": 1000,
+        "maxQueryResults": 100
+      },
+      "acknowledgement": "Accepted into bounded process memory; lost on restart. Tenant counters cover retained active tenant state.",
+      "queryCapabilities": {
+        "nanosecondTime": true,
+        "tenantIsolation": true,
+        "pagination": true,
+        "aggregations": false
+      }
+    }
+  },
+  "limitations": [
+    "Working-tree broker dist, not proof that the published npm 1.16 artifact contains these features.",
+    "Runtime process measurements include the embedded broker, gateway and validation harness in the same Node process.",
+    "HTTP OTLP acknowledgement is telemetry admission only; tool replies are separate and do not attest a business outcome.",
+    "Broker restart is within one host; gateway and memory store stay alive. This does not establish durable gateway restart recovery.",
+    "No agent model, conventional OpenTelemetry SDK, production identity authority or third-party system is exercised.",
+    "Only explicit isError false/true tool results are exercised. Core normalizes a missing isError field to false, so unknown outcome is not tested here.",
+    "The Authority-validated provider-reported audit-result path is not exercised by this script; observed MCP tool isError fields are a separate layer."
+  ],
+  "cleanupBrokerRequestStats": {
+    "started": 2,
+    "finished": 2,
+    "active": 0,
+    "responses": 2,
+    "jsonRpcErrors": 0,
+    "toolErrors": 0,
+    "authorizationDenied": 0,
+    "admissionDenied": 0,
+    "cancelled": 0,
+    "timedOut": 0,
+    "providerDisconnected": 0,
+    "clientDisconnected": 0,
+    "brokerStopped": 0,
+    "providerUnavailable": 0,
+    "streamsStarted": 0,
+    "streamsFinished": 0,
+    "activeStreams": 0
+  },
+  "cleanupRuntimeStats": {
+    "enabled": true,
+    "inFlight": false,
+    "exportedPoints": 76,
+    "rejectedPoints": 0,
+    "exportErrors": 0,
+    "skippedSamples": 0
+  },
+  "cleanup": {
+    "gatewayStopped": true,
+    "receiverActiveRequests": 0,
+    "pendingNotifications": 0,
+    "receiverOutageExercised": true,
+    "receiverStopped": true
+  },
+  "completedAt": "2026-12-12T16:30:19.141Z"
+}
