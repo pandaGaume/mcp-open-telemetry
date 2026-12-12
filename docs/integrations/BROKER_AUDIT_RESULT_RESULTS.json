@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-12T16:29:58.144Z",
+  "status": "PASS",
+  "fixtureKind": "one synthetic MCP call and validated provider-reported result; real broker, OTLP/HTTP JSON receiver and authorized MCP reads",
+  "modelInvocations": 0,
+  "deadlineMs": 45000,
+  "versions": {
+    "broker": "1.16.0",
+    "gateway": "0.1.0",
+    "node": "v22.20.0"
+  },
+  "artifactHashes": {
+    "broker/dist/index.js": "1780215618860ed0cbbf72440412fe3a332d20a18b545cc54af9170fe966f915",
+    "broker/dist/testing/index.js": "a852cb87c3373368751ea6291d1a8667e506eebacfbadc72171965e5978605e4",
+    "gateway/dist/index.js": "2c094b3047341a04193c0a3801345eafc43ad0411e2e431dd92cd223ef3b2125",
+    "validatorScript": "6c4362441ecc92bb383de6896e41618ac0deb67d80b535cc4cf18a3e19747bf8"
+  },
+  "checks": [
+    {
+      "name": "broker-uses-dedicated-ephemeral-loopback-port",
+      "phase": "isolated-setup",
+      "status": "PASS"
+    },
+    {
+      "name": "receiver-uses-distinct-ephemeral-loopback-port",
+      "phase": "isolated-setup",
+      "status": "PASS"
+    },
+    {
+      "name": "new-broker-self-introspection-accessible",
+      "phase": "isolated-setup",
+      "status": "PASS"
+    },
+    {
+      "name": "successful-mcp-reply-and-allow-decision-observed",
+      "phase": "reply-and-telemetry-ack-before-report",
+      "status": "PASS"
+    },
+    {
+      "name": "reply-and-http-ack-do-not-create-declared-business-result",
+      "phase": "reply-and-telemetry-ack-before-report",
+      "status": "PASS",
+      "replyIsError": false,
+      "resultSpans": 0,
+      "reportedResults": 0
+    },
+    {
+      "name": "authenticated-wrong-provider-cannot-create-result-span",
+      "phase": "wrong-provider",
+      "status": "PASS",
+      "unmatchedDelta": 1,
+      "resultSpans": 0
+    },
+    {
+      "name": "validated-provider-failure-is-distinct-from-successful-mcp-reply",
+      "phase": "validated-owner-result",
+      "status": "PASS",
+      "toolReplyIsError": false,
+      "declaredOutcome": "failure",
+      "evidence": "provider-reported",
+      "spanStatusCode": 0,
+      "resultSpanCount": 1,
+      "sharedTrace": true,
+      "sharedService": true,
+      "fabricatedParent": false
+    },
+    {
+      "name": "duplicate-does-not-rewrite-or-add-result-span",
+      "phase": "duplicate",
+      "status": "PASS",
+      "unmatchedDelta": 2,
+      "reportedResults": 1,
+      "resultSpans": 1
+    },
+    {
+      "name": "result-attribute-allowlist-and-private-content-exclusion",
+      "phase": "privacy-and-ack",
+      "status": "PASS",
+      "argumentReplySubjectAndCredentialSentinelsAbsent": true,
+      "nativeStatusAndErrorCodeAbsent": true,
+      "resultAttributeCount": 5
+    },
+    {
+      "name": "real-otlp-json-admission-accounted-separately",
+      "phase": "privacy-and-ack",
+      "status": "PASS",
+      "batches": 3,
+      "httpStatus": 200,
+      "rejectedSpans": 0,
+      "exportedSpans": 3,
+      "declaredResults": 1
+    },
+    {
+      "name": "request-and-report-remain-separate-span-records",
+      "phase": "privacy-and-ack",
+      "status": "PASS"
+    }
+  ],
+  "observations": {
+    "authority": {
+      "resultTimeoutMs": 60000,
+      "reported": 1,
+      "unmatched": 2,
+      "expired": 0,
+      "awaited": 0,
+      "overdue": []
+    },
+    "telemetry": {
+      "enabled": true,
+      "accepted": 3,
+      "exported": 3,
+      "rejectedByExporter": 0,
+      "droppedInvalid": 0,
+      "droppedOversize": 0,
+      "droppedQueueFull": 0,
+      "droppedExporter": 0,
+      "exportErrors": 0,
+      "queued": 0
+    },
+    "trace": "40c596f658f0acf24bed",
+    "requestSpan": "1119be405de48ff36e9e",
+    "resultSpan": "76ab0d0a4fbbac1f97a4",
+    "decision": "edd062fdb8320ee76006",
+    "correlation": "97132d6b21840a793cd0",
+    "otlpReceipts": [
+      {
+        "status": 200,
+        "records": 1,
+        "rejectedSpans": 0
+      },
+      {
+        "status": 200,
+        "records": 1,
+        "rejectedSpans": 0
+      },
+      {
+        "status": 200,
+        "records": 1,
+        "rejectedSpans": 0
+      }
+    ],
+    "receiver": {
+      "requests": 3,
+      "receivedBytes": 3442,
+      "authenticationFailures": 0,
+      "parsingFailures": 0,
+      "overloads": 0,
+      "timeouts": 0,
+      "storageFailures": 0,
+      "activeRequests": 0,
+      "accepted": {
+        "logs": 0,
+        "metrics": 0,
+        "traces": 3
+      },
+      "rejected": {
+        "logs": 0,
+        "metrics": 0,
+        "traces": 0
+      },
+      "indeterminate": {
+        "logs": 0,
+        "metrics": 0,
+        "traces": 0
+      },
+      "processingTimeMs": 8.187999999999988
+    },
+    "storage": {
+      "store": "memory",
+      "durability": "memory",
+      "records": 3,
+      "bytes": 4387,
+      "accepted": 3,
+      "rejected": 0,
+      "expired": 0,
+      "retention": {
+        "maxAgeMs": 3600000
+      },
+      "limits": {
+        "maxRecords": 1000,
+        "maxBytes": 2097152,
+        "maxServices": 1000,
+        "maxSources": 1000,
+        "maxQueryResults": 100
+      },
+      "acknowledgement": "Accepted into bounded process memory; lost on restart. Tenant counters cover retained active tenant state.",
+      "queryCapabilities": {
+        "nanosecondTime": true,
+        "tenantIsolation": true,
+        "pagination": true,
+        "aggregations": false
+      }
+    }
+  },
+  "limitations": [
+    "Uses current local built working-tree packages, not published npm artifacts.",
+    "Provider-reported failure is authenticated and decision-matched, not independent verification of the business operation.",
+    "HTTP 200 and exporter accepted counts establish telemetry admission only. A successful MCP reply is separate from the reported business outcome.",
+    "Synthetic fixture only; no native agent, model, external system, restart, durability or process-metric claim."
+  ],
+  "finishedAt": "2026-12-12T16:29:58.619Z",
+  "suppressedFixtureLogs": {
+    "log": 3,
+    "info": 7,
+    "warn": 2,
+    "error": 7
+  },
+  "elapsedMs": 476
+}

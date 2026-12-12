@@ -2,7 +2,16 @@ import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { gunzip } from "node:zlib";
 import { promisify } from "node:util";
-import { decodeExportRequest, encodeExportResponse, encodeStatus, countRecords, type TelemetrySignal } from "../protocol/index.js";
+import {
+    decodeExportRequest,
+    decodeJsonExportRequest,
+    encodeExportResponse,
+    encodeJsonExportResponse,
+    encodeStatus,
+    encodeJsonStatus,
+    countRecords,
+    type TelemetrySignal,
+} from "../protocol/index.js";
 import type { ITelemetryEnvelope, ITelemetryWriteResult } from "../contract/index.js";
 import { validateTelemetryIdentity } from "../contract/index.js";
 
@@ -46,6 +55,10 @@ export interface IReceiverStatistics {
     /** Records with an unknown write outcome when the request failed; retries can duplicate them. */
     indeterminate: Record<TelemetrySignal, number>;
     processingTimeMs: number;
+}
+type OtlpHttpEncoding = "protobuf" | "json";
+function requestEncoding(request: IncomingMessage): OtlpHttpEncoding {
+    return request.headers["content-type"]?.split(";")[0]?.trim().toLowerCase() === "application/json" ? "json" : "protobuf";
 }
 class HttpFailure extends Error {
     constructor(
@@ -214,28 +227,29 @@ export class OtlpHttpReceiver {
             return { sourceId: "local-development", tenantId: "default" };
         throw new HttpFailure(401, 16, "Valid ingestion credentials are required");
     }
-    private sendFailure(response: ServerResponse, error: HttpFailure): void {
+    private sendFailure(response: ServerResponse, error: HttpFailure, encoding: OtlpHttpEncoding): void {
         if (response.destroyed || response.writableEnded) return;
         response.statusCode = error.status;
-        response.setHeader("Content-Type", "application/x-protobuf");
+        response.setHeader("Content-Type", encoding === "json" ? "application/json" : "application/x-protobuf");
         response.setHeader("Connection", "close");
         if (error.retry) response.setHeader("Retry-After", "1");
         if (error.status === 401) response.setHeader("WWW-Authenticate", "Bearer");
-        response.end(encodeStatus(error.rpcCode, error.message));
+        response.end(encoding === "json" ? encodeJsonStatus(error.rpcCode, error.message) : encodeStatus(error.rpcCode, error.message));
     }
     private async handle(request: IncomingMessage, response: ServerResponse): Promise<void> {
+        const format = requestEncoding(request);
         if (request.url === "/health" && request.method === "GET") {
             response.setHeader("Content-Type", "application/json");
-            response.end(JSON.stringify({ status: "ok", protocol: "otlp-http/protobuf" }));
+            response.end(JSON.stringify({ status: "ok", protocol: "otlp-http", encodings: ["protobuf", "json"] }));
             return;
         }
         const signal = signals.get(request.url ?? "");
         if (!signal) {
-            this.sendFailure(response, new HttpFailure(404, 5, "Unknown OTLP endpoint"));
+            this.sendFailure(response, new HttpFailure(404, 5, "Unknown OTLP endpoint"), format);
             return;
         }
         if (request.method !== "POST") {
-            this.sendFailure(response, new HttpFailure(405, 12, "OTLP export requires POST"));
+            this.sendFailure(response, new HttpFailure(405, 12, "OTLP export requires POST"), format);
             return;
         }
         this.counters.requests++;
@@ -261,8 +275,8 @@ export class OtlpHttpReceiver {
             if (this.counters.activeRequests >= this.options.maxConcurrentRequests) throw new HttpFailure(503, 14, "Receiver concurrency limit reached", true);
             admitted = true;
             this.counters.activeRequests++;
-            if (request.headers["content-type"]?.split(";")[0]?.trim().toLowerCase() !== "application/x-protobuf")
-                throw new HttpFailure(415, 12, "OTLP binary Protobuf is required");
+            const mediaType = request.headers["content-type"]?.split(";")[0]?.trim().toLowerCase();
+            if (mediaType !== "application/x-protobuf" && mediaType !== "application/json") throw new HttpFailure(415, 12, "OTLP Protobuf or JSON is required");
             const encoding = request.headers["content-encoding"]?.trim().toLowerCase() ?? "identity";
             if (encoding !== "identity" && encoding !== "gzip") throw new HttpFailure(415, 12, "Unsupported content encoding");
             const length = request.headers["content-length"];
@@ -280,10 +294,10 @@ export class OtlpHttpReceiver {
             if (controller.signal.aborted) throw new HttpFailure(408, 4, "Export request timed out", true);
             let payload;
             try {
-                payload = decodeExportRequest(signal, body);
+                payload = format === "json" ? decodeJsonExportRequest(signal, body) : decodeExportRequest(signal, body);
                 records = countRecords(signal, payload);
             } catch {
-                throw new HttpFailure(400, 3, "Invalid OTLP Protobuf payload");
+                throw new HttpFailure(400, 3, format === "json" ? "Invalid OTLP JSON payload" : "Invalid OTLP Protobuf payload");
             }
             if (records > this.options.maxRecordsPerBatch) throw new HttpFailure(413, 8, "Export batch exceeds the configured record limit");
             if (controller.signal.aborted || (request.destroyed && !request.complete)) throw new HttpFailure(408, 4, "Export request cancelled", true);
@@ -341,8 +355,10 @@ export class OtlpHttpReceiver {
             this.counters.rejected[signal] += result.rejected;
             records = 0;
             response.statusCode = 200;
-            response.setHeader("Content-Type", "application/x-protobuf");
-            response.end(encodeExportResponse(signal, result.rejected, result.rejected ? "Records rejected by admission, processing or storage limits" : ""));
+            response.setHeader("Content-Type", format === "json" ? "application/json" : "application/x-protobuf");
+            // The OTLP acknowledgement covers ingestion only, never application execution or business outcome.
+            const encodeResponse = format === "json" ? encodeJsonExportResponse : encodeExportResponse;
+            response.end(encodeResponse(signal, result.rejected, result.rejected ? "Records rejected by admission, processing or storage limits" : ""));
         } catch (error) {
             const failure = error instanceof HttpFailure ? error : new HttpFailure(500, 13, "Internal receiver failure");
             if (failure.status === 401) this.counters.authenticationFailures++;
@@ -351,7 +367,7 @@ export class OtlpHttpReceiver {
             if (failure.status === 408 || failure.status === 504) this.counters.timeouts++;
             if (writeOutcomeKnown) this.counters.rejected[signal] += records;
             else this.counters.indeterminate[signal] += records;
-            this.sendFailure(response, failure);
+            this.sendFailure(response, failure, format);
             request.resume();
         } finally {
             clearTimeout(timeout);

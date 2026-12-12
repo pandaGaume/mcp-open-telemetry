@@ -9,7 +9,7 @@ One strict TypeScript ESM package, `@cyanmycelium/mcp-open-telemetry`, follows t
 ```text
 Native OTLP source
   -> loopback HTTP receiver
-  -> binary official-schema decoding and admission
+  -> binary or JSON official-schema decoding and admission
   -> deterministic processors and final privacy stage
   -> one ITelemetryStore batch append
   -> bounded, non-durable MemoryTelemetryStore
@@ -24,7 +24,7 @@ The receiver and broker publication have independent lifetimes. Standalone devel
 
 ## Protocol and data ownership
 
-The receiver accepts binary Protobuf over HTTP at `/v1/logs`, `/v1/metrics` and `/v1/traces`, with identity or gzip content encoding. JSON and gRPC are not implemented. Pinned official opentelemetry-proto v1.12.0 files, source hashes and generated descriptors define the payload model. Cyan Protobuf supplies the wire runtime; it does not replace the official definitions.
+The receiver accepts binary Protobuf or OTLP/JSON over HTTP at `/v1/logs`, `/v1/metrics` and `/v1/traces`, with identity or gzip content encoding. gRPC is not implemented. Pinned official opentelemetry-proto v1.12.0 files, source hashes and generated descriptors define the payload model. Cyan Protobuf supplies the wire runtime; it does not replace the official definitions.
 
 The ingestion envelope carries ingestion id, reception time, authenticated source id, configured tenant id, signal, transport and official payload. Resource/scope attributes, schema URLs and signal-specific structures remain attached to each stored record. Metrics retain their official type with a single data point per query record. Nanosecond timestamps and 64-bit integers use lossless decimal strings at JSON boundaries; special floating-point values use standard Protobuf JSON strings.
 
@@ -32,7 +32,7 @@ Query-time metadata identifies its basis with `timeOrigin`: source, observed or 
 
 ## Admission and processing
 
-HTTP limits bound compressed bytes, decompressed bytes, concurrent requests, request duration, records per batch and per-source request rate. Unsupported media types/encoding and malformed payloads produce standard Protobuf Status errors. OTLP export responses report rejected record counts; metric counts refer to data points.
+HTTP limits bound compressed bytes, decompressed bytes, concurrent requests, request duration, records per batch and per-source request rate. Unsupported media types/encoding and malformed payloads produce standard google.rpc.Status errors in the matching request encoding. OTLP export responses report rejected record counts; metric counts refer to data points.
 
 The deterministic pipeline processes batches, checks record accounting and protects trusted source provenance. The final privacy stage removes arbitrary log bodies and known sensitive content attributes unless explicitly enabled. Attribute allow/deny lists, count, string length and nesting limits are configurable. Resource/scope violations reject the affected context; record violations reject the affected record or metric. Unknown sensitive text under an arbitrary field name requires source minimization and an operator allowlist.
 
@@ -46,7 +46,7 @@ Queries require a tenant and explicit bounded time range. They support typed fil
 
 Latest tools supply a default bounded window and return its effective `from` and `to`. Pagination must reuse these returned bounds with the cursor and original filters/limit. A cursor without explicit bounds is refused with guidance rather than silently moving to a new time window. Trusted source/tenant identifiers exclude wildcard characters so broker policy paths remain concrete; descriptive resource attributes keep their original values.
 
-Successful acknowledgement means the append completed into bounded process memory. Accepted records are lost on restart. Full temporary capacity rejection is retryable; partial acceptance reports permanent rejected counts without asking the exporter to replay accepted records. A record that cannot fit even an empty store is permanently rejected. No volatile queue is described as durable.
+Successful acknowledgement means the append completed into bounded process memory. It is not proof of execution or business success for the operation described by a trace or log. Accepted records are lost on restart. Full temporary capacity rejection is retryable; partial acceptance reports permanent rejected counts without asking the exporter to replay accepted records. A record that cannot fit even an empty store is permanently rejected. No volatile queue is described as durable.
 
 A timeout or disconnected client after ingestion starts can leave the write outcome unknown. A noncooperative processor/store can still commit after the HTTP failure. Receiver statistics record decoded records with an unknown outcome in `indeterminate`, separately from confirmed rejections; these counts describe the response-time observation even if the late write subsequently completes. Store status is a separate observation of accepted data. Retrying an uncertain export can create duplicates.
 
@@ -82,4 +82,4 @@ Receiver counters cover requests, bytes, accepted/rejected records, failures, ov
 
 The receiver binds only loopback. A remote deployment needs an authenticated TLS reverse proxy, preserving source credential boundaries; built-in TLS and mTLS termination are not implemented. Broker WebSocket publication requires WSS when the broker is remote.
 
-No graphical office, new web backend, workstation daemon, agent runtime or registry is implemented. Diagnostic consumers use MCP. M2 must present native Claude Code/Codex observations and latency evidence for human review before durable infrastructure or production milestones continue.
+No graphical office, new web backend, workstation daemon, agent runtime or registry is implemented. Diagnostic consumers use MCP. M2 human review was accepted on 2026-12-12 with the recorded native-exporter limits. OTLP/JSON and broker self-monitoring are authorized; durable storage and production claims still require their own evidence.

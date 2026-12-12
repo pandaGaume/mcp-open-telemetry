@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-12T19:43:47.837Z",
+  "status": "PASS",
+  "modelInvocations": 0,
+  "deadlineMs": 90000,
+  "fixtureKind": "Official OpenTelemetry JavaScript SDK 3 and HTTP JSON exporters; real two-slot MCP chain, receiver and authenticated MCP queries",
+  "versions": {
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/exporter-logs-otlp-http": "0.302.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "0.302.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.302.0",
+    "@opentelemetry/resources": "3.1.2",
+    "@opentelemetry/sdk-logs": "3.1.2",
+    "@opentelemetry/sdk-metrics": "3.1.2",
+    "@opentelemetry/sdk-trace": "3.1.2",
+    "broker": "1.16.0",
+    "gateway": "0.1.0",
+    "sdkFixture": "0.0.0",
+    "node": "v22.20.0"
+  },
+  "artifactHashes": {
+    "broker/dist/index.js": "1780215618860ed0cbbf72440412fe3a332d20a18b545cc54af9170fe966f915",
+    "broker/dist/testing/index.js": "a852cb87c3373368751ea6291d1a8667e506eebacfbadc72171965e5978605e4",
+    "gateway/dist/index.js": "2c094b3047341a04193c0a3801345eafc43ad0411e2e431dd92cd223ef3b2125",
+    "sdk/package-lock.json": "0c50f91eeb54f58147245dc5008eef18d8d30a4ed9383355e3f64870d24d386a",
+    "validatorScript": "95a1795c10ec01eff6594384a92b6d347d0c7dfbc64ad1add2b8ad11c46ea168"
+  },
+  "checks": [
+    {
+      "name": "four-isolated-ephemeral-loopback-listeners",
+      "phase": "isolated-setup",
+      "status": "PASS"
+    },
+    {
+      "name": "new-broker-self-introspection",
+      "phase": "isolated-setup",
+      "status": "PASS"
+    },
+    {
+      "name": "sdk-child-visible-while-parent-still-open",
+      "phase": "child-before-parent",
+      "status": "PASS",
+      "spans": 1,
+      "missingParents": 1,
+      "completeness": "partial"
+    },
+    {
+      "name": "authenticated-tools-call-A-really-calls-B-with-sdk-context",
+      "phase": "real-two-slot-chain",
+      "status": "PASS",
+      "slots": 2,
+      "callsAtB": 1,
+      "observedToolIsError": true,
+      "providerTelemetryNotifications": 0
+    },
+    {
+      "name": "both-broker-spans-correlate-with-sdk-and-retain-missing-parent",
+      "phase": "real-two-slot-chain",
+      "status": "PASS",
+      "controlledTraceSpans": 4,
+      "brokerToolSpans": 2,
+      "sdkChildSpans": 2,
+      "missingParents": 1
+    },
+    {
+      "name": "sdk-log-exact-nanoseconds-correlation-severity-and-body-redaction",
+      "phase": "logs-and-metrics",
+      "status": "PASS",
+      "eventTimeExact": true,
+      "observedTimeExact": true,
+      "traceAndSpanExact": true,
+      "severityNumber": 17,
+      "bodyStored": false
+    },
+    {
+      "name": "sdk-counter-and-histogram-values-buckets-and-hrtime-exact",
+      "phase": "logs-and-metrics",
+      "status": "PASS",
+      "instrumentMeasurements": 6,
+      "exportedDataPoints": 3,
+      "counterSeries": 2,
+      "histogramCount": 3,
+      "histogramSum": 111,
+      "counterUnit": "1",
+      "histogramUnit": "ms",
+      "aggregationTemporalityMatchedSdk": true
+    },
+    {
+      "name": "late-parent-repairs-missing-parent-without-claiming-completeness",
+      "phase": "late-parent-and-quality",
+      "status": "PASS",
+      "before": "partial",
+      "after": "unknown",
+      "controlledTraceSpans": 5,
+      "sdkSpanIdsExact": 3,
+      "brokerSpanIds": 2,
+      "sdkSpanTimesExact": true
+    },
+    {
+      "name": "authenticated-reader-denied-for-ungranted-tenant",
+      "phase": "late-parent-and-quality",
+      "status": "PASS",
+      "authorizedTenantRead": true,
+      "otherTenantDenied": true
+    },
+    {
+      "name": "privacy-checked-at-store-append-and-mcp-with-trusted-token-provenance",
+      "phase": "late-parent-and-quality",
+      "status": "PASS",
+      "sdkRecords": 7,
+      "trustedTenantAndSource": true,
+      "spoofAttributesPreservedButNotTrusted": true,
+      "spoofTenantRecords": 0,
+      "beforeStorageChecks": 9
+    },
+    {
+      "name": "official-sdk-bad-credential-rejected-without-admission",
+      "phase": "bad-credentials",
+      "status": "PASS",
+      "httpStatus": 401,
+      "exporterCallbackFailed": true,
+      "flushRejected": true,
+      "admittedRecords": 0
+    },
+    {
+      "name": "official-sdk-batch-partial-ack-is-not-whole-batch-success",
+      "phase": "sdk-partial-ack",
+      "status": "PASS",
+      "emittedSpans": 2,
+      "httpStatus": 200,
+      "rejectedSpans": 1,
+      "exporterCallbackSuccess": true,
+      "mcpAdmittedIds": 1,
+      "missingIds": 1
+    },
+    {
+      "name": "official-sdk-three-signal-emitted-and-mcp-received-counts-match",
+      "phase": "final-accounting",
+      "status": "PASS",
+      "emitted": {
+        "traces": 3,
+        "logs": 1,
+        "metrics": 3
+      },
+      "received": {
+        "traces": 3,
+        "logs": 1,
+        "metricDataPoints": 3
+      },
+      "losses": 0,
+      "duplicateSdkSpanIds": 0,
+      "capturedEncoding": "application/json",
+      "measurementFrozenBeforeCleanup": true
+    }
+  ],
+  "observations": {
+    "quality": {
+      "sdkEmitted": {
+        "traces": 3,
+        "logs": 1,
+        "metrics": 3
+      },
+      "sdkReceived": {
+        "traces": 3,
+        "logs": 1,
+        "metrics": 3
+      },
+      "controlledTraceSpans": 5,
+      "missingParentsBefore": 1,
+      "missingParentsAfter": 0,
+      "completenessAfter": "unknown"
+    },
+    "chain": {
+      "slots": [
+        "official-sdk-slot-a",
+        "official-sdk-slot-b"
+      ],
+      "trace": "cd1216d7c616a8ff5221",
+      "parentSpan": "d1ca09383e0adb40c519",
+      "sdkSpanA": "7b98d8566d21fb2f5684",
+      "brokerSpanA": "98ee0ca9db87ae41aa28",
+      "brokerSpanB": "e197f8a4114edcb9b6cd",
+      "observedToolIsError": true
+    },
+    "latencies": [
+      {
+        "phase": "early-child-only",
+        "flushStartToMcpVisibilityMs": 23.567,
+        "pollingIntervalMs": 25
+      },
+      {
+        "phase": "two-slot-chain",
+        "flushStartToMcpVisibilityMs": 17.168,
+        "pollingIntervalMs": 25
+      },
+      {
+        "phase": "sdk-log",
+        "flushStartToMcpVisibilityMs": 8.029,
+        "pollingIntervalMs": 25
+      },
+      {
+        "phase": "sdk-metric-points",
+        "flushStartToMcpVisibilityMs": 12.621,
+        "pollingIntervalMs": 25
+      },
+      {
+        "phase": "late-sdk-parent",
+        "flushStartToMcpVisibilityMs": 6.947,
+        "pollingIntervalMs": 25
+      }
+    ],
+    "receipts": [
+      {
+        "origin": "sdk",
+        "signal": "traces",
+        "status": 200,
+        "requestContentType": "application/json",
+        "responseContentType": "application/json",
+        "emittedRecords": 1,
+        "rejectedRecords": 0,
+        "hasErrorMessage": false,
+        "credentialMatched": true
+      },
+      {
+        "origin": "broker",
+        "signal": "traces",
+        "status": 200,
+        "requestContentType": "application/json",
+        "responseContentType": "application/json",
+        "emittedRecords": 1,
+        "rejectedRecords": 0,
+        "hasErrorMessage": false,
+        "credentialMatched": true
+      },
+      {
+        "origin": "broker",
+        "signal": "traces",
+        "status": 200,
+        "requestContentType": "application/json",
+        "responseContentType": "application/json",
+        "emittedRecords": 1,
+        "rejectedRecords": 0,
+        "hasErrorMessage": false,
+        "credentialMatched": true
+      },
+      {
+        "origin": "broker",
+        "signal": "traces",
+        "status": 200,
+        "requestContentType": "application/json",
+        "responseContentType": "application/json",
+        "emittedRecords": 1,
+        "rejectedRecords": 0,
+        "hasErrorMessage": false,
+        "credentialMatched": true
+      },
+      {
+        "origin": "sdk",
+        "signal": "traces",
+        "status": 200,
+        "requestContentType": "application/json",
+        "responseContentType": "application/json",
+        "emittedRecords": 1,
+        "rejectedRecords": 0,
+        "hasErrorMessage": false,
+        "credentialMatched": true
+      },
+      {
+        "origin": "broker",
+        "signal": "traces",
+        "status": 200,
+        "requestContentType": "application/json",
+        "responseContentType": "application/json",
+        "emittedRecords": 1,
+        "rejectedRecords": 0,
+        "hasErrorMessage": false,
+        "credentialMatched": true
+      },
+      {
+        "origin": "sdk",
+        "signal": "logs",
+        "status": 200,
+        "requestContentType": "application/json",
+        "responseContentType": "application/json",
+        "emittedRecords": 1,
+        "rejectedRecords": 0,
+        "hasErrorMessage": false,
+        "credentialMatched": true
+      },
+      {
+        "origin": "sdk",
+        "signal": "metrics",
+        "status": 200,
+        "requestContentType": "application/json",
+        "responseContentType": "application/json",
+        "emittedRecords": 3,
+        "rejectedRecords": 0,
+        "hasErrorMessage": false,
+        "credentialMatched": true
+      },
+      {
+        "origin": "sdk",
+        "signal": "traces",
+        "status": 200,
+        "requestContentType": "application/json",
+        "responseContentType": "application/json",
+        "emittedRecords": 1,
+        "rejectedRecords": 0,
+        "hasErrorMessage": false,
+        "credentialMatched": true
+      },
+      {
+        "origin": "invalid",
+        "signal": "traces",
+        "status": 401,
+        "requestContentType": "application/json",
+        "responseContentType": "application/json",
+        "emittedRecords": 1,
+        "rejectedRecords": null,
+        "hasErrorMessage": false,
+        "credentialMatched": true
+      },
+      {
+        "origin": "partial",
+        "signal": "traces",
+        "status": 200,
+        "requestContentType": "application/json",
+        "responseContentType": "application/json",
+        "emittedRecords": 2,
+        "rejectedRecords": 1,
+        "hasErrorMessage": true,
+        "credentialMatched": true
+      }
+    ],
+    "sdkExporterCallbacks": [
+      {
+        "label": "traces",
+        "code": 0
+      },
+      {
+        "label": "traces",
+        "code": 0
+      },
+      {
+        "label": "logs",
+        "code": 0
+      },
+      {
+        "label": "metrics",
+        "code": 0
+      },
+      {
+        "label": "traces",
+        "code": 0
+      },
+      {
+        "label": "invalid",
+        "code": 1
+      },
+      {
+        "label": "partial",
+        "code": 0
+      }
+    ],
+    "beforeStoragePrivacyChecks": 9,
+    "receiver": {
+      "requests": 10,
+      "receivedBytes": 12924,
+      "authenticationFailures": 1,
+      "parsingFailures": 0,
+      "overloads": 0,
+      "timeouts": 0,
+      "storageFailures": 0,
+      "activeRequests": 0,
+      "accepted": {
+        "logs": 1,
+        "metrics": 3,
+        "traces": 7
+      },
+      "rejected": {
+        "logs": 0,
+        "metrics": 0,
+        "traces": 0
+      },
+      "indeterminate": {
+        "logs": 0,
+        "metrics": 0,
+        "traces": 0
+      },
+      "processingTimeMs": 15.300200000000132
+    },
+    "partialReceiver": {
+      "requests": 1,
+      "receivedBytes": 1354,
+      "authenticationFailures": 0,
+      "parsingFailures": 0,
+      "overloads": 0,
+      "timeouts": 0,
+      "storageFailures": 0,
+      "activeRequests": 0,
+      "accepted": {
+        "logs": 0,
+        "metrics": 0,
+        "traces": 1
+      },
+      "rejected": {
+        "logs": 0,
+        "metrics": 0,
+        "traces": 1
+      },
+      "indeterminate": {
+        "logs": 0,
+        "metrics": 0,
+        "traces": 0
+      },
+      "processingTimeMs": 0.6745999999999412
+    },
+    "memoryStorage": {
+      "store": "memory",
+      "durability": "memory",
+      "records": 11,
+      "bytes": 15825,
+      "accepted": 11,
+      "rejected": 0,
+      "expired": 0,
+      "retention": {
+        "maxAgeMs": 3600000
+      },
+      "limits": {
+        "maxRecords": 1000,
+        "maxBytes": 4194304,
+        "maxServices": 1000,
+        "maxSources": 1000,
+        "maxQueryResults": 100
+      },
+      "acknowledgement": "Accepted into bounded process memory; lost on restart. Tenant counters cover retained active tenant state.",
+      "queryCapabilities": {
+        "nanosecondTime": true,
+        "tenantIsolation": true,
+        "pagination": true,
+        "aggregations": false
+      }
+    }
+  },
+  "limitations": [
+    "Controlled synthetic operations, no native agents or model calls.",
+    "HTTP ACKs and SDK exporter callbacks concern telemetry transport/admission; observed MCP isError is a separate operation result, not independent business verification.",
+    "Flush-to-MCP visibility is measured from the call to SDK forceFlush; it is not source latency or a production performance claim.",
+    "Metric quality counts exported data points. Multiple counter updates aggregate into a point; cumulative shutdown exports occur after the frozen measurement window.",
+    "No durable storage, restart or cross-host deployment is exercised. Built packages come from the local working tree."
+  ],
+  "cleanupDetails": {
+    "gatewayActiveRequests": 0,
+    "partialGatewayActiveRequests": 0,
+    "brokerActiveRequests": 0,
+    "brokerActiveStreams": 0,
+    "brokerQueuedSpans": 0,
+    "proxyListening": false
+  },
+  "cleanup": "Owned SDK providers, MCP clients, providers, gateways, broker and proxy stopped",
+  "elapsedMs": 883,
+  "finishedAt": "2026-12-12T19:43:48.720Z",
+  "suppressedFixtureLogs": {
+    "log": 4,
+    "info": 8,
+    "warn": 0,
+    "error": 17
+  }
+}

@@ -51,6 +51,11 @@ export const TELEMETRY_CAPABILITIES = Object.freeze({
     name: "@cyanmycelium/mcp-open-telemetry",
     version: "0.1.0",
     signals: ["logs", "metrics", "traces"],
+    ingestion: {
+        transport: "otlp-http",
+        encodings: ["protobuf", "json"],
+        acknowledgement: "Telemetry ingestion only; does not establish application execution or business outcome",
+    },
     query: {
         tenantRequired: true,
         maximumResults: MAX_QUERY_RESULTS,

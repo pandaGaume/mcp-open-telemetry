@@ -1,0 +1,25 @@
+{
+    "receiver": {
+        "host": "127.0.0.1",
+        "port": 65002
+    },
+    "sources": [
+        {
+            "sourceId": "broker-session",
+            "tenantId": "operations",
+            "tokenEnv": "MCP_OTEL_BROKER_INGEST_TOKEN"
+        }
+    ],
+    "broker": {
+        "url": "ws://127.0.0.1:65001",
+        "slotName": "broker-observability",
+        "secretEnv": "MCP_OTEL_PROVIDER_SECRET"
+    },
+    "privacy": {
+        "storeLogBodies": false,
+        "storeSensitiveContent": false
+    },
+    "events": {
+        "enabled": true
+    }
+}

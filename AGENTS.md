@@ -7,6 +7,9 @@
 - Obtain explicit approval before adding any unrequested feature, dependency, behavior, effect or rendering pass.
 - Do not publish packages or public releases without explicit human authorization.
 - Preserve existing user files and agent authentication or billing settings.
+- Use features/<name> or fix/<name> for working branches.
+- Use the user's configured Git identity. Do not add GPG/SSH signatures, automated co-author or sign-off trailers, or assistant attribution to commits and pull requests.
+- Preserve the user's own attribution. Do not rewrite unrelated published history to apply these conventions.
 
 ## Project identity and reference repositories
 
@@ -35,6 +38,9 @@ Before broker integration, read the broker's own AGENTS.md. If a running broker 
 - M2: native Claude Code and Codex telemetry, independently launched with original authentication.
 - Stop after M2 and present the evidence matrix required by the specification.
 - Do not implement M3 or later before that review.
+- Human acceptance recorded 2026-12-12: M2 accepted with the documented native-exporter visibility limits. The user authorized OTLP/JSON support followed by broker self-monitoring. Keep ingestion acknowledgement, protocol response and observed/reported execution result distinct. Installation and release approvals above remain applicable.
+
+- Human authorization recorded 2026-12-12: official OpenTelemetry SDK packages were approved for an isolated test installation. The SDK is not a gateway/broker runtime dependency. The controlled end-to-end proof and exact versions are in docs/integrations/OFFICIAL_SDK_VALIDATION.md.
 
 ## Protocol and data
 

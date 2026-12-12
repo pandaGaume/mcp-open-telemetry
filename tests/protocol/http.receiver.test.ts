@@ -125,7 +125,7 @@ describe("OTLP HTTP protocol", () => {
 
     it.each([
         { name: "malformed protobuf", bytes: new Uint8Array([0x0a, 0x05, 0xff]), headers: {}, http: 400, code: 3 },
-        { name: "JSON media type", bytes: new Uint8Array([0x7b, 0x7d]), headers: { "content-type": "application/json" }, http: 415, code: 12 },
+        { name: "unsupported media type", bytes: new Uint8Array([0x7b, 0x7d]), headers: { "content-type": "text/plain" }, http: 415, code: 12 },
         { name: "unsupported compression", bytes: new Uint8Array(), headers: { "content-encoding": "br" }, http: 415, code: 12 },
         { name: "invalid gzip", bytes: new Uint8Array([1, 2, 3]), headers: { "content-encoding": "gzip" }, http: 400, code: 3 },
     ])("rejects $name with google.rpc.Status", async ({ bytes, headers, http, code }) => {
@@ -205,5 +205,117 @@ describe("OTLP HTTP protocol", () => {
         const status = statusOf(new Uint8Array(await response.arrayBuffer()));
         expect(status.code).toBe(14);
         expect(status.message).not.toContain("private storage token");
+    });
+});
+
+describe("OTLP HTTP JSON transport and ingestion acknowledgements", () => {
+    const jsonHeaders = { "content-type": "application/json; charset=utf-8" };
+    const jsonBytes = (value: OtlpObject) => Buffer.from(JSON.stringify(value));
+    for (const signal of ["logs", "metrics", "traces"] as const) {
+        it(signal + ": accepts JSON on the common authenticated ingestion path", async () => {
+            const ingest = vi.fn<IIngestionHandler["ingest"]>().mockResolvedValue({ accepted: 1, rejected: 0 });
+            const { receiver, send } = await receiverWith({ ingest });
+            const response = await send(signal, jsonBytes(fixture[signal]), jsonHeaders);
+            expect(response.status).toBe(200);
+            expect(response.headers.get("content-type")).toBe("application/json");
+            // This ACK describes receiver admission, not execution of an observed application operation.
+            expect(await response.json()).toEqual({});
+            expect(ingest.mock.calls[0]?.[0]).toMatchObject({ sourceId: "sender", tenantId: "trusted", signal, payload: fixture[signal] });
+            expect(receiver.statistics().accepted[signal]).toBe(1);
+        });
+        it(signal + ": reports partial admission in the matching JSON response", async () => {
+            const batch = structuredClone(fixture[signal]);
+            const field = signal === "logs" ? "resourceLogs" : signal === "metrics" ? "resourceMetrics" : "resourceSpans";
+            const groups = batch[field] as OtlpObject[];
+            groups.push(structuredClone(groups[0]!));
+            const { receiver, send } = await receiverWith({ ingest: async () => ({ accepted: 1, rejected: 1 }) });
+            const response = await send(signal, jsonBytes(batch), jsonHeaders);
+            expect(response.status).toBe(200);
+            expect(response.headers.get("retry-after")).toBeNull();
+            const rejectedField = signal === "logs" ? "rejectedLogRecords" : signal === "metrics" ? "rejectedDataPoints" : "rejectedSpans";
+            expect(await response.json()).toMatchObject({ partialSuccess: { [rejectedField]: "1" } });
+            expect(receiver.statistics()).toMatchObject({ accepted: { [signal]: 1 }, rejected: { [signal]: 1 } });
+        });
+    }
+    it("keeps numeric 64-bit JSON values exact and authenticates before reading content", async () => {
+        const ingest = vi.fn<IIngestionHandler["ingest"]>().mockResolvedValue({ accepted: 1, rejected: 0 });
+        const { send } = await receiverWith({ ingest });
+        const raw = JSON.stringify(fixture.metrics)
+            .replace('"9223372036854775807"', "9223372036854775807")
+            .replace('"' + stamp + '"', stamp);
+        const response = await send("metrics", Buffer.from(raw), jsonHeaders);
+        expect(response.status).toBe(200);
+        await response.arrayBuffer();
+        expect(ingest.mock.calls[0]?.[0].payload).toEqual(fixture.metrics);
+        const denied = await send("logs", Buffer.from("private malformed content"), { ...jsonHeaders, authorization: "Bearer wrong" });
+        expect(denied.status).toBe(401);
+        expect(denied.headers.get("content-type")).toBe("application/json");
+        expect(await denied.json()).toMatchObject({ code: 16 });
+        expect(ingest).toHaveBeenCalledOnce();
+    });
+    it("supports JSON gzip and empty exports while enforcing the same expansion and batch limits", async () => {
+        const ingest = vi.fn<IIngestionHandler["ingest"]>().mockResolvedValueOnce({ accepted: 1, rejected: 0 }).mockResolvedValueOnce({ accepted: 0, rejected: 0 });
+        const { send } = await receiverWith({ ingest });
+        const compressed = await send("logs", gzipSync(jsonBytes(fixture.logs)), { ...jsonHeaders, "content-encoding": "gzip" });
+        expect(compressed.status).toBe(200);
+        await compressed.arrayBuffer();
+        const empty = await send("logs", Buffer.from("{}"), jsonHeaders);
+        expect(await empty.json()).toEqual({});
+        const limited = await receiverWith({ ingest }, { maxDecompressedBytes: 16 });
+        const rejected = await limited.send("logs", gzipSync(jsonBytes(fixture.logs)), { ...jsonHeaders, "content-encoding": "gzip" });
+        expect(rejected.status).toBe(413);
+        expect(await rejected.json()).toMatchObject({ code: 8 });
+        const byRecords = await receiverWith({ ingest }, { maxRecordsPerBatch: 1 });
+        const batch = { resourceLogs: [{ scopeLogs: [{ logRecords: [{}, {}] }] }] };
+        const tooMany = await byRecords.send("logs", jsonBytes(batch), jsonHeaders);
+        expect(tooMany.status).toBe(413);
+        expect(await tooMany.json()).toMatchObject({ code: 8 });
+        expect(ingest).toHaveBeenCalledTimes(2);
+    });
+    it("returns JSON Status for invalid JSON without exposing source text", async () => {
+        const ingest = vi.fn<IIngestionHandler["ingest"]>();
+        const { send } = await receiverWith({ ingest });
+        const response = await send("traces", Buffer.from('{"private":"secret",'), jsonHeaders);
+        expect(response.status).toBe(400);
+        expect(response.headers.get("content-type")).toBe("application/json");
+        const status = await response.json();
+        expect(status).toEqual({ code: 3, message: "Invalid OTLP JSON payload" });
+        expect(ingest).not.toHaveBeenCalled();
+    });
+    it("does not acknowledge acceptance before ingestion settles, or add application-result fields", async () => {
+        let accept!: (value: { accepted: number; rejected: number }) => void;
+        const ingest = vi.fn<IIngestionHandler["ingest"]>(
+            () =>
+                new Promise((resolve) => {
+                    accept = resolve;
+                })
+        );
+        const { send } = await receiverWith({ ingest });
+        let responded = false;
+        const response = send("traces", jsonBytes(fixture.traces), jsonHeaders).then((value) => {
+            responded = true;
+            return value;
+        });
+        await vi.waitFor(() => expect(ingest).toHaveBeenCalledOnce());
+        expect(responded).toBe(false);
+        accept({ accepted: 1, rejected: 0 });
+        expect(await (await response).json()).toEqual({});
+    });
+    it("keeps deadline ambiguity distinct from a definite rejected record", async () => {
+        let finish!: (value: { accepted: number; rejected: number }) => void;
+        const ingest: IIngestionHandler["ingest"] = () =>
+            new Promise((resolve) => {
+                finish = resolve;
+            });
+        const { receiver, send } = await receiverWith({ ingest }, { requestTimeoutMs: 30 });
+        const response = await send("traces", jsonBytes(fixture.traces), jsonHeaders);
+        try {
+            expect(response.status).toBe(504);
+            expect(await response.json()).toMatchObject({ code: 4 });
+            expect(receiver.statistics()).toMatchObject({ indeterminate: { traces: 1 }, rejected: { traces: 0 }, accepted: { traces: 0 }, activeRequests: 1 });
+        } finally {
+            finish({ accepted: 1, rejected: 0 });
+        }
+        await vi.waitFor(() => expect(receiver.statistics().activeRequests).toBe(0));
     });
 });

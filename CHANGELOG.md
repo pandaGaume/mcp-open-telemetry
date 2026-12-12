@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Validate the official JavaScript SDK for all three OTLP/JSON signals through authenticated MCP reads, with a real two-slot call chain, exact time/IDs, privacy and partial admission. Keep pinned SDK tooling isolated from runtime dependencies.
+
+- Accept OTLP/HTTP JSON logs, metrics and traces alongside Protobuf, with exact integer decoding, official schema fields, bounded parsing and matching JSON ingestion acknowledgements.
+- Add real broker exporter interoperability tests and an isolated broker self-monitoring profile. Keep telemetry admission, MCP reply and provider-reported execution result as separate evidence.
+
 - Publish permanent MCP Events Beta observation availability with tenant-local bounded Core journals and encrypted tenant/process cursors.
 - Reauthorize active and idle event streams, enforce finite output/queue/lease budgets and support gap-aware cursor resumption.
 - Add live broker policy-revocation and paused HTTP consumer coverage; ship the notification-capability mapping required by Broker 1.16.0.
@@ -13,4 +18,4 @@
 - Add credential configuration, broker authorization, development-only tenant resources, reconnect and shutdown handling.
 - Add protocol interoperability, storage, security and broker integration tests with build/typecheck/format/generation checks.
 - Follow mcp-cache presentation and document existing service gaps, prior otlp-mcp reading and the mandatory native-agent validation gate.
-- Keep the package private; durable storage adapters, JSON/gRPC ingestion, metric aggregation and dataset export remain deferred.
+- Keep the package private; durable storage adapters, gRPC ingestion, metric aggregation and dataset export remain deferred.
