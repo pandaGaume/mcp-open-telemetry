@@ -1,6 +1,6 @@
-# Run and configure the M1 prototype
+# Run and configure the telemetry gateway
 
-M1 uses bounded process memory. Successful ingestion is lost on restart; it is not a durable deployment. See [Telemetry stores](../architecture/TELEMETRY_STORES.md) for exact acknowledgement and retention semantics.
+Default M1 mode uses bounded process memory and loses records on restart. M3 offers explicit [Persistence/SQLite and Cache mode](PERSISTENT_STORAGE.md); the selected store determines the ingestion acknowledgement. See [Telemetry stores](../architecture/TELEMETRY_STORES.md) for exact acknowledgement and retention semantics.
 
 ## Prerequisites and verification
 
@@ -71,7 +71,7 @@ JSON configuration rejects unknown keys before starting listeners:
 | Section    | Supported settings                                                                                                                            |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `receiver` | host, port, maxPayloadBytes, maxDecompressedBytes, maxConcurrentRequests, maxRecordsPerBatch, requestTimeoutMs, maxRequestsPerSourcePerMinute |
-| `storage`  | maxRecords, maxBytes, maxServices, maxSources, maxQueryResults, retentionMs                                                                   |
+| `storage`  | backend, maxRecords, maxBytes, maxServices, maxSources, maxQueryResults, retentionMs, persistence, cache, namespacePrefix, tenants            |
 | `privacy`  | storeLogBodies, storeSensitiveContent, allowedAttributeKeys, deniedAttributeKeys, maxAttributes, maxAttributeLength, maxDepth                 |
 | `broker`   | url, slotName, secretEnv, reconnectDelayMs, maxReconnectDelayMs                                                                               |
 
@@ -85,9 +85,9 @@ After ingestion starts, a deadline, disconnect or failed/invalid store acknowled
 
 ## Shutdown and deferred production work
 
-Use Ctrl+C or SIGTERM for graceful shutdown. The gateway stops ingestion, closes publication and releases memory; the accepted data is not persisted.
+Use Ctrl+C or SIGTERM for graceful shutdown. The gateway stops ingestion, closes publication and releases its clients. Memory mode loses records; persistent mode retains committed primary records and can start with an empty cache.
 
-Durable History/Cache/Persistence/Vault adapters, specialized observability backends, gRPC, datasets, durable replay and production performance/recovery verification remain later milestones. Do not publish or deploy this as a durable store based on the development tests. Native agent evidence is tracked in [live validation](../integrations/LIVE_VALIDATION.md). The user accepted M2 on 2026-12-12 with the documented limitations. See [broker monitoring](BROKER_MONITORING.md) for the next deployment and the distinction between ingestion ACK and execution result.
+M3 adds the Persistence/SQLite and Cache adapter with a controlled restart proof. History curve projections, Vault integration, specialized observability backends, gRPC, datasets, durable Events replay and production performance/power-loss acceptance remain separate work. Native agent evidence is tracked in [live validation](../integrations/LIVE_VALIDATION.md). The user accepted M2 on 2026-12-12 with the documented limitations. See [broker monitoring](BROKER_MONITORING.md) for the next deployment and the distinction between ingestion ACK and execution result.
 
 ## Development broker boundary
 

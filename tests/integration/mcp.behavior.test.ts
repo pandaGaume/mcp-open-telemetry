@@ -5,7 +5,7 @@ import { StreamableHttpTransport } from "@cyanmycelium/mcp-core/node";
 import { DirectTransport, type BrokerClient } from "@cyanmycelium/mcp-broker-provider";
 import { startTestBroker } from "@cyanmycelium/mcp-broker/testing";
 import { MemoryTelemetryStore } from "../../src/storage/memory.telemetry.store.js";
-import type { ITelemetryEnvelope } from "../../src/contract/index.js";
+import type { ITelemetryEnvelope, ITelemetryStoreStatus } from "../../src/contract/index.js";
 import { createTelemetryBehavior, createBrokerTelemetryGuard, createDevelopmentTelemetryGuard, TELEMETRY_DECLARATION } from "../../src/mcp/index.js";
 
 const cleanups: (() => void | Promise<void>)[] = [];
@@ -65,6 +65,29 @@ async function localRig(store = new MemoryTelemetryStore(), now?: () => number) 
 }
 
 describe("telemetry MCP behavior", () => {
+    it.each(["memory", "local-disk", "server"] as const)("reports the selected store durability consistently: %s", async (durability) => {
+        // This fixture tests metadata propagation only; real SQLite recovery has a separate process test.
+        class ReportedStore extends MemoryTelemetryStore {
+            override status(tenantId?: string): ITelemetryStoreStatus {
+                return {
+                    ...super.status(tenantId),
+                    store: durability === "memory" ? "memory" : "reported-primary-fixture",
+                    durability,
+                    acknowledgement: "synthetic metadata acknowledgement",
+                };
+            }
+        }
+        const { client } = await localRig(new ReportedStore());
+        const durable = durability !== "memory";
+        const capabilities = resultOf(await client.callTool("otel_get_capabilities", {}));
+        expect(capabilities.storage).toEqual({ durable, acknowledgement: "synthetic metadata acknowledgement" });
+        expect(capabilities.unavailable).toContain("durable event replay");
+        expect((capabilities.unavailable as string[]).includes("durable storage adapters")).toBe(!durable);
+        const retention = resultOf(await client.callTool("otel_get_retention_policy", { tenantId: "red" }));
+        expect(retention.durable).toBe(durable);
+        const status = resultOf(await client.callTool("otel_get_storage_status", { tenantId: "red" }));
+        expect(status.durability).toBe(durability);
+    });
     it("returns reusable latest-query bounds and keeps pagination stable when the clock advances", async () => {
         let now = Date.now();
         const { client, store } = await localRig(new MemoryTelemetryStore(), () => now);

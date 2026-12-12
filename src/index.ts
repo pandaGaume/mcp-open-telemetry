@@ -7,5 +7,5 @@ export * from "./receiver/index.js";
 export * from "./mcp/index.js";
 export * from "./events/index.js";
 export { TelemetryGateway } from "./gateway.js";
-export type { ITelemetryGatewayOptions, IBrokerPublicationOptions, IBrokerPublicationStatus } from "./gateway.js";
+export type { ITelemetryGatewayOptions, ITelemetryStorageOptions, IPersistenceStorageOptions, IBrokerPublicationOptions, IBrokerPublicationStatus } from "./gateway.js";
 export { parseGatewayConfiguration, loadGatewayConfiguration } from "./configuration/index.js";

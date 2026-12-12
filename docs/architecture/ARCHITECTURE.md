@@ -1,6 +1,6 @@
 # MCP OpenTelemetry architecture
 
-M1 implementation, updated 2026-12-10. Native agent coverage is established only by the separate [live validation report](../integrations/LIVE_VALIDATION.md).
+M1 through M3 storage boundaries, updated 2026-12-12. Native agent coverage is established only by the separate [live validation report](../integrations/LIVE_VALIDATION.md).
 
 ## Boundaries
 
@@ -12,7 +12,8 @@ Native OTLP source
   -> binary or JSON official-schema decoding and admission
   -> deterministic processors and final privacy stage
   -> one ITelemetryStore batch append
-  -> bounded, non-durable MemoryTelemetryStore
+  -> MemoryTelemetryStore or MCP Persistence indexed collections / SQLite
+  -> optional immutable record Cache reads
   -> tenant-scoped discovery and queries
   -> MCP Behavior and request-aware guard
   -> DirectTransport /provider/<slot>
@@ -40,17 +41,17 @@ The service makes no inference requests and contains no provider-specific execut
 
 ## Store and acknowledgement
 
-`ITelemetryStore` separates physical storage from ingestion and MCP queries. M1 implements only bounded memory, not a production observability database. Defaults are 10,000 records, 16 MiB encoded record content, one hour since admission, 1,000 services, 1,000 tenant/source pairs and 100 query results. Runtime overhead and admitted request buffers are separate from the stored-content byte count.
+`ITelemetryStore` separates physical storage from ingestion and MCP queries. M1 uses bounded memory; M3 adds a standard MCP adapter to Persistence's existing SQLite service with an optional Cache client. Defaults are 10,000 records, 16 MiB encoded record content, one hour since admission, 1,000 services, 1,000 tenant/source pairs and 100 query results. Runtime overhead and admitted request buffers are separate from the stored-content byte count.
 
 Queries require a tenant and explicit bounded time range. They support typed filters, exact nanosecond ordering, newest-first results and authenticated opaque cursors tied to tenant, signal, query and memory instance. A cursor fixes the admission snapshot; later arrivals are excluded, while retention can expire earlier records. Duplicate deliveries remain separate because exactly-once OTLP delivery is not established.
 
 Latest tools supply a default bounded window and return its effective `from` and `to`. Pagination must reuse these returned bounds with the cursor and original filters/limit. A cursor without explicit bounds is refused with guidance rather than silently moving to a new time window. Trusted source/tenant identifiers exclude wildcard characters so broker policy paths remain concrete; descriptive resource attributes keep their original values.
 
-Successful acknowledgement means the append completed into bounded process memory. It is not proof of execution or business success for the operation described by a trace or log. Accepted records are lost on restart. Full temporary capacity rejection is retryable; partial acceptance reports permanent rejected counts without asking the exporter to replay accepted records. A record that cannot fit even an empty store is permanently rejected. No volatile queue is described as durable.
+In memory mode, successful acknowledgement means the append completed into bounded process memory. It is not proof of execution or business success for the operation described by a trace or log. Memory records are lost on restart. Persistent mode waits for the primary SQLite commit and retains IDs, timestamps and indexes across gateway/cache/provider restart. Full temporary capacity rejection is retryable; partial acceptance reports permanent rejected counts without asking the exporter to replay accepted records. A record that cannot fit even an empty store is permanently rejected. No volatile queue is described as durable.
 
 A timeout or disconnected client after ingestion starts can leave the write outcome unknown. A noncooperative processor/store can still commit after the HTTP failure. Receiver statistics record decoded records with an unknown outcome in `indeterminate`, separately from confirmed rejections; these counts describe the response-time observation even if the late write subsequently completes. Store status is a separate observation of accepted data. Retrying an uncertain export can create duplicates.
 
-History's millisecond axis and same-millisecond identity collisions remain unresolved for an exact durable adapter. History/Cache/Persistence/Vault integrations and a specialized observability backend require verified capabilities after the M2 gate. See [Telemetry stores](TELEMETRY_STORES.md).
+Persistence now owns durable indexed collections; Cache accelerates immutable reads after a primary metadata/expiry check. [M3 deployment](../deployment/PERSISTENT_STORAGE.md) records the exact capability, quota, retention and credential boundary. [MCP History](METRIC_HISTORY_PROJECTION.md) is the selected future metric-curve projection service; its millisecond axis is not substituted for the exact primary OTLP record.
 
 ## MCP authorization and subscriptions
 
@@ -76,10 +77,10 @@ Spans can arrive out of order. Trace lookup reports observed spans, missing pare
 
 Gauges, sums, histograms, exponential histograms, summaries, temporality and monotonicity remain distinct. Rates, percentiles and other unimplemented aggregates are refused rather than approximated incorrectly.
 
-Receiver counters cover requests, bytes, accepted/rejected records, failures, overload, active requests and processing time. Store status reports bounds, retention and volatile acknowledgement semantics. Counters do not export recursively into the same ingestion path.
+Receiver counters cover requests, bytes, accepted/rejected records, failures, overload, active requests and processing time. Store status reports the selected backend's bounds, retention and acknowledgement semantics, including stale metadata snapshots and backend file-sync policy. Counters do not export recursively into the same ingestion path.
 
 ## Deployment and next gate
 
 The receiver binds only loopback. A remote deployment needs an authenticated TLS reverse proxy, preserving source credential boundaries; built-in TLS and mTLS termination are not implemented. Broker WebSocket publication requires WSS when the broker is remote.
 
-No graphical office, new web backend, workstation daemon, agent runtime or registry is implemented. Diagnostic consumers use MCP. M2 human review was accepted on 2026-12-12 with the recorded native-exporter limits. OTLP/JSON and broker self-monitoring are authorized; durable storage and production claims still require their own evidence.
+No graphical office, new web backend, workstation daemon, agent runtime or registry is implemented. Diagnostic consumers use MCP. M2 human review was accepted on 2026-12-12 with the recorded native-exporter limits. OTLP/JSON and broker self-monitoring are authorized; M3 durable storage is separately authorized and tested through its own restart proof; production scale, power-loss guarantees and durable Events replay remain outside that result.

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add opt-in persistent storage through MCP Persistence indexed SQLite collections and bounded immutable-record reads through existing MCP Cache. Initialize durable services before opening ingestion; keep primary commit, cache and Events acknowledgements distinct.
+- Preserve MCP History as the future metric-curve projection service, with exact OTLP records retained separately.
+
 - Validate the official JavaScript SDK for all three OTLP/JSON signals through authenticated MCP reads, with a real two-slot call chain, exact time/IDs, privacy and partial admission. Keep pinned SDK tooling isolated from runtime dependencies.
 
 - Accept OTLP/HTTP JSON logs, metrics and traces alongside Protobuf, with exact integer decoding, official schema fields, bounded parsing and matching JSON ingestion acknowledgements.
@@ -18,4 +21,4 @@
 - Add credential configuration, broker authorization, development-only tenant resources, reconnect and shutdown handling.
 - Add protocol interoperability, storage, security and broker integration tests with build/typecheck/format/generation checks.
 - Follow mcp-cache presentation and document existing service gaps, prior otlp-mcp reading and the mandatory native-agent validation gate.
-- Keep the package private; durable storage adapters, gRPC ingestion, metric aggregation and dataset export remain deferred.
+- Keep the package private; gRPC ingestion, metric aggregation and dataset export remain deferred.

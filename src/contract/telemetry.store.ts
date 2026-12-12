@@ -15,6 +15,8 @@ import type {
 
 /** Technology-independent boundary; one append is one batch, never a per-record MCP call. */
 export interface ITelemetryStore {
+    /** Initialize durable resources before the receiver admits any request. */
+    initialize?(): Promise<void>;
     append(batch: ITelemetryEnvelope): Promise<ITelemetryWriteResult>;
     query(signal: TelemetrySignal, query: ITelemetryQuery): Promise<ITelemetryPage<ITelemetryRecord>>;
     listServices(query: IDiscoveryQuery): Promise<ITelemetryPage<IServiceObservation>>;

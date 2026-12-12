@@ -1,6 +1,6 @@
 # Telemetry stores
 
-The receiver and MCP provider use `ITelemetryStore`; they do not choose a database. M1 supplies only `MemoryTelemetryStore`, a bounded development adapter for protocol and native-agent connectivity validation. Existing external observability stores remain candidates behind the same boundary. No durable backend is implemented or selected by the memory prototype.
+The receiver and MCP provider use `ITelemetryStore`; they do not choose a database. M1 supplies only `MemoryTelemetryStore`, a bounded development adapter for protocol and native-agent connectivity validation. Existing external observability stores remain candidates behind the same boundary. M3 adds [PersistenceTelemetryStore](../deployment/PERSISTENT_STORAGE.md), consuming optional indexed collections in the existing SQLite Persistence service. The memory prototype remains available and retains its own limits.
 
 ## Contract and current implementation
 
@@ -28,10 +28,10 @@ A successful M1 append means accepted into bounded process memory. It does not p
 | --------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | MCP History     | Historical series through batch operations                    | Native time axis and deduplication normalize to milliseconds. No trace-id or arbitrary payload-attribute index is exposed. Keeping nanoseconds inside JSON does not repair that index or prevent collisions. |
 | MCP Cache       | Latest projections, TTL-backed presence and transient state   | JSON values and subtree scan; no historical time-range or trace-query contract. Redis stays behind the existing cache adapter.                                                                               |
-| MCP Persistence | Durable configuration, dataset metadata and binary artifacts  | Versioned documents and artifacts, not batch telemetry append or an observability query engine.                                                                                                              |
+| MCP Persistence | Durable configuration, dataset metadata and binary artifacts  | Existing documents/artifacts remain unchanged; M3's opt-in generic indexed collections add atomic batches, typed pages and grouped discovery on SQLite.                                                      |
 | MCP Vault       | Server-side ingestion credentials and sensitive configuration | Secrets are not telemetry storage. Native emitters receive credentials through their officially supported configuration.                                                                                     |
 
-Detailed source evidence and inspected versions are in [EXISTING_CAPABILITIES.md](../research/EXISTING_CAPABILITIES.md). These roles are architectural boundaries; an M3 adapter is not implemented by listing them here.
+Detailed source evidence and inspected versions are in [EXISTING_CAPABILITIES.md](../research/EXISTING_CAPABILITIES.md). M3 now implements the Persistence/Cache roles through MCP, without a new gateway database driver. [MCP History](METRIC_HISTORY_PROJECTION.md) remains the planned curve projection service, using its existing API and SQLite backend subject to an explicit timestamp/metric mapping.
 
 ## Existing observability backends
 
@@ -39,7 +39,7 @@ A specialized observability backend can avoid building storage indexing, compres
 
 Before enabling an adapter, verify batch insertion and acknowledgement durability; exact timestamp and integer round trips; tenant-scoped service/resource and trace queries; bounded cursor pagination; retention/deletion; duplicate semantics; out-of-order data; supported metric types, temporalities and units; and dependency failure/restart behavior. Unsupported operations must be advertised or refused. Do not silently run an unbounded full scan to emulate a missing index. The adapter may use the backend's maintained client/API, while the receiver and MCP surface keep the generic contract.
 
-The memory implementation performs a bounded in-process scan for M1 tests. It is not a custom production database, index engine or replacement for an existing observability platform. Selecting and deploying a durable backend belongs to the later infrastructure milestone after the M2 human validation gate.
+The memory implementation performs a bounded in-process scan for M1 tests. It is not a custom production database, index engine or replacement for an existing observability platform. M2 was accepted and the user selected MCP Persistence/SQLite for the initial M3 personal/small-organization deployment. External observability backends remain future adapters, not a prerequisite for this bounded durable path.
 
 ## Prior reading: otlp-mcp
 
