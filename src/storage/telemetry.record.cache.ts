@@ -461,13 +461,20 @@ export class McpTelemetryRecordCache implements ITelemetryRecordCache {
             .catch(() => {});
         let timer: ReturnType<typeof setTimeout> | undefined;
         let aborted: (() => void) | undefined;
+        let timedOut = false;
         try {
             return await Promise.race([
                 operation,
                 new Promise<never>((_, reject) => {
-                    aborted = () => reject(new CacheFailure(Date.now() >= deadline ? "timeout" : "unavailable"));
+                    aborted = () => reject(new CacheFailure(timedOut || Date.now() >= deadline ? "timeout" : "unavailable"));
                     controller.signal.addEventListener("abort", aborted, { once: true });
-                    timer = setTimeout(() => controller.abort(), Math.max(1, deadline - Date.now()));
+                    timer = setTimeout(
+                        () => {
+                            timedOut = true;
+                            controller.abort();
+                        },
+                        Math.max(1, deadline - Date.now())
+                    );
                     if (controller.signal.aborted) aborted();
                 }),
             ]);
