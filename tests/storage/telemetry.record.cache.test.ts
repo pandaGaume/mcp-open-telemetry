@@ -205,6 +205,82 @@ describe("optional immutable telemetry record cache", () => {
         await cache.close();
     });
 
+    it("recognizes its timeout when the wall clock moves backwards without freeing noncooperative I/O", async () => {
+        vi.useFakeTimers();
+        const start = Date.UTC(2026, 11, 13, 12);
+        vi.setSystemTime(start);
+        const client = new FakeClient();
+        const pending = deferred<Reply>();
+        const started = deferred<void>();
+        let ioSignal: AbortSignal | undefined;
+        client.overrideCall = (name, _args, signal) => {
+            if (name !== "cache.get") return undefined;
+            ioSignal = signal;
+            started.resolve();
+            return pending.promise;
+        };
+        const cache = new McpTelemetryRecordCache({ ...options, timeoutMs: 20, maxConcurrent: 1 }, () => client);
+        try {
+            await cache.initialize();
+            const loading = cache.getMany([entry()]);
+            await started.promise;
+            vi.setSystemTime(start - 1_000);
+            await vi.advanceTimersByTimeAsync(20);
+            expect(Date.now()).toBe(start - 980);
+            expect(await loading).toEqual([undefined]);
+            expect(ioSignal?.aborted).toBe(true);
+            expect(cache.status()).toMatchObject({ activeCalls: 1, timeouts: 1 });
+            expect(await cache.getMany([entry()])).toEqual([undefined]);
+            expect(client.calls.filter((item) => item.name === "cache.get")).toHaveLength(1);
+            expect(cache.status().saturated).toBe(1);
+            pending.resolve({ structuredContent: { items: [] } });
+            await vi.advanceTimersByTimeAsync(0);
+            expect(cache.status().activeCalls).toBe(0);
+        } finally {
+            pending.resolve({ structuredContent: { items: [] } });
+            await cache.close();
+            vi.useRealTimers();
+        }
+    });
+
+    it("keeps an externally aborted noncooperative operation reserved until its I/O settles", async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(Date.UTC(2026, 11, 13, 12));
+        const client = new FakeClient();
+        const pending = deferred<Reply>();
+        const started = deferred<void>();
+        let ioSignal: AbortSignal | undefined;
+        client.overrideCall = (name, _args, signal) => {
+            if (name !== "cache.get") return undefined;
+            ioSignal = signal;
+            started.resolve();
+            return pending.promise;
+        };
+        const cache = new McpTelemetryRecordCache({ ...options, timeoutMs: 20, maxConcurrent: 1 }, () => client);
+        try {
+            await cache.initialize();
+            const controller = new AbortController();
+            const loading = cache.getMany([entry()], controller.signal);
+            await started.promise;
+            controller.abort();
+            expect(await loading).toEqual([undefined]);
+            expect(ioSignal?.aborted).toBe(true);
+            expect(cache.status()).toMatchObject({ activeCalls: 1, timeouts: 0, errors: 1 });
+            await vi.advanceTimersByTimeAsync(20);
+            expect(cache.status().timeouts).toBe(0);
+            expect(await cache.getMany([entry()])).toEqual([undefined]);
+            expect(client.calls.filter((item) => item.name === "cache.get")).toHaveLength(1);
+            expect(cache.status().saturated).toBe(1);
+            pending.resolve({ structuredContent: { items: [] } });
+            await vi.advanceTimersByTimeAsync(0);
+            expect(cache.status().activeCalls).toBe(0);
+        } finally {
+            pending.resolve({ structuredContent: { items: [] } });
+            await cache.close();
+            vi.useRealTimers();
+        }
+    });
+
     it("does not multiply hanging connection attempts and closes a late connection", async () => {
         const client = new FakeClient();
         const pending = deferred<void>();
