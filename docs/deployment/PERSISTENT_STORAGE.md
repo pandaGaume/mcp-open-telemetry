@@ -1,6 +1,6 @@
 # Persistent telemetry with Persistence and Cache
 
-M3 adds an opt-in durable adapter behind ITelemetryStore for personal and small-organization deployments. SQLite, PostgreSQL or MySQL stays behind the existing MCP Persistence service. SQL collections require the new opt-in SQL collection build, not published Persistence 0.5.0 alone. The gateway uses standard MCP clients and opens no database itself. MCP Cache accelerates immutable record reads. [Configuration example](../../configs/persistent.example.json).
+M3 adds an opt-in durable adapter behind ITelemetryStore for personal and small-organization deployments. SQLite, PostgreSQL or MySQL stays behind the existing MCP Persistence service. SQL collections require Persistence 0.6.0 or later with the extension explicitly enabled; Persistence 0.5.0 alone cannot provide them. The gateway uses standard MCP clients and opens no database itself. MCP Cache accelerates immutable record reads. [Configuration example](../../configs/persistent.example.json).
 
 This requires mcp-persistence 0.4.0 or a compatible later build with indexed collections. The older published 0.3.0 artifact lacks this capability and cannot acquire it from configuration alone. The gateway verifies primary read access, durable collection capabilities and compatible limits before binding its receiver. Write authorization is exercised on append; broker publication connects asynchronously and can still fail after receiver startup. It never silently selects memory after a durable-mode failure.
 
@@ -46,7 +46,7 @@ The gateway receives three distinct kinds of credentials: OTLP ingestion, provid
 
 ## PostgreSQL and MySQL targets
 
-The SQL working branch of Persistence implements the same indexed-collection contract. Enable collections with the operator settings above and declare the allowlisted SQL endpoint/database through Persistence, using Vault credential references. No SQL driver, DSN or database password is added to the gateway. See [the SQL configuration example](../../configs/persistent.sql.example.json).
+Persistence 0.6.0 implements the same indexed-collection contract on PostgreSQL and MySQL. Enable collections with the operator settings above and declare the allowlisted SQL endpoint/database through Persistence, using Vault credential references. No SQL driver, DSN or database password is added to the gateway. See [the SQL configuration example](../../configs/persistent.sql.example.json).
 
 Set `storage.persistence.databaseId` to the registered alias, for example `archive`. Omit it to use the slot's native target. An explicit `default` also selects that native target. Initialization discovers its canonical alias and required operation support, then sends that target on every collection RPC. A mismatched or unsupported target refuses startup. Legacy SQLite 0.4 descriptors without a target remain supported when no explicit target is requested.
 
