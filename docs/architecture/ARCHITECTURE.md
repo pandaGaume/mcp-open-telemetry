@@ -12,7 +12,7 @@ Native OTLP source
   -> binary or JSON official-schema decoding and admission
   -> deterministic processors and final privacy stage
   -> one ITelemetryStore batch append
-  -> MemoryTelemetryStore or MCP Persistence indexed collections / SQLite
+  -> MemoryTelemetryStore or MCP Persistence indexed collections / SQLite, PostgreSQL or MySQL
   -> optional immutable record Cache reads
   -> tenant-scoped discovery and queries
   -> MCP Behavior and request-aware guard

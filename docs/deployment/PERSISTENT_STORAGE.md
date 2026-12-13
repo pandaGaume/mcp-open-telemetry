@@ -1,6 +1,6 @@
-# Persistent telemetry with Persistence, Cache and SQLite
+# Persistent telemetry with Persistence and Cache
 
-M3 adds an opt-in durable adapter behind ITelemetryStore for personal and small-organization deployments. SQLite stays inside the existing MCP Persistence service. The gateway uses standard MCP clients and opens no database itself. MCP Cache accelerates immutable record reads. [Configuration example](../../configs/persistent.example.json).
+M3 adds an opt-in durable adapter behind ITelemetryStore for personal and small-organization deployments. SQLite, PostgreSQL or MySQL stays behind the existing MCP Persistence service. SQL collections require the new opt-in SQL collection build, not published Persistence 0.5.0 alone. The gateway uses standard MCP clients and opens no database itself. MCP Cache accelerates immutable record reads. [Configuration example](../../configs/persistent.example.json).
 
 This requires mcp-persistence 0.4.0 or a compatible later build with indexed collections. The older published 0.3.0 artifact lacks this capability and cannot acquire it from configuration alone. The gateway verifies primary read access, durable collection capabilities and compatible limits before binding its receiver. Write authorization is exercised on append; broker publication connects asynchronously and can still fail after receiver startup. It never silently selects memory after a durable-mode failure.
 
@@ -11,7 +11,7 @@ OTLP JSON / Protobuf
   -> authentication and privacy
   -> normalized immutable records and typed indexes
   -> MCP Persistence collection batch
-  -> SQLite transaction: data, indexes, counters and idempotence receipt
+  -> primary transaction: data, indexes, counters and idempotence receipt
   -> COMMIT
   -> OTLP ingestion ACK and observation availability
 
@@ -23,7 +23,7 @@ authorized MCP read
 
 The ACK attests storage admission after the primary commit. It does not attest operation success or an independently verified business effect. The cache and MCP Events journal never establish durable admission. Transport failure or timeout after submission can still leave the result indeterminate; retrying OTLP can duplicate observations. Primary RPC retries/idempotence receipts are not a universal exactly-once OTLP guarantee.
 
-SQLite stores sanitized official-shaped payloads and application-owned indexes in Persistence's own database. Nanoseconds are preserved as decimal strings; ordered keys have twenty digits so unsigned 64-bit time is not coerced into signed SQLite integers or JavaScript numbers. Persistent admission sequences and IDs retain their meaning after restart. A gateway cursor is signed for its boot, tenant, signal and query; an old gateway cursor is intentionally invalid after restart. Events replay remains volatile.
+The primary stores sanitized official-shaped payloads and application-owned indexes in Persistence's own database. Nanoseconds are preserved as decimal strings; ordered keys have twenty digits so unsigned 64-bit time is not coerced into signed SQLite integers or JavaScript numbers. Persistent admission sequences and IDs retain their meaning after restart. A gateway cursor is signed for its boot, tenant, signal and query; an old gateway cursor is intentionally invalid after restart. Events replay remains volatile.
 
 ## Configure existing services
 
@@ -43,6 +43,18 @@ The normal Persistence settings still provide its broker URL, resource root, pro
 Publish an existing cache.v1 MemoryCacheStore or another compatible cache backend. Set its maximum entries, value bytes and TTL explicitly. The initial profile needs no Redis. Cache data may be lost at any time: missing, evicted, corrupt, expired or unavailable values become primary reads. Cached identity and payload hash must match primary metadata; cache values never confer authorization. A cache outage does not cancel a committed write. Statistics expose hits, misses and errors separately.
 
 The gateway receives three distinct kinds of credentials: OTLP ingestion, provider publication and service-to-service MCP clients. Configure the environment variables named in the example through your existing secret mechanism. Backend tokens are private to the gateway and must not be handed to data readers. Normal mode requires bearer configuration; remote service MCP endpoints require HTTPS. The CLI reports the actual store and its acknowledgement policy after successful initialization.
+
+## PostgreSQL and MySQL targets
+
+The SQL working branch of Persistence implements the same indexed-collection contract. Enable collections with the operator settings above and declare the allowlisted SQL endpoint/database through Persistence, using Vault credential references. No SQL driver, DSN or database password is added to the gateway. See [the SQL configuration example](../../configs/persistent.sql.example.json).
+
+Set `storage.persistence.databaseId` to the registered alias, for example `archive`. Omit it to use the slot's native target. An explicit `default` also selects that native target. Initialization discovers its canonical alias and required operation support, then sends that target on every collection RPC. A mismatched or unsupported target refuses startup. Legacy SQLite 0.4 descriptors without a target remain supported when no explicit target is requested.
+
+For a named SQL target, grant the service `persistence.read` on `<persistenceRoot>/databases/archive` and read/write on `<persistenceRoot>/databases/archive/namespaces/otel/collections/telemetry`. The service credential remains private. Cache identities include the canonical target in addition to endpoint, namespace, collection, immutable ID and payload hash.
+
+SQL collection status reports `server-configured`; the public telemetry store reports `server` even when its MCP broker is on loopback. Acceptance follows transaction COMMIT and does not attest server fsync, replication or high availability. Use database-native backups for all primary tables, receipts and cursor keys, plus the operator registry and Vault backup procedures. A local SQLite-directory backup alone does not include SQL records.
+
+Admission age uses the SQL server clock. Original OTLP nanoseconds remain exact strings. Reopening the gateway with an empty Cache rebuilds bounded discovery from primary groups and reads data from the same SQL target. Gateway cursors remain boot-specific. The dedicated SQL CI proof checks process and database-container restart separately; it does not establish host power-loss recovery. Read [SQL validation](../integrations/SQL_COLLECTIONS_VALIDATION.md) for results and limits.
 
 ## Authorization and limits
 

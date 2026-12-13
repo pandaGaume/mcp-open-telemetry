@@ -19,7 +19,7 @@ Native OTLP exporters
     v
 OTLP/HTTP :4318 --> validation and redaction --> ITelemetryStore
                                                      |
-                                      memory or MCP Persistence / SQLite
+                                      memory or MCP Persistence / SQLite, PostgreSQL, MySQL
                                                      |
                                                      v
                                              MCP provider
@@ -33,7 +33,7 @@ OTLP/HTTP :4318 --> validation and redaction --> ITelemetryStore
 
 The gateway implements binary Protobuf and JSON OTLP/HTTP ingestion for logs, metrics and traces, gzip, a deterministic privacy pipeline, bounded memory or optional persistent storage, service discovery and paginated MCP queries. The payload model is generated from pinned official OpenTelemetry Protobuf definitions and encoded with the local Cyan Protobuf runtime.
 
-The default store remains volatile. M3 adds an opt-in adapter to MCP Persistence's SQLite indexed collections, with MCP Cache for immutable reads and acknowledgement after durable commit. See [persistent deployment](docs/deployment/PERSISTENT_STORAGE.md). gRPC, metric aggregation and dataset export remain deferred. Metric curves will reuse [MCP History](docs/architecture/METRIC_HISTORY_PROJECTION.md). The package stays private and has not been published.
+The default store remains volatile. M3 adds an opt-in adapter to MCP Persistence's indexed collections (SQLite, plus opt-in PostgreSQL/MySQL on the SQL working branch), with MCP Cache for immutable reads and acknowledgement after durable commit. See [persistent deployment](docs/deployment/PERSISTENT_STORAGE.md). gRPC, metric aggregation and dataset export remain deferred. Metric curves will reuse [MCP History](docs/architecture/METRIC_HISTORY_PROJECTION.md). The package stays private and has not been published.
 
 Native Claude Code and Codex connectivity is tracked separately in [live validation](docs/integrations/LIVE_VALIDATION.md), with [lifecycle and subagent scenarios](docs/integrations/LIFECYCLE_VALIDATION.md) covering native delegation, controlled test failure, interruption and continuation. [Saved-session resume after process restart](docs/integrations/RESTART_VALIDATION.md) is verified separately on both clients. Automated protocol fixtures do not establish live agent coverage. [Permanent MCP Events Beta publication](docs/deployment/EVENTS.md) now provides tenant-scoped cursors, live authorization checks and bounded renewable streams. Broker 1.16 deployments require the documented notification-capability mapping. The [native Events validation](docs/integrations/NATIVE_EVENTS_VALIDATION.md) verifies real Claude and Codex telemetry through another published slot using an isolated broker configuration. The [earlier routing proof](docs/integrations/EVENT_ROUTING_VALIDATION.md) is preserved separately. M2 was accepted by the user on 2026-12-12 with its documented source visibility limits. OTLP/JSON and broker self-monitoring have controlled validation evidence. M3 persistent storage is now authorized, with [restart validation](docs/integrations/M3_PERSISTENT_STORAGE_VALIDATION.md) tracked separately.
 
@@ -71,7 +71,7 @@ For authenticated ingestion and broker queries, use [authenticated.example.json]
 
 ## Persistent mode
 
-Use [persistent.example.json](configs/persistent.example.json) after enabling the new indexed-collection build of MCP Persistence and provisioning the optional existing Cache slot. Backend capabilities and policy are checked before the receiver starts. [Deployment](docs/deployment/PERSISTENT_STORAGE.md) describes SQLite quotas, backup, manual retention pruning, credentials and broker self-monitoring exclusions.
+Use [persistent.example.json](configs/persistent.example.json) after enabling the new indexed-collection build of MCP Persistence and provisioning the optional existing Cache slot. Backend capabilities and policy are checked before the receiver starts. [Deployment](docs/deployment/PERSISTENT_STORAGE.md) describes primary quotas, SQL target selection, backup, manual retention pruning, credentials and broker self-monitoring exclusions.
 
 ## MCP interface
 

@@ -68,7 +68,7 @@ Before broker integration, read the broker's own AGENTS.md. If a running broker 
 
 ## Storage
 
-- Reuse the existing MCP Persistence SQLite backend for M3. The gateway accesses it through MCP instead of opening a separate database. Additional package installations still require explicit approval.
+- Reuse MCP Persistence for M3. Human authorization on 2026-12-13 extends collections to PostgreSQL/MySQL and real restart validation. Dependency installation is authorized only as locked npm ci --ignore-scripts in isolated CI, followed by Protobuf and gateway compilation. Keep local package installation separately gated. The gateway accesses it through MCP instead of opening a separate database. Additional package installations still require explicit approval.
 - No direct Redis connection from telemetry business components.
 - Validate actual history/cache/persistence/vault contracts before implementing adapters.
 - Preserve OTLP payload nanoseconds even when a backend's indexing is millisecond based.

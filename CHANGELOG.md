@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Select a canonical Persistence databaseId for all collection RPCs, isolate cache keys by target, and accept server-configured SQL durability after transaction commit. Preserve legacy SQLite 0.4 capability discovery.
+
 - Add opt-in persistent storage through MCP Persistence indexed SQLite collections and bounded immutable-record reads through existing MCP Cache. Initialize durable services before opening ingestion; keep primary commit, cache and Events acknowledgements distinct.
 - Preserve MCP History as the future metric-curve projection service, with exact OTLP records retained separately.
 

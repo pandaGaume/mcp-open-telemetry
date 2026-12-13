@@ -26,7 +26,9 @@ function numeric(value: Record<string, unknown>, allowed: readonly string[], lab
 function storageConnection(value: unknown, label: string, development: boolean, environment: NodeJS.ProcessEnv, cache = false): Record<string, unknown> {
     const input = object(value, label);
     const extra = cache ? ["ttlMs", "maxConcurrent", "maxBatch", "maxValueBytes"] : [];
-    keys(input, ["url", "tokenEnv", "timeoutMs", ...extra], label);
+    keys(input, ["url", "tokenEnv", "timeoutMs", ...extra, ...(cache ? [] : ["databaseId"])], label);
+    if (!cache && input.databaseId !== undefined && (typeof input.databaseId !== "string" || !/^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$/.test(input.databaseId)))
+        throw new TypeError(label + ".databaseId must be a persistence target segment");
     numeric(input, ["timeoutMs", ...extra], label);
     if (input.timeoutMs !== undefined && (input.timeoutMs as number) > 60000) throw new RangeError(label + ".timeoutMs exceeds 60000");
     if (cache && input.maxConcurrent !== undefined && (input.maxConcurrent as number) > 8) throw new RangeError(label + ".maxConcurrent exceeds 8");
