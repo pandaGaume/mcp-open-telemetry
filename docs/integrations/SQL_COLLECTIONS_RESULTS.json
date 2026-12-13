@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-13T00:20:29.243Z",
+  "status": "PASS",
+  "modelInvocations": 0,
+  "fixtureKind": "Controlled official OTLP/JSON into actual Gateway CLI, SQL Persistence provider, MemoryCacheStore and authenticated broker",
+  "ackMeaning": "OTLP reception and primary SQL transaction commit, not execution or a business outcome",
+  "versions": {
+    "persistence": "0.5.0",
+    "gateway": "0.1.0",
+    "cache": "0.1.0",
+    "gateway/@cyanmycelium/mcp-core": "1.6.0",
+    "gateway/@cyanmycelium/mcp-broker-provider": "0.6.0",
+    "gateway/@cyanmycelium/mcp-broker": "1.16.0",
+    "node": "v22.23.5",
+    "cache-peers/@cyanmycelium/mcp-core": "1.4.1",
+    "cache-peers/@cyanmycelium/mcp-broker-provider": "0.4.1",
+    "cache-peers/@cyanmycelium/mcp-uns": "0.1.0"
+  },
+  "artifactHashes": {
+    "persistence/package.json": "3e7d5910851405ab5b6a7aea48e579e6851c8c3c1389af1b9265a44be6870557",
+    "persistence/dist/sql/sql.document.store.js": "542510c2a11795a42dcf3383efc8f34b272e74dab7ee6a69b08d4bc02287b537",
+    "persistence/dist/sql/sql.indexed.collections.js": "6935a8bdbe9fb23e43e111329d66b0bea6f4c3f8085405b7b08e2f31e7d656e5",
+    "persistence/dist/server/persistence.behavior.js": "7f5bf9fdc48244e2280578c3786ba91991fe83defb5afddac65a7c91bd2cbd1f",
+    "gateway/package.json": "de3f96000188e23b722cc7ede67f63573759f26156486945d15717acc860e3e7",
+    "gateway/dist/cli.js": "a0786057b87e151b12220474c3f46bb9a610d446955e016459a88973fa582d96",
+    "gateway/dist/index.js": "b8cdcba57f314e5c4720039292049e94e04559b8abf743c1ecc35a2f1c1ae447",
+    "cache/packages/mcp-cache/package.json": "a9d75e29e5ad68452022bf7f6ee9528d7d355e0df2805c220e075f88a238ad6b",
+    "cache/packages/mcp-cache/src/memory/memory.cache.store.ts": "b515c8831074a109908e72d923e74e184363cdc6d86ea3daa2b808715ff7ced7",
+    "cache/packages/mcp-cache/src/server/cache.behavior.ts": "7a7311694d5194124b0d0a2b4a8271ba0d02033d83532246f8467f9340ca185e",
+    "gateway/dist/chunk-6Z5SM6OD.js": "9a0ee86fcfcacf238fec475c9645d8fed695d7bdd627d6267002a8297a4a7efa",
+    "gateway/dist/chunk-FBTGLTIP.js": "580d647ceb4ecf501d0175a1349c97139976ce55e8640c305dc889850fb34f12",
+    "runner/validate-sql-telemetry.mjs": "4fdd53faf6841a5b77555cb278a2922293e33ae00a5879f129905f955d68210f",
+    "runner/persistence-provider.mjs": "4515b6278ba104f0729ef5646ffe735be2d30c624be3c69f0bb7f53e069a8b0d",
+    "runner/cache-provider.mjs": "e42940d891a89a0d56c07d57df83c66740a8a04eec1749c7b6e97ef19db369bf",
+    "cacheFixtureBundle": "a38ac5f29548cff9fde47838cc1235c0766e5aa37969f49459ed7d7840603e38"
+  },
+  "engines": [
+    {
+      "engine": "postgresql",
+      "status": "PASS",
+      "target": "postgresql-main",
+      "restoredRecords": 8,
+      "totalCommittedRecords": 12,
+      "sqlContainerRestart": {
+        "status": "PASS",
+        "sameContainer": true,
+        "changedStartedAt": true,
+        "healthy": true,
+        "container": "44514307a9fc965356b3"
+      },
+      "retainedIds": [
+        "b995392bc5f2c2561502",
+        "c6e3e2fd31a2ff330eea",
+        "ba1bb84ee31e0062d8d6",
+        "a0d8327167122c2f4a59",
+        "831ac048254348894496",
+        "13d7578360ff3d7b2c21",
+        "bb6b53b1ae431531225b",
+        "2330ef655134245bb892"
+      ],
+      "exactNanoseconds": true,
+      "payloadHashesUnchanged": true
+    },
+    {
+      "engine": "mysql",
+      "status": "PASS",
+      "target": "mysql-main",
+      "restoredRecords": 8,
+      "totalCommittedRecords": 12,
+      "sqlContainerRestart": {
+        "status": "PASS",
+        "sameContainer": true,
+        "changedStartedAt": true,
+        "healthy": true,
+        "container": "3d38079b6d21a186cc68"
+      },
+      "retainedIds": [
+        "6ed2410602a22bd76bb9",
+        "d7678e054bbf55a663aa",
+        "c0b0c1403a108ac2147b",
+        "20117de5c7429ee83324",
+        "28aa7cccf74faeddee8f",
+        "6cc2892d8bfbe9f6ad39",
+        "15bbc97570e8a514e154",
+        "b4ed6fff9b221bcd53ae"
+      ],
+      "exactNanoseconds": true,
+      "payloadHashesUnchanged": true
+    }
+  ],
+  "checks": [
+    {
+      "engine": "postgresql",
+      "phase": "startup",
+      "name": "actual-sql-collection-and-gateway-ready",
+      "status": "PASS",
+      "target": "postgresql-main",
+      "durability": "server",
+      "sqlDurability": "server-configured"
+    },
+    {
+      "engine": "postgresql",
+      "phase": "ack-cache-and-isolation",
+      "name": "three-signals-two-authenticated-tenants",
+      "status": "PASS",
+      "records": 8,
+      "acknowledgements": [
+        {
+          "tenant": "sql-blue",
+          "acknowledgements": [
+            {
+              "signal": "logs",
+              "httpStatus": 200,
+              "observedInputRecords": 2,
+              "rejected": 0
+            },
+            {
+              "signal": "metrics",
+              "httpStatus": 200,
+              "observedInputRecords": 1,
+              "rejected": 0
+            },
+            {
+              "signal": "traces",
+              "httpStatus": 200,
+              "observedInputRecords": 1,
+              "rejected": 0
+            }
+          ]
+        },
+        {
+          "tenant": "sql-red",
+          "acknowledgements": [
+            {
+              "signal": "logs",
+              "httpStatus": 200,
+              "observedInputRecords": 2,
+              "rejected": 0
+            },
+            {
+              "signal": "metrics",
+              "httpStatus": 200,
+              "observedInputRecords": 1,
+              "rejected": 0
+            },
+            {
+              "signal": "traces",
+              "httpStatus": 200,
+              "observedInputRecords": 1,
+              "rejected": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "postgresql",
+      "phase": "ack-cache-and-isolation",
+      "name": "actual-cache-hit",
+      "status": "PASS",
+      "hits": 4
+    },
+    {
+      "engine": "postgresql",
+      "phase": "ack-cache-and-isolation",
+      "name": "warm-cache-does-not-bypass-tenant-authorization",
+      "status": "PASS"
+    },
+    {
+      "engine": "postgresql",
+      "phase": "ack-cache-and-isolation",
+      "name": "privacy-before-logical-sql-storage",
+      "status": "PASS",
+      "records": 8
+    },
+    {
+      "engine": "postgresql",
+      "phase": "ack-cache-and-isolation",
+      "name": "gateway-cursor-valid-before-restart",
+      "status": "PASS"
+    },
+    {
+      "engine": "postgresql",
+      "phase": "forced-restart",
+      "name": "three-processes-restarted-and-cache-cold",
+      "status": "PASS",
+      "distinctProcesses": 3
+    },
+    {
+      "engine": "postgresql",
+      "phase": "forced-restart",
+      "name": "same-sql-records-reloaded-with-exact-ids-hashes-and-nanoseconds",
+      "status": "PASS",
+      "restoredRecords": 8,
+      "coldMisses": 8,
+      "sqlRestart": {
+        "status": "PASS",
+        "sameContainer": true,
+        "changedStartedAt": true,
+        "healthy": true,
+        "container": "44514307a9fc965356b3"
+      }
+    },
+    {
+      "engine": "postgresql",
+      "phase": "forced-restart",
+      "name": "gateway-cursor-invalid-after-process-restart",
+      "status": "PASS"
+    },
+    {
+      "engine": "postgresql",
+      "phase": "cache-offline",
+      "name": "cache-outage-keeps-primary-ingestion-and-reads",
+      "status": "PASS",
+      "records": 4
+    },
+    {
+      "engine": "postgresql",
+      "phase": "primary-offline",
+      "name": "disconnected-primary-is-never-an-optimistic-200",
+      "status": "PASS",
+      "httpStatus": 503
+    },
+    {
+      "engine": "postgresql",
+      "phase": "primary-offline",
+      "name": "disconnected-primary-input-was-not-stored",
+      "status": "PASS"
+    },
+    {
+      "engine": "postgresql",
+      "phase": "primary-offline",
+      "name": "sql-record-count-and-privacy-after-outages",
+      "status": "PASS",
+      "records": 12
+    },
+    {
+      "engine": "mysql",
+      "phase": "startup",
+      "name": "actual-sql-collection-and-gateway-ready",
+      "status": "PASS",
+      "target": "mysql-main",
+      "durability": "server",
+      "sqlDurability": "server-configured"
+    },
+    {
+      "engine": "mysql",
+      "phase": "ack-cache-and-isolation",
+      "name": "three-signals-two-authenticated-tenants",
+      "status": "PASS",
+      "records": 8,
+      "acknowledgements": [
+        {
+          "tenant": "sql-blue",
+          "acknowledgements": [
+            {
+              "signal": "logs",
+              "httpStatus": 200,
+              "observedInputRecords": 2,
+              "rejected": 0
+            },
+            {
+              "signal": "metrics",
+              "httpStatus": 200,
+              "observedInputRecords": 1,
+              "rejected": 0
+            },
+            {
+              "signal": "traces",
+              "httpStatus": 200,
+              "observedInputRecords": 1,
+              "rejected": 0
+            }
+          ]
+        },
+        {
+          "tenant": "sql-red",
+          "acknowledgements": [
+            {
+              "signal": "logs",
+              "httpStatus": 200,
+              "observedInputRecords": 2,
+              "rejected": 0
+            },
+            {
+              "signal": "metrics",
+              "httpStatus": 200,
+              "observedInputRecords": 1,
+              "rejected": 0
+            },
+            {
+              "signal": "traces",
+              "httpStatus": 200,
+              "observedInputRecords": 1,
+              "rejected": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "mysql",
+      "phase": "ack-cache-and-isolation",
+      "name": "actual-cache-hit",
+      "status": "PASS",
+      "hits": 4
+    },
+    {
+      "engine": "mysql",
+      "phase": "ack-cache-and-isolation",
+      "name": "warm-cache-does-not-bypass-tenant-authorization",
+      "status": "PASS"
+    },
+    {
+      "engine": "mysql",
+      "phase": "ack-cache-and-isolation",
+      "name": "privacy-before-logical-sql-storage",
+      "status": "PASS",
+      "records": 8
+    },
+    {
+      "engine": "mysql",
+      "phase": "ack-cache-and-isolation",
+      "name": "gateway-cursor-valid-before-restart",
+      "status": "PASS"
+    },
+    {
+      "engine": "mysql",
+      "phase": "forced-restart",
+      "name": "three-processes-restarted-and-cache-cold",
+      "status": "PASS",
+      "distinctProcesses": 3
+    },
+    {
+      "engine": "mysql",
+      "phase": "forced-restart",
+      "name": "same-sql-records-reloaded-with-exact-ids-hashes-and-nanoseconds",
+      "status": "PASS",
+      "restoredRecords": 8,
+      "coldMisses": 8,
+      "sqlRestart": {
+        "status": "PASS",
+        "sameContainer": true,
+        "changedStartedAt": true,
+        "healthy": true,
+        "container": "3d38079b6d21a186cc68"
+      }
+    },
+    {
+      "engine": "mysql",
+      "phase": "forced-restart",
+      "name": "gateway-cursor-invalid-after-process-restart",
+      "status": "PASS"
+    },
+    {
+      "engine": "mysql",
+      "phase": "cache-offline",
+      "name": "cache-outage-keeps-primary-ingestion-and-reads",
+      "status": "PASS",
+      "records": 4
+    },
+    {
+      "engine": "mysql",
+      "phase": "primary-offline",
+      "name": "disconnected-primary-is-never-an-optimistic-200",
+      "status": "PASS",
+      "httpStatus": 503
+    },
+    {
+      "engine": "mysql",
+      "phase": "primary-offline",
+      "name": "disconnected-primary-input-was-not-stored",
+      "status": "PASS"
+    },
+    {
+      "engine": "mysql",
+      "phase": "primary-offline",
+      "name": "sql-record-count-and-privacy-after-outages",
+      "status": "PASS",
+      "records": 12
+    }
+  ],
+  "limitations": [
+    "Controlled functional interoperability, not throughput, production acceptance, power-loss or host-failure durability.",
+    "The broker and Vault remain alive. The cache and all query result witnesses are volatile.",
+    "SQL container restarts reuse the job-owned container filesystem; they do not prove backup restoration.",
+    "Privacy evidence covers explicit fixture sentinels in returned records and logical SQL payloads, not encryption or complete PII detection.",
+    "No native agents, LLM calls, local SQL discovery, package installation or database creation is performed by this runner."
+  ],
+  "cleanup": {
+    "childrenCreated": 18,
+    "childrenAlive": 0,
+    "childTerminationFailures": 0,
+    "clientsDisconnected": 19,
+    "brokerStopped": true,
+    "vaultStopped": true
+  },
+  "finishedAt": "2026-12-13T00:20:48.017Z",
+  "elapsedMs": 18774
+}
