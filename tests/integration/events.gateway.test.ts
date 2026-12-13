@@ -7,6 +7,7 @@ import { startTestBroker, TestTokenValidator, TEST_ISSUER, type ITestBroker } fr
 import { TelemetryGateway, type ITelemetryGatewayOptions } from "../../src/gateway.js";
 import { TELEMETRY_OBSERVATIONS_AVAILABLE_EVENT as EVENT } from "../../src/events/telemetry.event.journal.js";
 import { encodeExportRequest } from "../../src/protocol/index.js";
+import { DEFAULT_TELEMETRY_EVENTS_EXTENSION_LIMITS } from "../../src/events/telemetry.events.extension.js";
 
 const SLOT = "events-runtime-test";
 const SLOT_RESOURCE = "/telemetry/events";
@@ -15,7 +16,7 @@ afterEach(async () => {
     for (const cleanup of cleanups.splice(0).reverse()) await cleanup();
 });
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-const defaults = {
+const faultEvents = {
     enabled: true,
     capacityPerTenant: 4,
     maxTenants: 4,
@@ -35,6 +36,16 @@ const defaults = {
     maxPendingBytes: 8192,
     maxStreamNotifications: 32,
     maxStreamBytes: 8192,
+};
+// Ordinary delivery uses production time and output budgets; short budgets belong to fault scenarios.
+const nominalEvents = {
+    ...faultEvents,
+    authorizationTimeoutMs: DEFAULT_TELEMETRY_EVENTS_EXTENSION_LIMITS.authorizationTimeoutMs,
+    authorizationIntervalMs: DEFAULT_TELEMETRY_EVENTS_EXTENSION_LIMITS.authorizationIntervalMs,
+    heartbeatMs: DEFAULT_TELEMETRY_EVENTS_EXTENSION_LIMITS.heartbeatMs,
+    streamLeaseMs: DEFAULT_TELEMETRY_EVENTS_EXTENSION_LIMITS.streamLeaseMs,
+    maxStreamNotifications: DEFAULT_TELEMETRY_EVENTS_EXTENSION_LIMITS.maxStreamNotifications,
+    maxStreamBytes: DEFAULT_TELEMETRY_EVENTS_EXTENSION_LIMITS.maxStreamBytes,
 };
 
 async function liveBroker() {
@@ -89,7 +100,7 @@ async function liveBroker() {
     };
 }
 
-async function startGateway(broker: ITestBroker, events: ITelemetryGatewayOptions["events"] = defaults) {
+async function startGateway(broker: ITestBroker, events: ITelemetryGatewayOptions["events"] = nominalEvents) {
     const gateway = new TelemetryGateway({
         receiver: {
             port: 0,
@@ -146,7 +157,7 @@ async function openStream(events: McpEventsClient, tenantId = "red") {
         EVENT,
         { tenantId },
         { onActive: () => (active = true), onEvent: (event) => received.push(event), onClosed: () => (closed = true) },
-        { reconnect: false, heartbeatMs: defaults.heartbeatMs }
+        { reconnect: false, heartbeatMs: nominalEvents.heartbeatMs }
     );
     cleanups.push(() => stream.close());
     await vi.waitFor(() => expect(active).toBe(true), { timeout: 2000 });
@@ -159,8 +170,18 @@ function streamState(gateway: TelemetryGateway) {
     return status;
 }
 
+function streamDiagnostics(gateway: TelemetryGateway, stream: { received: readonly McpEventOccurrence[]; isClosed(): boolean }): string {
+    const journal = gateway.eventsStatus().journal;
+    return JSON.stringify({
+        closed: stream.isClosed(),
+        receivedEvents: stream.received.length,
+        streams: streamState(gateway),
+        journal: journal ? { retainedEvents: journal.retainedEvents, pendingEvents: journal.pendingEvents, dropped: journal.dropped } : null,
+    });
+}
+
 describe("permanent authenticated gateway Events", () => {
-    it("publishes trusted store changes with tenant guards and preserves legacy negotiation", async () => {
+    it("publishes across nominal scheduling delays with tenant guards and preserves legacy negotiation", async () => {
         const { broker } = await liveBroker();
         const gateway = await startGateway(broker);
         const { events, client } = await connect(broker);
@@ -168,8 +189,19 @@ describe("permanent authenticated gateway Events", () => {
         expect((await client.callTool("otel_get_capabilities", {})).structuredContent).toMatchObject({ subscriptions: { events: true } });
         expect((await events.list()).some((descriptor) => descriptor.name === EVENT)).toBe(true);
         const stream = await openStream(events);
+        // A nominal stream must remain usable after the deliberately short fault lease would have elapsed.
+        await pause(faultEvents.streamLeaseMs + 100);
+        expect(streamState(gateway), streamDiagnostics(gateway, stream)).toMatchObject({
+            activeStreams: 1,
+            completedLeases: 0,
+            authorizationFailures: 0,
+            outputBudgetClosures: 0,
+            queueOverflows: 0,
+        });
         await ingest(gateway);
-        await vi.waitFor(() => expect(stream.received).toHaveLength(1));
+        await vi.waitFor(() => expect(stream.received.length, streamDiagnostics(gateway, stream)).toBe(1), {
+            timeout: nominalEvents.authorizationTimeoutMs + 1000,
+        });
         expect(stream.received[0]!.data).toMatchObject({ tenantId: "red", signal: "logs", observationsAvailable: true, agentState: "unknown", durability: "memory" });
         const query = await client.callTool("otel_get_latest_logs", { tenantId: "red", limit: 1 });
         expect(query.isError).not.toBe(true);
@@ -221,7 +253,7 @@ describe("permanent authenticated gateway Events", () => {
 
     it("revokes tenant rights on a still-pending idle stream and refuses later data", async () => {
         const live = await liveBroker();
-        const gateway = await startGateway(live.broker);
+        const gateway = await startGateway(live.broker, faultEvents);
         const { events } = await connect(live.broker);
         const stream = await openStream(events);
         await ingest(gateway);
@@ -238,7 +270,7 @@ describe("permanent authenticated gateway Events", () => {
 
     it("blocks later push notifications when only the broker slot event grant is revoked", async () => {
         const live = await liveBroker();
-        const gateway = await startGateway(live.broker, { ...defaults, heartbeatMs: 1000, streamLeaseMs: 600 });
+        const gateway = await startGateway(live.broker, { ...faultEvents, heartbeatMs: 1000, streamLeaseMs: 600 });
         const { events } = await connect(live.broker);
         const stream = await openStream(events);
         await ingest(gateway);
@@ -256,7 +288,7 @@ describe("permanent authenticated gateway Events", () => {
 
     it("bounds output and releases a real HTTP consumer that pauses reading, while another consumer remains usable", async () => {
         const { broker } = await liveBroker();
-        const gateway = await startGateway(broker, { ...defaults, heartbeatMs: 1000, streamLeaseMs: 2000, maxStreamBytes: 2400, maxStreamNotifications: 1000 });
+        const gateway = await startGateway(broker, { ...faultEvents, heartbeatMs: 1000, streamLeaseMs: 2000, maxStreamBytes: 2400, maxStreamNotifications: 1000 });
         const body = JSON.stringify({
             jsonrpc: "2.0",
             id: "paused-consumer",
@@ -334,7 +366,7 @@ describe("permanent authenticated gateway Events", () => {
         expect(notifications.length).toBeGreaterThan(0);
         expect(notifications.reduce((bytes, frame) => bytes + Buffer.byteLength(frame), 0)).toBeLessThanOrEqual(2400);
         const healthy = await connect(broker);
-        expect((await healthy.events.poll(EVENT, { tenantId: "red" })).events.length).toBeLessThanOrEqual(defaults.maxPollEvents);
+        expect((await healthy.events.poll(EVENT, { tenantId: "red" })).events.length).toBeLessThanOrEqual(faultEvents.maxPollEvents);
         const healthyStream = await openStream(healthy.events);
         await ingest(gateway);
         await vi.waitFor(() => expect(healthyStream.received).toHaveLength(1));
