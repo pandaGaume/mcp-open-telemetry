@@ -1,0 +1,46 @@
+{
+    "receiver": {
+        "host": "127.0.0.1",
+        "port": 65002
+    },
+    "sources": [
+        {
+            "sourceId": "broker-session",
+            "tenantId": "operations",
+            "tokenEnv": "MCP_OTEL_INGEST_TOKEN"
+        }
+    ],
+    "storage": {
+        "backend": "persistence",
+        "namespacePrefix": "otel",
+        "tenants": ["operations"],
+        "maxQueryResults": 100,
+        "persistence": {
+            "url": "http://127.0.0.1:65001/persistence/mcp",
+            "tokenEnv": "MCP_OTEL_PERSISTENCE_TOKEN",
+            "timeoutMs": 5000,
+            "databaseId": "archive"
+        },
+        "cache": {
+            "url": "http://127.0.0.1:65001/cache/mcp",
+            "tokenEnv": "MCP_OTEL_CACHE_TOKEN",
+            "timeoutMs": 1000,
+            "ttlMs": 30000,
+            "maxConcurrent": 2,
+            "maxBatch": 32,
+            "maxValueBytes": 131072
+        }
+    },
+    "broker": {
+        "url": "ws://127.0.0.1:65001",
+        "slotName": "broker-observability",
+        "secretEnv": "MCP_OTEL_PROVIDER_SECRET"
+    },
+    "privacy": {
+        "storeLogBodies": false,
+        "storeSensitiveContent": false
+    },
+    "events": {
+        "enabled": true
+    }
+}

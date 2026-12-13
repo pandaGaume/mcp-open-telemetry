@@ -36,6 +36,20 @@ describe("persistent storage configuration", () => {
         expect(parseGatewayConfiguration({ storage: { maxRecords: 12 } }, true).storage).toEqual({ maxRecords: 12 });
         expect(parseGatewayConfiguration({ storage: { backend: "memory", maxRecords: 12 } }, true).storage).toEqual({ backend: "memory", maxRecords: 12 });
     });
+    it.each(["default", "pg-main", "_mysql.01"])("accepts an explicit persistence databaseId: %s", (databaseId) => {
+        const options = parseGatewayConfiguration({ sources, storage: { backend: "persistence", persistence: { ...persistence, databaseId } } }, false, environment);
+        expect(options.storage).toMatchObject({ persistence: { databaseId } });
+    });
+    it.each([null, "", "../private", "other/target", "a".repeat(129), 1, ["pg-main"]])("rejects malformed persistence target: %j", (databaseId) => {
+        expect(() => parseGatewayConfiguration({ sources, storage: { backend: "persistence", persistence: { ...persistence, databaseId } } }, true, environment)).toThrow(
+            "databaseId"
+        );
+    });
+    it("rejects a persistence databaseId on a Cache connection", () => {
+        expect(() =>
+            parseGatewayConfiguration({ sources, storage: { backend: "persistence", persistence, cache: { url: persistence.url, databaseId: "pg-main" } } }, true, environment)
+        ).toThrow("databaseId");
+    });
     it("requires explicit credentials outside development", () => {
         expect(() => parseGatewayConfiguration({ sources, storage: { backend: "persistence", persistence: { url: persistence.url } } }, false, environment)).toThrow("tokenEnv");
         expect(() => parseGatewayConfiguration({ sources, storage: { backend: "persistence", persistence } }, false, { INGEST: environment.INGEST })).toThrow(

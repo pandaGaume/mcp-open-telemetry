@@ -180,6 +180,12 @@
                         "persistence": {
                             "type": "object",
                             "properties": {
+                                "databaseId": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$",
+                                    "maxLength": 128,
+                                    "description": "Configured persistence target. Omit for the slot's native target."
+                                },
                                 "url": {
                                     "type": "string",
                                     "format": "uri",

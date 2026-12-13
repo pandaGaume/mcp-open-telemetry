@@ -38,6 +38,8 @@ const limits = {
     maxCollectionBytes: 4 * 1024 * 1024,
 };
 let now: number, rows: Row[], sequence: number, retentionMs: number | null, fail: string | undefined, badAck: boolean;
+let capabilityTarget: { databaseId: string; driver: string } | undefined;
+let backendDurability: "file-sync" | "file-and-directory-sync" | "server-configured";
 const calls: { method: string; args: Record<string, any> }[] = [];
 // Test-only MCP companion model. SQLite transaction and disk recovery are tested in the backend/E2E suites.
 function selected(args: Record<string, any>): Row[] {
@@ -63,20 +65,38 @@ beforeEach(() => {
     retentionMs = 10000;
     fail = undefined;
     badAck = false;
+    capabilityTarget = undefined;
+    backendDurability = "file-sync";
     calls.length = 0;
     wire.connect.mockResolvedValue(undefined);
     wire.disconnect.mockReset();
     wire.call.mockImplementation(async (name: string, args: Record<string, any>) => {
-        const method = name.replace("persistence.collections.", "");
+        const method = name === "persistence.capabilities" ? "capabilities" : name.replace("persistence.collections.", "");
         calls.push({ method, args });
         if (fail === method) return { isError: true, content: [] };
         let value: unknown;
-        if (method === "status") {
+        if (method === "capabilities") {
+            value = {
+                contract: "persistence.v1",
+                collections: { supported: true },
+                ...(capabilityTarget
+                    ? {
+                          target: capabilityTarget,
+                          operations: Object.fromEntries(
+                              ["append", "query", "groups", "status"].map((operation) => [
+                                  "collections." + operation,
+                                  { operation: "collections." + operation, databaseId: capabilityTarget!.databaseId, isSupport: true, support: "full" },
+                              ])
+                          ),
+                      }
+                    : {}),
+            };
+        } else if (method === "status") {
             const found = selected(args);
             value = {
                 supported: true,
                 contract: "persistence.collections.v1",
-                durability: "file-sync",
+                durability: backendDurability,
                 records: found.length,
                 bytes: found.reduce((sum, row) => sum + Buffer.byteLength(canonicalTelemetryJson(row.payload)), 0),
                 accepted: found.length,
@@ -190,8 +210,9 @@ function cache(): ITelemetryRecordCache & { values: Map<string, ITelemetryRecord
         },
         async getMany(expected) {
             return expected.map((identity) => {
-                const record = this.values.get(identity.id)?.record;
-                if (!record) return undefined;
+                const entry = this.values.get(identity.id),
+                    record = entry?.record;
+                if (!record || entry.backendId !== identity.backendId || entry.tenantId !== identity.tenantId || entry.hash !== identity.hash) return undefined;
                 return this.poison ? { ...record, tenantId: "tenant-b" } : structuredClone(record);
             });
         },
@@ -199,6 +220,108 @@ function cache(): ITelemetryRecordCache & { values: Map<string, ITelemetryRecord
 }
 
 describe("persistent telemetry companion adapter", () => {
+    it.each(["postgresql", "mysql"] as const)("canonicalizes a %s target for all RPCs and reports server durability on loopback", async (driver) => {
+        capabilityTarget = { databaseId: driver + "-main", driver };
+        backendDurability = "server-configured";
+        const value = store(undefined, { persistence: { url: "http://127.0.0.1:49123/persistence/mcp", databaseId: "default" } });
+        await value.initialize();
+        expect(calls[0]).toEqual({ method: "capabilities", args: { databaseId: "default" } });
+        expect(await value.append(logs(["1796904000000000001"]))).toEqual({ accepted: 1, rejected: 0 });
+        expect((await value.query("logs", QUERY)).items[0]!.timeUnixNano).toBe("1796904000000000001");
+        await value.listServices({ tenantId: "tenant-a" });
+        await value.listSources({ tenantId: "tenant-a" });
+        await value.getTrace("tenant-a", "a".repeat(32));
+        await value.getSpan("tenant-a", "a".repeat(32), "b".repeat(16));
+        expect(calls.slice(1).every((call) => call.args.databaseId === capabilityTarget!.databaseId)).toBe(true);
+        expect(new Set(calls.map((call) => call.method))).toEqual(new Set(["capabilities", "status", "append", "query", "groups"]));
+        expect(value.status()).toMatchObject({ durability: "server", metadata: { durability: "server-configured" } });
+        expect(value.status().acknowledgement).toContain("transaction commit");
+        expect(value.status().acknowledgement).not.toContain("durable commit");
+    });
+    it("discovers an omitted native target and partitions immutable cache identities by canonical target", async () => {
+        backendDurability = "server-configured";
+        capabilityTarget = { databaseId: "pg-main", driver: "postgresql" };
+        const projection = cache(),
+            hits = vi.spyOn(projection, "getMany");
+        const first = store(projection);
+        await first.initialize();
+        expect(calls[0]).toEqual({ method: "capabilities", args: {} });
+        expect(calls.slice(1).every((call) => call.args.databaseId === "pg-main")).toBe(true);
+        await first.append(logs(["1"]));
+        await first.query("logs", QUERY);
+        const nativeId = hits.mock.calls.at(-1)![0][0]!.backendId;
+        const same = store(projection, { persistence: { url: "http://127.0.0.1:49123/persistence/mcp", databaseId: "pg-main" } });
+        await same.initialize();
+        await same.query("logs", QUERY);
+        expect(hits.mock.calls.at(-1)![0][0]!.backendId).toBe(nativeId);
+        capabilityTarget = { databaseId: "mysql-main", driver: "mysql" };
+        const other = store(projection, { persistence: { url: "http://127.0.0.1:49123/persistence/mcp", databaseId: "mysql-main" } });
+        await other.initialize();
+        calls.length = 0;
+        await other.query("logs", QUERY);
+        expect(hits.mock.calls.at(-1)![0][0]!.backendId).not.toBe(nativeId);
+        expect(calls.filter((call) => call.method === "query" && call.args.projection === "full")).toHaveLength(1);
+    });
+    it("rejects mismatched or undescribed explicit targets before any collection RPC", async () => {
+        const explicit = { persistence: { url: "http://127.0.0.1:49123/persistence/mcp", databaseId: "pg-main" } };
+        await expect(store(undefined, explicit).initialize()).rejects.toThrow("another target");
+        capabilityTarget = { databaseId: "mysql-main", driver: "mysql" };
+        await expect(store(undefined, explicit).initialize()).rejects.toThrow("another target");
+        expect(calls.every((call) => call.method === "capabilities")).toBe(true);
+    });
+    it("rejects disabled required operation support instead of falling back to another target", async () => {
+        capabilityTarget = { databaseId: "pg-main", driver: "postgresql" };
+        backendDurability = "server-configured";
+        const original = wire.call.getMockImplementation()!;
+        wire.call.mockImplementation(async (name: string, args: Record<string, any>) => {
+            const result = await original(name, args);
+            if (name === "persistence.capabilities") {
+                result.structuredContent.operations = Object.fromEntries(
+                    ["append", "query", "groups", "status"].map((operation) => [
+                        "collections." + operation,
+                        { operation: "collections." + operation, databaseId: "pg-main", support: operation === "query" ? "none" : "full", isSupport: operation !== "query" },
+                    ])
+                );
+            }
+            return result;
+        });
+        await expect(store().initialize()).rejects.toThrow("required target collection operation");
+        expect(calls).toHaveLength(1);
+    });
+    it("rejects SQL capabilities paired with a file durability claim", async () => {
+        capabilityTarget = { databaseId: "pg-main", driver: "postgresql" };
+        await expect(store().initialize()).rejects.toThrow("server-configured durability");
+        expect(calls.map((call) => call.method)).toEqual(["capabilities", "status"]);
+    });
+    it("accepts an opaque driver descriptor with server-configured durability", async () => {
+        capabilityTarget = { databaseId: "custom-main", driver: "operator-driver.v1" };
+        backendDurability = "server-configured";
+        const value = store();
+        await value.initialize();
+        expect(value.status()).toMatchObject({ durability: "server", metadata: { durability: "server-configured" } });
+        expect(calls.slice(1).every((call) => call.args.databaseId === "custom-main")).toBe(true);
+    });
+    it.each(["unbounded/driver", "a".repeat(129)])("rejects driver descriptors outside the persistence target segment contract", async (driver) => {
+        capabilityTarget = { databaseId: "custom-main", driver };
+        await expect(store().initialize()).rejects.toThrow("invalid target descriptor");
+        expect(calls.map((call) => call.method)).toEqual(["capabilities"]);
+    });
+    it("requires target operation descriptors while keeping undescribed legacy SQLite compatible", async () => {
+        capabilityTarget = { databaseId: "pg-main", driver: "postgresql" };
+        const original = wire.call.getMockImplementation()!;
+        wire.call.mockImplementation(async (name: string, args: Record<string, any>) => {
+            const result = await original(name, args);
+            if (name === "persistence.capabilities") delete result.structuredContent.operations;
+            return result;
+        });
+        await expect(store().initialize()).rejects.toThrow("omits required collection operation descriptors");
+        expect(calls.map((call) => call.method)).toEqual(["capabilities"]);
+        capabilityTarget = undefined;
+        const legacy = store();
+        await legacy.initialize();
+        expect(legacy.status()).toMatchObject({ durability: "local-disk", metadata: { durability: "file-sync" } });
+        expect(calls.every((call) => call.args.databaseId === undefined)).toBe(true);
+    });
     it.each(["\\".repeat(256), '"'.repeat(256)])("keeps long escaped-source backend cursors within the MCP budget and bound to query and boot", async (sourceId) => {
         const first = store();
         await first.initialize();
@@ -232,7 +355,9 @@ describe("persistent telemetry companion adapter", () => {
     it("initializes metadata only, preserves records and exact nanoseconds across adapter restart, and rejects old cursors", async () => {
         const first = store();
         await first.initialize();
-        expect(calls.every((call) => call.method === "status")).toBe(true);
+        expect(calls.every((call) => call.method === "capabilities" || call.method === "status")).toBe(true);
+        expect(calls[0]).toEqual({ method: "capabilities", args: {} });
+        expect(calls.every((call) => call.args.databaseId === undefined)).toBe(true);
         expect(await first.append(logs(["1796904000000000001", "1796904000000000003", "1796904000000000005"]))).toEqual({ accepted: 3, rejected: 0 });
         expect(calls.filter((call) => call.method === "append").map((call) => call.args.entries.length)).toEqual([2, 1]);
         const page = await first.query("logs", { ...QUERY, limit: 1 });
@@ -285,7 +410,9 @@ describe("persistent telemetry companion adapter", () => {
                 .every((call) => call.args.filters.some((filter: any) => filter.index === "tenantId" && filter.op === "eq"))
         ).toBe(true);
     });
-    it("does not acknowledge or notify before a commit, and rejects invalid primary acknowledgements", async () => {
+    it.each(["file-sync", "server-configured"] as const)("does not acknowledge a %s failed commit or invalid primary acknowledgement", async (policy) => {
+        backendDurability = policy;
+        if (policy === "server-configured") capabilityTarget = { databaseId: "pg-main", driver: "postgresql" };
         const value = store();
         await value.initialize();
         const changes: ITelemetryStoreChange[] = [];
@@ -354,7 +481,9 @@ describe("persistent telemetry companion adapter", () => {
         expect(await value.append(logs(["4"]))).toEqual({ accepted: 0, rejected: 1, retryable: true });
         expect((await value.query("logs", QUERY)).items.map((record) => record.timeUnixNano)).toEqual(["1", "2"]);
     });
-    it("waits for primary commit before notifying and includes uint64 maximum in trace lookups", async () => {
+    it.each(["file-sync", "server-configured"] as const)("waits for %s primary commit before notifying and includes uint64 maximum in trace lookups", async (policy) => {
+        backendDurability = policy;
+        if (policy === "server-configured") capabilityTarget = { databaseId: "pg-main", driver: "postgresql" };
         const value = store();
         await value.initialize();
         const changes: ITelemetryStoreChange[] = [];

@@ -38,6 +38,8 @@ export interface IPersistenceBackendConnection {
     url: string;
     token?: string;
     timeoutMs?: number;
+    /** Configured persistence target. Omit for the slot's native target. */
+    databaseId?: string;
 }
 export interface IPersistenceTelemetryStoreOptions extends Partial<ITelemetryStoreLimits> {
     persistence: IPersistenceBackendConnection;
@@ -48,7 +50,7 @@ export interface IPersistenceTelemetryStoreOptions extends Partial<ITelemetrySto
     now?: () => number;
 }
 export interface IPersistenceTelemetryStoreStatus extends ITelemetryStoreStatus {
-    metadata: { state: "fresh" | "stale"; lastRefreshAt?: string; durability: "file-sync" | "file-and-directory-sync" };
+    metadata: { state: "fresh" | "stale"; lastRefreshAt?: string; durability: "file-sync" | "file-and-directory-sync" | "server-configured" };
     counterScope: "collection-lifetime" | "filtered-retained";
     localRejections: { scope: "gateway-process"; records: number };
     cache?: { scope: "global"; statistics: ReturnType<ITelemetryRecordCache["status"]> };
@@ -69,7 +71,7 @@ interface IBackendLimits {
 interface IBackendStatus {
     supported: true;
     contract: "persistence.collections.v1";
-    durability: "file-sync" | "file-and-directory-sync";
+    durability: "file-sync" | "file-and-directory-sync" | "server-configured";
     records: number;
     bytes: number;
     storedRecords?: number;
@@ -82,6 +84,12 @@ interface IBackendStatus {
     limits: IBackendLimits;
     cardinalityLimits?: Record<string, number>;
     counterScope?: "collection-lifetime" | "filtered-retained";
+}
+interface IBackendCapabilities {
+    contract: "persistence.v1";
+    target?: { databaseId: string; driver: string };
+    collections?: { supported: boolean };
+    operations?: Record<string, { operation: string; databaseId: string; isSupport: boolean; support: string }>;
 }
 interface IEntry {
     id: string;
@@ -135,7 +143,9 @@ export class PersistenceTelemetryStore implements ITelemetryStore {
     private closed = false;
     private writes: Promise<unknown> = Promise.resolve();
     private cacheOperation: Promise<unknown> | undefined;
-    private readonly backendId: string;
+    private backendId: string;
+    private databaseId: string | undefined;
+    private sqlTarget = false;
     private readonly durability: "local-disk" | "server";
 
     constructor(private readonly options: IPersistenceTelemetryStoreOptions) {
@@ -145,6 +155,7 @@ export class PersistenceTelemetryStore implements ITelemetryStore {
         if (url.protocol === "http:" && !["127.0.0.1", "[::1]"].includes(url.hostname)) throw new TypeError("Remote persistence requires HTTPS");
         const timeout = options.persistence.timeoutMs ?? 5000;
         if (!Number.isSafeInteger(timeout) || timeout < 1 || timeout > 300000) throw new RangeError("Invalid persistence timeout");
+        if (options.persistence.databaseId !== undefined && !this.validDatabaseId(options.persistence.databaseId)) throw new TypeError("Invalid persistence databaseId");
         if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(options.namespacePrefix)) throw new TypeError("Invalid persistence namespacePrefix");
         if (!Array.isArray(options.tenants) || !options.tenants.length || options.tenants.length > 1000)
             throw new TypeError("Persistence requires from 1 to 1000 configured tenants");
@@ -154,7 +165,8 @@ export class PersistenceTelemetryStore implements ITelemetryStore {
             if (value !== undefined && (!Number.isSafeInteger(value) || value < 1)) throw new RangeError("Persistence limits must be positive safe integers");
         this.key = { namespace: options.namespacePrefix, collection: "telemetry" };
         this.now = options.now ?? Date.now;
-        this.backendId = telemetryHash([url.toString(), this.key]);
+        this.databaseId = options.persistence.databaseId;
+        this.backendId = telemetryHash([url.toString(), this.key, this.databaseId ?? "default"]);
         this.durability = ["127.0.0.1", "[::1]"].includes(url.hostname) ? "local-disk" : "server";
         this.client = new McpClient(
             { name: "mcp-open-telemetry-persistence", version: "0.1.0" },
@@ -174,6 +186,8 @@ export class PersistenceTelemetryStore implements ITelemetryStore {
     private async open(): Promise<void> {
         try {
             await this.client.connect();
+            const capabilities = await this.rpc<IBackendCapabilities>("capabilities", {});
+            this.configureTarget(capabilities);
             this.primary = await this.rpc<IBackendStatus>("status", this.key);
             this.validateStatus(this.primary);
             const server = this.primary;
@@ -205,9 +219,47 @@ export class PersistenceTelemetryStore implements ITelemetryStore {
             throw error;
         }
     }
+    private validDatabaseId(value: unknown): value is string {
+        return typeof value === "string" && /^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$/.test(value);
+    }
+    private configureTarget(capabilities: IBackendCapabilities): void {
+        if (capabilities?.contract !== "persistence.v1" || capabilities.collections?.supported !== true)
+            throw new Error("Persistence does not advertise enabled indexed collections");
+        const target = capabilities.target;
+        if (target !== undefined && (!this.validDatabaseId(target?.databaseId) || !this.validDatabaseId(target.driver)))
+            throw new Error("Persistence returned an invalid target descriptor");
+        const requested = this.options.persistence.databaseId;
+        if (requested !== undefined && (!target || (requested !== "default" && requested !== target.databaseId)))
+            throw new Error("Persistence capabilities describe another target");
+        const databaseId = target?.databaseId;
+        if (target !== undefined && capabilities.operations === undefined) throw new Error("Persistence target omits required collection operation descriptors");
+        if (capabilities.operations !== undefined) {
+            for (const operation of ["append", "query", "groups", "status"]) {
+                const support = capabilities.operations["collections." + operation];
+                if (
+                    !support ||
+                    support.operation !== "collections." + operation ||
+                    support.databaseId !== databaseId ||
+                    support.isSupport !== true ||
+                    !["full", "partial"].includes(support.support)
+                )
+                    throw new Error("Persistence does not support a required target collection operation");
+            }
+        }
+        // Legacy SQLite collections (0.4) have no target descriptor and reject a
+        // databaseId argument. A described native target is always canonicalized.
+        this.databaseId = databaseId;
+        this.sqlTarget = target?.driver === "postgresql" || target?.driver === "mysql";
+        this.backendId = telemetryHash([new URL(this.options.persistence.url).toString(), this.key, databaseId ?? "default"]);
+    }
     private validateStatus(value: IBackendStatus): void {
-        if (value?.supported !== true || value.contract !== "persistence.collections.v1" || !["file-sync", "file-and-directory-sync"].includes(value.durability))
+        if (
+            value?.supported !== true ||
+            value.contract !== "persistence.collections.v1" ||
+            !["file-sync", "file-and-directory-sync", "server-configured"].includes(value.durability)
+        )
             throw new Error("Persistence does not provide durable indexed collections");
+        if (this.sqlTarget && value.durability !== "server-configured") throw new Error("Persistence SQL target must advertise server-configured durability");
         for (const key of ["records", "bytes", "accepted", "rejected", "expired", "sequence"] as const)
             if (!Number.isSafeInteger(value[key]) || value[key] < 0) throw new Error("Invalid persistence status counters");
         if (value.retentionMs !== null && (!Number.isSafeInteger(value.retentionMs) || value.retentionMs < 1)) throw new Error("Invalid persistence retention policy");
@@ -234,7 +286,8 @@ export class PersistenceTelemetryStore implements ITelemetryStore {
     }
     private async rpc<T>(method: string, args: object): Promise<T> {
         try {
-            const result = await this.client.callTool("persistence.collections." + method, { ...args });
+            const name = method === "capabilities" ? "persistence.capabilities" : "persistence.collections." + method;
+            const result = await this.client.callTool(name, { ...args, ...(this.databaseId === undefined ? {} : { databaseId: this.databaseId }) });
             if (result.isError) throw new Error("Persistence " + method + " was refused");
             const structured = result.structuredContent;
             if (structured && typeof structured === "object") return structured as T;
@@ -283,7 +336,9 @@ export class PersistenceTelemetryStore implements ITelemetryStore {
             preparedBytes = 0;
         let remainingRecords = Math.max(0, bounds.maxCollectionEntries - (this.primary!.storedRecords ?? this.primary!.records));
         let remainingBytes = Math.max(0, bounds.maxCollectionBytes - (this.primary!.storedBytes ?? this.primary!.bytes));
-        const requestOverhead = Buffer.byteLength(canonicalTelemetryJson({ ...this.key, entries: [], idempotencyKey: writeId + ":999999" }));
+        const requestOverhead = Buffer.byteLength(
+            canonicalTelemetryJson({ ...this.key, ...(this.databaseId === undefined ? {} : { databaseId: this.databaseId }), entries: [], idempotencyKey: writeId + ":999999" })
+        );
         for (const value of recordsOf(batch)) {
             if (entries.length >= 10000 || preparedBytes >= 16 * 1024 * 1024) {
                 rejected++;
@@ -610,7 +665,7 @@ export class PersistenceTelemetryStore implements ITelemetryStore {
         const localRejected = tenantId === undefined ? [...this.rejected.values()].reduce((sum, value) => sum + value, 0) : (this.rejected.get(tenantId) ?? 0);
         return {
             store: "persistence",
-            durability: this.durability,
+            durability: source.durability === "server-configured" ? "server" : this.durability,
             records: source.records,
             bytes: source.bytes,
             accepted: source.accepted,
@@ -619,8 +674,9 @@ export class PersistenceTelemetryStore implements ITelemetryStore {
             retention: { maxAgeMs: source.retentionMs },
             limits: { ...this.limits },
             acknowledgement:
-                "Accepted by persistence after durable commit; disk policy is " +
-                source.durability +
+                (source.durability === "server-configured"
+                    ? "Accepted by persistence after transaction commit; database durability is server-configured"
+                    : "Accepted by persistence after durable commit; disk policy is " + source.durability) +
                 ". Filtered counters describe retained records; transport uncertainty is not exactly-once delivery.",
             queryCapabilities: { nanosecondTime: true, tenantIsolation: true, pagination: true, aggregations: false },
             metadata: { state: this.metadataState, durability: source.durability, ...(this.lastRefreshAt ? { lastRefreshAt: this.lastRefreshAt } : {}) },
