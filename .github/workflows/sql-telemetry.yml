@@ -1,0 +1,137 @@
+name: SQL telemetry integration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sql-telemetry.yml"
+      - "src/**"
+      - "tests/**"
+      - "proto/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig*.json"
+      - "tsup.config.ts"
+      - "vitest.config.ts"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/sql-telemetry.yml"
+      - "src/**"
+      - "tests/**"
+      - "proto/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig*.json"
+      - "tsup.config.ts"
+      - "vitest.config.ts"
+  workflow_dispatch:
+    inputs:
+      persistence_ref:
+        description: "Persistence tag or commit to validate"
+        required: false
+        type: string
+        default: "v0.6.0"
+
+permissions:
+  contents: read
+
+jobs:
+  sql-telemetry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: persistence
+          POSTGRES_PASSWORD: isolated-test-password
+          POSTGRES_DB: persistence_test
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: isolated-root-password
+          MYSQL_USER: persistence
+          MYSQL_PASSWORD: isolated-test-password
+          MYSQL_DATABASE: persistence_test
+        ports: ["3306:3306"]
+        options: --health-cmd="mysqladmin ping -h 127.0.0.1" --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      PERSISTENCE_TEST_POSTGRES: '{"host":"127.0.0.1","port":5432,"database":"persistence_test","username":"persistence","password":"isolated-test-password"}'
+      PERSISTENCE_TEST_MYSQL: '{"host":"127.0.0.1","port":3306,"database":"persistence_test","username":"persistence","password":"isolated-test-password"}'
+    steps:
+      - name: Checkout Gateway from this repository
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          path: mcp-open-telemetry
+          persist-credentials: false
+      - name: Checkout pinned Persistence
+        uses: actions/checkout@v5
+        with:
+          repository: pandaGaume/mcp-persistence
+          ref: ${{ inputs.persistence_ref || 'v0.6.0' }}
+          path: mcp-persistence
+          persist-credentials: false
+      - name: Checkout pinned Cache source
+        uses: actions/checkout@v5
+        with:
+          repository: pandaGaume/mcp-cache
+          ref: e8c43cb0a1b7bc55fcba18687dab6f59e089d4f9
+          path: mcp-cache
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.x
+          package-manager-cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned Protobuf oracle for the full Gateway protocol suite
+        run: python -m pip install protobuf==4.25.8
+      - name: Install locked Persistence dependencies in isolated CI
+        working-directory: mcp-persistence
+        run: npm ci --ignore-scripts
+      - name: Check Persistence types and real SQL contracts
+        working-directory: mcp-persistence
+        run: |
+          npm run typecheck
+          npm test
+          npm run contracts
+          git diff --exit-code -- contracts/persistence.v1.json
+      - name: Unpack pinned Protobuf from npm where the Gateway lockfile links it
+        env:
+          PROTOBUF_VERSION: "0.1.0"
+          PROTOBUF_SHA512: "e1143de0642ca91f784b72c5b36b8eecac4bfcb561bef952e31ef99d82617ea9d388a342232f1dbc5bd20419e4622e2988b7ea069a58730cb65004d91fffd47f"
+        run: |
+          npm pack "@cyanmycelium/protobuf@$PROTOBUF_VERSION" --pack-destination "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/cyanmycelium-protobuf-$PROTOBUF_VERSION.tgz"
+          echo "$PROTOBUF_SHA512  $archive" | sha512sum --check
+          mkdir -p cyan-protobuf/packages/protobuf
+          tar -xzf "$archive" --strip-components=1 -C cyan-protobuf/packages/protobuf
+      - name: Install locked Gateway dependencies in isolated CI
+        working-directory: mcp-open-telemetry
+        run: npm ci --ignore-scripts
+      - name: Check the complete Gateway suite and build
+        working-directory: mcp-open-telemetry
+        run: npm run check
+      - name: Validate SQL telemetry and cold-cache recovery
+        working-directory: mcp-persistence
+        env:
+          MCP_OTEL_GATEWAY_ROOT: ${{ github.workspace }}/mcp-open-telemetry
+          MCP_OTEL_CACHE_ROOT: ${{ github.workspace }}/mcp-cache
+          MCP_OTEL_VALIDATION_DIR: ${{ github.workspace }}/sql-telemetry-results
+          SQL_TELEMETRY_POSTGRES_CONTAINER_ID: ${{ job.services.postgres.id }}
+          SQL_TELEMETRY_MYSQL_CONTAINER_ID: ${{ job.services.mysql.id }}
+        run: node scripts/sql-telemetry/validate-sql-telemetry.mjs --require-sql
+      - name: Retain sanitized SQL telemetry evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sql-telemetry-results
+          path: sql-telemetry-results/sql-telemetry-results.json
+          if-no-files-found: warn
